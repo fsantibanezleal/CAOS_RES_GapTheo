@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "method": "adaptive-exact-gap-cells",
-  "methodVersion": "0.1.0-spec",
+  "methodVersion": "0.1.0",
   "request": {
     "lower": { "numerator": 3, "denominator": 10 },
     "upper": { "numerator": 31, "denominator": 100 },
@@ -30,5 +30,5 @@
     "uniqueEvents": 0,
     "cellsReturned": 1
   },
-  "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+  "hash": "af7522a0aed69d69b2cb074cd4045b9e626aac28d4bcff2a43e7d98d9ed5b731"
 }

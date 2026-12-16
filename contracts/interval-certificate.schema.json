@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["schemaVersion", "method", "methodVersion", "request", "status", "events", "cells", "work", "hash"],
   "properties": {
-    "schemaVersion": { "const": "1.0.0" },
+    "schemaVersion": { "const": "1.1.0" },
     "method": { "const": "adaptive-exact-gap-cells" },
     "methodVersion": { "type": "string", "minLength": 1 },
     "request": {
@@ -14,7 +14,7 @@
       "properties": {
         "lower": { "$ref": "#/$defs/rational" },
         "upper": { "$ref": "#/$defs/rational" },
-        "pointCount": { "type": "integer", "minimum": 2, "maximum": 512 }
+        "pointCount": { "type": "integer" }
       },
       "additionalProperties": false
     },

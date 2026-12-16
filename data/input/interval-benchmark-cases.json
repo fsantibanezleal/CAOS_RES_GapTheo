@@ -1,0 +1,18 @@
+{
+  "protocolVersion": "1.0.0",
+  "synthetic": true,
+  "construction": "Each interval is center plus or minus 1/(8*N^2); centers and N values were frozen before results.",
+  "centers": [
+    { "id": "five-thirteenths", "numerator": 5, "denominator": 13 },
+    { "id": "eight-twenty-one", "numerator": 8, "denominator": 21 },
+    { "id": "three-eighths", "numerator": 3, "denominator": 8 },
+    { "id": "seven-nineteenths", "numerator": 7, "denominator": 19 },
+    { "id": "golden-convergent", "numerator": 377, "denominator": 610 }
+  ],
+  "pointCounts": [16, 32, 64, 128, 256, 512],
+  "criterion": {
+    "maxFalseStable": 0,
+    "minFewerShare": 0.95,
+    "maxMedianCandidateRatio": 0.25
+  }
+}
