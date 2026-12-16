@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gaptheo.fasl-work.com/contracts/interval-certificate.schema.json",
+  "title": "GapTheo exact interval certificate",
+  "type": "object",
+  "required": ["schemaVersion", "method", "methodVersion", "request", "status", "events", "cells", "work", "hash"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "method": { "const": "adaptive-exact-gap-cells" },
+    "methodVersion": { "type": "string", "minLength": 1 },
+    "request": {
+      "type": "object",
+      "required": ["lower", "upper", "pointCount"],
+      "properties": {
+        "lower": { "$ref": "#/$defs/rational" },
+        "upper": { "$ref": "#/$defs/rational" },
+        "pointCount": { "type": "integer", "minimum": 2, "maximum": 512 }
+      },
+      "additionalProperties": false
+    },
+    "status": { "enum": ["stable", "partitioned", "boundary", "refused"] },
+    "reason": { "type": ["string", "null"] },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/rational" }, "uniqueItems": true },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lower", "upper", "witness", "ordering", "gaps", "closure"],
+        "properties": {
+          "lower": { "$ref": "#/$defs/rational" },
+          "upper": { "$ref": "#/$defs/rational" },
+          "witness": { "$ref": "#/$defs/rational" },
+          "ordering": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 0 }, "uniqueItems": true },
+          "gaps": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["startIndex", "endIndex", "slope", "intercept", "minimum", "maximum"],
+              "properties": {
+                "startIndex": { "type": "integer", "minimum": 0 },
+                "endIndex": { "type": "integer", "minimum": 0 },
+                "slope": { "type": "integer" },
+                "intercept": { "type": "integer" },
+                "minimum": { "$ref": "#/$defs/rational" },
+                "maximum": { "$ref": "#/$defs/rational" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "closure": {
+            "type": "object",
+            "required": ["slope", "intercept"],
+            "properties": {
+              "slope": { "const": 0 },
+              "intercept": { "const": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "work": {
+      "type": "object",
+      "required": ["denominatorsVisited", "numeratorCandidates", "uniqueEvents", "cellsReturned"],
+      "properties": {
+        "denominatorsVisited": { "type": "integer", "minimum": 0 },
+        "numeratorCandidates": { "type": "integer", "minimum": 0 },
+        "uniqueEvents": { "type": "integer", "minimum": 0 },
+        "cellsReturned": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "$defs": {
+    "rational": {
+      "type": "object",
+      "required": ["numerator", "denominator"],
+      "properties": {
+        "numerator": { "type": "integer" },
+        "denominator": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

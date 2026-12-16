@@ -8,5 +8,10 @@
     "version": "1.0.0",
     "schema": "contracts/certificate.schema.json",
     "sha256": "4890d7e7bd4dd280b48411d6f0435c76b867e233ea86923a2ee1f46a4cb51f81"
+  },
+  "interval-certificate": {
+    "version": "1.0.0",
+    "schema": "contracts/interval-certificate.schema.json",
+    "sha256": "d1a3b96998384b4c594315186a3a157a33bf9368f5ea507034fecd60ae3c8aa4"
   }
 }
