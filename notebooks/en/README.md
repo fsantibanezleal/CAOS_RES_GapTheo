@@ -4,7 +4,7 @@ A bilingual research sequence on finite circle rotations. The notebooks call the
 
 ## Topics
 
-| Topic | Scope | Level 3 |
+| Topic | Scope | Comparison with published methods |
 |---|---|---|
 | [01-getting-started](01-getting-started/) | Circular ordering and the insertion mechanism | No level 3: research context is treated in topic 02 |
 | [02-arithmetic-and-boundaries](02-arithmetic-and-boundaries/) | Farey and continued-fraction scales, rational boundaries, allocation controls, and research context | [03-research-perspectives](02-arithmetic-and-boundaries/03-research-perspectives.ipynb) |
@@ -19,6 +19,6 @@ A bilingual research sequence on finite circle rotations. The notebooks call the
 | [02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb](02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb) | 2 | Rational periodicity and non-rotation allocation controls |
 | [02-arithmetic-and-boundaries/03-research-perspectives.ipynb](02-arithmetic-and-boundaries/03-research-perspectives.ipynb) | 3 | Literature perspectives and the boundary of the app’s contribution |
 
-## Beyond the state of the art
+## Contribution boundary
 
-None claimed. The product contributes an integrated, reproducible finite exploration and does not claim a new theorem or a new classification.
+These lessons teach the currently implemented direct, arithmetic, dynamical, and topology readings. They do not claim a new theorem or classification.

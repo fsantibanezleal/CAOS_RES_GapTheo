@@ -11,5 +11,13 @@
   "holder": "Felipe Santibáñez-Leal",
   "year": 2026,
   "app": "surface",
-  "focus": true
+  "focus": true,
+  "method_entrypoints": [
+    "pipeline.gaptheo.model.certificate",
+    "pipeline.gaptheo.model.gap_partition",
+    "pipeline.gaptheo.model.farey_bracket",
+    "pipeline.gaptheo.model.continued_fraction",
+    "pipeline.gaptheo.model.dual_return_gaps"
+  ],
+  "method_packages": []
 }

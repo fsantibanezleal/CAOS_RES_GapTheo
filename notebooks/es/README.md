@@ -4,7 +4,7 @@ Secuencia bilingüe de investigación sobre rotaciones finitas del círculo. Los
 
 ## Temas
 
-| Tema | Alcance | Nivel 3 |
+| Tema | Alcance | Comparación con métodos publicados |
 |---|---|---|
 | [01-getting-started](01-getting-started/) | Orden circular y mecanismo de inserción | Sin nivel 3: el contexto de investigación se trata en el tema 02 |
 | [02-arithmetic-and-boundaries](02-arithmetic-and-boundaries/) | Escalas de Farey y fracciones continuas, fronteras racionales, controles de asignación y contexto de investigación | [03-research-perspectives](02-arithmetic-and-boundaries/03-research-perspectives.ipynb) |
@@ -19,6 +19,6 @@ Secuencia bilingüe de investigación sobre rotaciones finitas del círculo. Los
 | [02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb](02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb) | 2 | Periodicidad racional y controles de asignación ajenos a rotaciones |
 | [02-arithmetic-and-boundaries/03-research-perspectives.ipynb](02-arithmetic-and-boundaries/03-research-perspectives.ipynb) | 3 | Perspectivas de la literatura y alcance de la contribución de la aplicación |
 
-## Más allá del estado del arte
+## Límite de la contribución
 
-No se afirma novedad. El producto integra una exploración finita y reproducible; no afirma un teorema ni una clasificación nuevos.
+Estas lecciones enseñan las lecturas directas, aritméticas, dinámicas y topológicas implementadas. No afirman un teorema ni una clasificación nuevos.
