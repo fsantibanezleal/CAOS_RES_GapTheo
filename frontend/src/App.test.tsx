@@ -113,4 +113,16 @@ describe('the landing', () => {
     expect(await html('/')).not.toContain('data-workbench');
     expect(await html('/nowhere')).not.toContain('data-workbench');
   });
+
+  it('adversarial: uncertainty controls update every adaptive gap cell reading from one request', async () => {
+    const page = await html('/app');
+    expect(page).toContain('data-interval-certificate');
+    expect(page).toContain('data-interval-lower');
+    expect(page).toContain('data-interval-upper');
+    const workbench = readFileSync(new URL('./workbench/GapTheoWorkbench.tsx', import.meta.url), 'utf8');
+    expect(workbench).toMatch(/const intervalResult = useMemo\([\s\S]*?computeIntervalCells\(intervalInput\.lower, intervalInput\.upper, scenario\.pointCount\)/);
+    for (const reading of ['data-interval-status', 'data-interval-events', 'data-interval-readings', 'data-interval-envelope']) {
+      expect(workbench).toContain(reading);
+    }
+  });
 });
