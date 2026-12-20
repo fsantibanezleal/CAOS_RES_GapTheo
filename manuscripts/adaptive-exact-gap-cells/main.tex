@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,longtable}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{3em}
+\newcommand{\doctype}{Preprint}
+\newcommand{\docversion}{v0.1.0}
+\newcommand{\docdate}{20 December 2026}
+\newcommand{\versiondoi}{10.5281/zenodo.0000000}
+\newcommand{\conceptdoi}{10.5281/zenodo.0000000}
+\newcommand{\docrepo}{github.com/fsantibanezleal/CAOS\_RES\_GapTheo}
+\newcommand{\headerblock}{%
+\begin{center}\fbox{\parbox{0.94\textwidth}{\small\raggedright
+\textbf{\doctype} \quad$\cdot$\quad \docversion, \docdate \quad$\cdot$\quad Licence CC BY 4.0\\[2pt]
+CAOS Research programme \quad$\cdot$\quad GapTheo finite circle rotations\\[2pt]
+Version DOI \href{https://doi.org/\versiondoi}{\texttt{\versiondoi}} \quad$\cdot$\quad concept DOI (always latest) \href{https://doi.org/\conceptdoi}{\texttt{\conceptdoi}}\\[2pt]
+Not peer reviewed. Source code, data and computational records: \href{https://\docrepo}{\texttt{\docrepo}}
+}}\end{center}\vspace{4pt}}
+\title{Local exact uncertainty cells reduce Farey candidate inspection in finite circle rotations}
+\author{Felipe Santib\'a\~nez-Leal}
+\date{}
+\begin{document}
+\maketitle
+\headerblock
+
+\begin{abstract}
+Finite circle-rotation orderings change at rational values whose denominators are below the selected point count. A rounded midpoint can describe one orbit but cannot certify every value in an uncertainty interval, while materializing the complete finite-order Farey atlas performs work unrelated to a narrow request. Adaptive Exact Gap Cells accepts rational lower and upper bounds, enumerates only order events inside them, decomposes the request into maximal open cells, and represents every cyclic gap on each cell by an integer-affine function with a rational enclosure. We compare it with full Farey-atlas materialization and a floating-midpoint arm on thirty frozen synthetic intervals at six point counts from 16 to 512 and five rational center families. No returned stable certificate failed the exact quarter, midpoint, or three-quarter probes. All thirty cases inspected fewer numerator candidates than the full atlas. The median local-to-full candidate ratio was 0.000652, with interquartile range 0 to 0.001898 and maximum 0.007407. These results satisfy the fixed criterion of zero false stable certificates, reduced work in at least 95 percent of narrow cases, and median ratio at most 0.25. The comparison measures exact candidate inspection, not asymptotic complexity or universal wall-clock speed. Python Fraction and browser BigInt implementations agree on contract fixtures and refusal paths. The method provides a scoped exact uncertainty certificate; it does not alter the three-gap theorem.
+\end{abstract}
+
+\section{Introduction}\label{msec:introduction}
+
+The uncertain finite rotation input is fixed by inspectable objects rather than by a favorable visual pattern. The relevant objects are a rational lower bound; a rational upper bound; finite point count; required orbit orders and gap envelopes. Each object has one producer and at least one consumer in the repository, so a reader can follow the value from the input contract to the committed artifact and then to the browser view. This separation matters because a finite decimal, a theorem hypothesis, and an observed finite partition answer different questions. The calculation reports which one is being used before presenting any count. It retains raw arrays alongside summaries, which makes rounding, grouping, and boundary choices visible. The resulting evidence can be recomputed without interpreting pixels or trusting a narrative transcription.
+
+For uncertain finite rotation input, the operational convention is deliberately finite. Point count means the number of generated points, indexing begins at zero, the phase is reduced modulo one, and the final gap wraps from the largest sorted residue to the smallest. A rational input remains a periodic boundary case even when its finite gap inventory happens to obey a three-length bound. A numeric input remains unverified with respect to irrationality. Allocation controls carry their own provenance and never inherit a theorem label from their geometry. These distinctions make the same interface suitable for positive examples, negative controls, and exact boundary experiments without changing the meaning of a status label.
+
+The principal consequence is an exact local decomposition that refuses to infer interval stability from one representative value. That consequence is narrower than a universal theorem claim. It identifies what the implementation computes, why the computation is stable under its stated assumptions, and which observation would falsify the interpretation. The report therefore connects every displayed number to a formula, a contract field, a comparison arm, or a validation check. Where a result depends on the selected finite cases, the cases and their synthetic provenance are stated. Where timing depends on a machine, timing is treated as reproducibility information rather than as the scientific outcome.
+
+The evidence for uncertain finite rotation input is interpreted through invariants and counter-regimes together. A successful example alone cannot distinguish a robust calculation from one that merely agrees on an easy input. The implementation therefore retains rational collisions, near-boundary perturbations, nonrotation allocations, and refusal cases beside eligible rotations. Each counter-regime changes one premise while preserving enough of the input structure to locate the source of disagreement. This design supports a specific conclusion: a result is accepted only in the units and domain named by its contract. Broader mathematical implications require a separate derivation, and broader empirical implications require new independently designed cases.
+
+Circle-rotation gaps connect elementary sorting with continued fractions, Farey neighbors, words, lattices, and interval exchanges. Software adds a boundary problem: the ordering is combinatorial, while the common input is a rounded decimal. The proposed method treats uncertainty as an interval rather than hiding it behind display precision. Its central question is whether local exact event enumeration can preserve stable-certificate soundness while inspecting fewer numerator candidates than complete finite-order atlas materialization.
+
+The contributions are an exact interval contract, a local event scan, maximal open order cells, integer-affine gap formulas with endpoint enclosures, symbolic unit closure, and a frozen paired comparison. The main result is supported by Table~\ref{mtab:results} and Figure~\ref{mfig:paired}. Every case in the authored narrow suite required less candidate inspection; the median ratio was 0.000652. The result is deliberately scoped to this exact-work metric and suite.
+
+\section{Related work}\label{msec:related}
+
+The published basis is fixed by inspectable objects rather than by a favorable visual pattern. The relevant objects are three-gap bounds; Farey-cell permutations; continued-fraction navigation; exact predicates; validated numerics. Each object has one producer and at least one consumer in the repository, so a reader can follow the value from the input contract to the committed artifact and then to the browser view. This separation matters because a finite decimal, a theorem hypothesis, and an observed finite partition answer different questions. The calculation reports which one is being used before presenting any count. It retains raw arrays alongside summaries, which makes rounding, grouping, and boundary choices visible. The resulting evidence can be recomputed without interpreting pixels or trusting a narrative transcription.
+
+For published basis, the operational convention is deliberately finite. Point count means the number of generated points, indexing begins at zero, the phase is reduced modulo one, and the final gap wraps from the largest sorted residue to the smallest. A rational input remains a periodic boundary case even when its finite gap inventory happens to obey a three-length bound. A numeric input remains unverified with respect to irrationality. Allocation controls carry their own provenance and never inherit a theorem label from their geometry. These distinctions make the same interface suitable for positive examples, negative controls, and exact boundary experiments without changing the meaning of a status label.
+
+The principal consequence is a novelty boundary in which the composition and certificate contract are tested, while each mathematical ingredient remains attributed. That consequence is narrower than a universal theorem claim. It identifies what the implementation computes, why the computation is stable under its stated assumptions, and which observation would falsify the interpretation. The report therefore connects every displayed number to a formula, a contract field, a comparison arm, or a validation check. Where a result depends on the selected finite cases, the cases and their synthetic provenance are stated. Where timing depends on a machine, timing is treated as reproducibility information rather than as the scientific outcome.
+
+The evidence for published basis is interpreted through invariants and counter-regimes together. A successful example alone cannot distinguish a robust calculation from one that merely agrees on an easy input. The implementation therefore retains rational collisions, near-boundary perturbations, nonrotation allocations, and refusal cases beside eligible rotations. Each counter-regime changes one premise while preserving enough of the input structure to locate the source of disagreement. This design supports a specific conclusion: a result is accepted only in the units and domain named by its contract. Broader mathematical implications require a separate derivation, and broader empirical implications require new independently designed cases.
+
+The finite gap bound originates in work by Sos, Suranyi, Swierczkowski, Slater, and later expositions \cite{sos1958,suranyi1958,swierczkowski1958,slater1967,ravenstein1988,alessandri1998,hamada2023}. Farey permutations and the constancy of fractional-part order between rational events are prior results \cite{shutov2014,liechty2022}. Formal developments clarify the difference between a checked theorem and a numerical visualization \cite{mayero2000,vandoorn2024}.
+
+Lattice, interval-exchange, word, topology, and higher-dimensional perspectives give related but nonidentical objects \cite{marklof2017,taha2018,haynes2020,berthe2015,dasgupta2023,suarez2026,edelsbrunner2010,ghrist2008}. Exact rational arithmetic and Farey navigation are mature \cite{flint2026,khinchin1964,hardy2008,graham1994,brent2010,pawlewicz2009}. Interval analysis and adaptive exact predicates establish the general principle that a combinatorial decision near a boundary needs validated arithmetic \cite{moore1966,tucker2011,shewchuk1997,priest1991,goldberg1991,ieee2019}. Sorting, discrepancy, and quasirandom sequence references provide the finite computational background \cite{knuth1998,niederreiter1992,kuipers1974,cormen2022}.
+
+None of these sources is treated as an absent baseline. The full Farey atlas is executed by the product on exactly the same intervals as the proposed scan. The floating-midpoint arm is also executed because it represents a common but weaker decision rule. The contribution tested here is the local certificate composition: interval-restricted event enumeration, open-cell ordering, affine gap envelopes, exact closure, typed refusals, and paired work accounting.
+
+\section{Problem formulation}\label{msec:problem}
+
+The formal interval problem is fixed by inspectable objects rather than by a favorable visual pattern. The relevant objects are closed rational request interval; finite order N; rational event set; maximal open components. Each object has one producer and at least one consumer in the repository, so a reader can follow the value from the input contract to the committed artifact and then to the browser view. This separation matters because a finite decimal, a theorem hypothesis, and an observed finite partition answer different questions. The calculation reports which one is being used before presenting any count. It retains raw arrays alongside summaries, which makes rounding, grouping, and boundary choices visible. The resulting evidence can be recomputed without interpreting pixels or trusting a narrative transcription.
+
+For formal interval problem, the operational convention is deliberately finite. Point count means the number of generated points, indexing begins at zero, the phase is reduced modulo one, and the final gap wraps from the largest sorted residue to the smallest. A rational input remains a periodic boundary case even when its finite gap inventory happens to obey a three-length bound. A numeric input remains unverified with respect to irrationality. Allocation controls carry their own provenance and never inherit a theorem label from their geometry. These distinctions make the same interface suitable for positive examples, negative controls, and exact boundary experiments without changing the meaning of a status label.
+
+The principal consequence is a complete list of order cells and gap functions over every nonboundary value in the request. That consequence is narrower than a universal theorem claim. It identifies what the implementation computes, why the computation is stable under its stated assumptions, and which observation would falsify the interpretation. The report therefore connects every displayed number to a formula, a contract field, a comparison arm, or a validation check. Where a result depends on the selected finite cases, the cases and their synthetic provenance are stated. Where timing depends on a machine, timing is treated as reproducibility information rather than as the scientific outcome.
+
+The evidence for formal interval problem is interpreted through invariants and counter-regimes together. A successful example alone cannot distinguish a robust calculation from one that merely agrees on an easy input. The implementation therefore retains rational collisions, near-boundary perturbations, nonrotation allocations, and refusal cases beside eligible rotations. Each counter-regime changes one premise while preserving enough of the input structure to locate the source of disagreement. This design supports a specific conclusion: a result is accepted only in the units and domain named by its contract. Broader mathematical implications require a separate derivation, and broader empirical implications require new independently designed cases.
+
+For $N\ge2$, define $O_N(\alpha)$ as the stable ordering of indices $0,\ldots,N-1$ by the values $\{n\alpha\}$. An ordering change can occur only when two values coincide, which implies $(i-j)\alpha\in\mathbb Z$ and hence a rational alpha with reduced denominator below N. For rational bounds $0\le\ell\le u\le1$, define
+\begin{equation}E_N([\ell,u])=\{p/q\in[\ell,u]:1\le q<N,\gcd(p,q)=1\}.\label{meq:events}\end{equation}
+The output must identify all elements of this set inside the request, every open component after removing them, one exact witness per component, the orbit ordering at that witness, and the affine representation of each circular gap. A stable status is permitted only when the event set is empty. A partitioned status exposes the cuts. Invalid requests are represented as typed refusals.
+
+The primary metric counts numerator candidates inspected before fraction reduction. For local and full arms,
+\begin{equation}\rho=\frac{C_{\mathrm{local}}}{C_{\mathrm{full}}}.\label{meq:ratio}\end{equation}
+The predictions stated before aggregation are zero false stable certificates, reduced candidate work in at least 95 percent of intervals satisfying width at most $1/N^2$, and median ratio at most 0.25.
+
+\begin{table}[ht]
+\centering
+\caption{Notation for the exact interval method, including the finite order, rational bounds, event set, and candidate-work quantities.}\label{tab:notation}
+\begin{tabular}{ll}\toprule
+Symbol & Meaning \\ \midrule
+$N$ & finite point count \\
+$[\ell,u]$ & rational uncertainty request \\
+$E_N$ & reduced finite-order events \\
+$s_i,t_i$ & affine gap coefficients \\
+$C_{\mathrm{local}}$ & local numerator candidates \\
+$C_{\mathrm{full}}$ & full-atlas candidates \\
+$\rho$ & paired candidate ratio \\
+\bottomrule\end{tabular}
+\end{table}
+Table~\ref{tab:notation} fixes the symbols used by the derivation and serialized work fields.
+
+\section{Proposed method}\label{msec:method}
+
+
+The Adaptive Exact Gap Cells procedure starts from the same serialized scenario used by every linked view. Its mathematical idea is that a rational uncertainty interval is cut only at finite-order events found inside the request. This makes the procedure auditable at the finite level: no limiting argument is substituted for the actual sample, and no graphical grouping is accepted before the raw values are retained. The principal output is event cuts, open cells, exact orderings, affine gaps, and work counters. The implementation requires rational endpoints, N at most 512 in the reference lane, and a cell limit. Those assumptions are checked before computation, and a failed assumption produces a boundary, contrast, warning, or refusal state rather than a silent fallback.
+
+The governing relation begins with
+\begin{equation}
+E_N([\ell,u])=\{p/q\in[\ell,u]:1\le q<N,\gcd(p,q)=1\}.
+\label{eq:method-exact-one}
+\end{equation}
+Every symbol is tied to the notation of Table~\ref{tab:notation}. The implementation evaluates this relation in the domain appropriate to the input. Ordinary orbit displays use deterministic binary floating arithmetic while preserving the normalized inputs. Exact uncertainty requests use rational integers through Python Fraction in the reference lane and BigInt fractions in the browser lane. This choice prevents a rounded midpoint from deciding a combinatorial order change. The reported status therefore reflects the arithmetic domain and not merely the magnitude of a residual.
+
+The second invariant is
+\begin{equation}
+\Delta_i(\alpha)=s_i\alpha+t_i,\qquad \sum_i s_i=0,\quad\sum_i t_i=1.
+\label{eq:method-exact-two}
+\end{equation}
+Equation~\ref{eq:method-exact-two} is evaluated or checked by the production path rather than included only as exposition. Its residual, ordering, multiplicity, or identity enters the certificate fields consumed by the tests and views. A reader can change one scenario field and inspect which intermediate arrays change. This sensitivity path is important near rational boundaries, where a tiny numeric perturbation may change ordering while leaving a rounded plot apparently unchanged.
+
+The production entry point is \texttt{pipeline.gaptheo.interval\_cells.interval\_certificate}. Its computational cost is described by the fact that the local scan visits N-1 denominators and candidates proportional to interval width. The reference implementation favors explicit intermediate values and deterministic ordering over a hidden optimization. Parameters are therefore few: the point count, phase, declared input mode, allocator, optional target width, grouping tolerance, and exact interval limits. The selected values are serialized with the result. There is no learned parameter, training split, or optimizer state in this procedure. Repetition is needed only to test deterministic replay, not to estimate a stochastic model.
+
+Validation uses exact probes, full-atlas parity, browser BigInt parity, and the frozen comparison. These checks do not compare two wrappers around one implementation. Small manufactured cases have values calculable by hand; exact rational cases expose collisions; near-boundary cases expose sensitivity; and linked browser/reference tests compare independent numeric representations. The procedure also retains a negative condition: the measured reduction is scoped to narrow synthetic intervals and is not an asymptotic theorem. That limitation is printed where a reader might otherwise generalize the result. It is a functional part of the method because it controls eligibility, status, and the language of the result.
+
+The method contributes one well-defined view of the finite problem. It is interpreted together with the direct gap oracle, contract validation, and provenance fields. Agreement strengthens the finite certificate only where assumptions overlap. Disagreement triggers an inspectable diagnostic containing the raw order, gaps, arithmetic prediction, and status. This design avoids choosing whichever arm produces the more attractive count. It also makes extension possible: a new allocator or arithmetic lens must declare its units, deterministic tie policy, applicable regime, and independent validation before it can share the certificate vocabulary.
+
+In practical use, the reader first inspects the declared regime and normalized inputs, then the intermediate arrays, then the summary. This order prevents a compact count from hiding a collision, tolerance merge, unit change, or inapplicable theorem label. The same order structures the tests: fixtures assert inputs and raw values before asserting derived prose statuses. A method that cannot expose its intermediate representation does not enter the shared certificate. This requirement costs some storage but makes cross-language parity and future reimplementation possible. It also identifies the precise artifact that must change when a numerical convention is revised.
+
+For each denominator q, the first and last candidate numerators are computed without floating conversion:
+\begin{equation}p_{\min}(q)=\lceil q\ell\rceil,\qquad p_{\max}(q)=\lfloor qu\rfloor.\label{meq:bounds}\end{equation}
+Only that integer range is visited. Fractions are reduced and retained when their reduced denominator remains below N. Duplicate values generated by noncoprime pairs collapse in a set. Sorted unique events joined with the two request endpoints define candidate cells.
+
+At an interior witness, floors $\lfloor n\alpha\rfloor$ are constant relative to the fixed ordering. For adjacent orbit indices i and j, the nonwrap gap is
+\begin{equation}\Delta_{ij}(\alpha)=(j-i)\alpha+\lfloor i\alpha\rfloor-\lfloor j\alpha\rfloor.\label{meq:affine}\end{equation}
+The wrap gap adds one. Endpoint evaluation gives an exact rational minimum and maximum because an affine function reaches its extrema at an endpoint. The algorithm checks
+\begin{equation}\sum_i s_i=0,\qquad\sum_i t_i=1,\label{meq:closure}\end{equation}
+which proves unit closure identically on the open cell.
+
+\begin{algorithm}[ht]
+\caption{Adaptive exact gap cells for one rational uncertainty request and finite point count}\label{malg:exact}
+\begin{algorithmic}[1]\State Validate bounds, point count, and cell limit\For{$q=1$ to $N-1$}\State Compute exact integer numerator bounds\For{$p=p_{\min}(q)$ to $p_{\max}(q)$}\State Reduce and retain the rational event when eligible\EndFor\EndFor\State Sort unique events and endpoints\For{each positive-width adjacent pair}\State Select an exact interior witness\State Sort orbit indices exactly\State Derive affine gaps and endpoint enclosures\State Assert symbolic unit closure\EndFor\State Emit typed status, events, cells, work, and hash\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{malg:exact} is implemented independently in Python and TypeScript arithmetic domains.
+
+The request validator is part of the method rather than a surrounding convenience. It first converts every supported representation to a reduced rational with positive denominator. It then checks the finite-order lower bound, the reference implementation limit, the order of the endpoints, and membership of both endpoints in the unit interval. A failed check returns the same top-level contract as a successful computation, with status \texttt{refused}, a stable reason code, empty events and cells, zero work counters, and a canonical hash. This behavior prevents a consumer from confusing a missing answer with a stable interval. The browser uses a lower point-count limit and cell limit, but it preserves the same reason vocabulary. A request valid offline can therefore be refused interactively without changing its mathematical meaning.
+
+Event enumeration deliberately counts numerator candidates before fraction reduction. At denominator q, every integer between the exact ceiling and floor is visited. The reduced fraction is retained only when its reduced denominator remains below N and the value lies inside the closed request. This second eligibility check matters because an unreduced pair can represent an event already generated at a smaller denominator. A set removes duplicates without altering the work count. The count measures arithmetic candidates inspected by each arm, while the unique-event count measures the mathematical cuts returned. Keeping both fields prevents an implementation from appearing efficient merely by reporting deduplicated output size.
+
+Endpoint events are retained as events even though they do not create a cell outside the request. Interior events divide the request into adjacent open pairs. The implementation constructs a cell only when the left endpoint is strictly less than the right endpoint. A midpoint is usually a valid witness, but it could itself be a reduced order event in other interval constructions. The fallback uses the mediant numerator and denominator of the two endpoints, which lies strictly between them. The witness is never interpreted as representative of the boundary values; it is used only to recover the ordering that remains constant throughout the open cell.
+
+Stable sorting uses the exact residue as the primary key and the generating index as the secondary key. Inside an open cell, residues are distinct, so the secondary key is inactive mathematically. It remains valuable at direct boundary probes and makes serialization deterministic. After ordering, the implementation derives one affine gap for each adjacent pair and a separate wrap gap. For slope s and intercept t, enclosure endpoints are
+\begin{equation}
+L_i=\min(s_i\ell_i+t_i,s_i u_i+t_i),\qquad U_i=\max(s_i\ell_i+t_i,s_i u_i+t_i).
+\label{meq:endpoints}
+\end{equation}
+The cell-specific bounds $\ell_i,u_i$ are event cuts, not necessarily the original request bounds. This distinction prevents one cell from claiming validity across an event assigned to its neighbor.
+
+The method's status vocabulary follows the topology of the request. A zero-width request that is an order event receives \texttt{boundary}; a zero-width non-event receives \texttt{stable} but returns no positive-width cell. A positive-width request with no event receives \texttt{stable} and one cell. A positive-width request containing one or more events receives \texttt{partitioned} and a sequence of cells. The work block always reports denominators visited, numerator candidates, unique events, and cells returned. These fields make refusal, zero-width, stable, and partitioned results distinguishable without parsing display text.
+
+Canonical hashing covers the payload before the hash field is attached. JSON keys are sorted and compact separators are used. The hash therefore changes when a request, event, formula, enclosure, reason, or work count changes, but not because a serializer chooses different whitespace. The hash is an integrity and replay identifier, not a mathematical proof. Mathematical validity comes from complete events, fixed-cell derivation, exact endpoint evaluation, and closure. The hash binds those objects so that notebook, browser, benchmark, and publication figures can identify the same computation.
+
+The local work relation can also be bounded using interval width $w=u-\ell$. For each denominator, the number of integers in the scaled interval is at most $qw+2$, which gives
+\begin{equation}
+C_{\mathrm{local}}\le w\frac{N(N-1)}{2}+2(N-1).
+\label{meq:widthbound}
+\end{equation}
+This inequality explains the benchmark design. When $w$ is proportional to $1/N^2$, the first term remains bounded while full numerator materialization grows quadratically. The additive endpoint term is linear and can dominate the local count. The bound does not remove the denominator loop and does not predict wall-clock speed, because rational reduction costs depend on integer sizes and language runtime. It does predict the numerator-candidate separation measured by the frozen protocol.
+
+The browser implementation mirrors these operations with BigInt arithmetic. Fractions are normalized by greatest common divisor; comparisons use cross multiplication; ceiling and floor are integer operations; event sets use canonical numerator-denominator keys; and affine endpoint values remain fractions until display formatting. Parity fixtures cover stable, partitioned, boundary, reversed, out-of-range, excessive-order, and excessive-cell paths. A visible decimal is derived only after the exact structure is complete. This order protects the certificate from the presentation layer and lets a reader inspect exact values beside compact formatted values.
+
+\section{Theory}\label{msec:theory}
+
+The theoretical basis is fixed by inspectable objects rather than by a favorable visual pattern. The relevant objects are collision equations; constant floors on open cells; affine endpoint extrema; telescoping closure. Each object has one producer and at least one consumer in the repository, so a reader can follow the value from the input contract to the committed artifact and then to the browser view. This separation matters because a finite decimal, a theorem hypothesis, and an observed finite partition answer different questions. The calculation reports which one is being used before presenting any count. It retains raw arrays alongside summaries, which makes rounding, grouping, and boundary choices visible. The resulting evidence can be recomputed without interpreting pixels or trusting a narrative transcription.
+
+For theoretical basis, the operational convention is deliberately finite. Point count means the number of generated points, indexing begins at zero, the phase is reduced modulo one, and the final gap wraps from the largest sorted residue to the smallest. A rational input remains a periodic boundary case even when its finite gap inventory happens to obey a three-length bound. A numeric input remains unverified with respect to irrationality. Allocation controls carry their own provenance and never inherit a theorem label from their geometry. These distinctions make the same interface suitable for positive examples, negative controls, and exact boundary experiments without changing the meaning of a status label.
+
+The principal consequence is sound open-cell orderings provided every reduced event below finite order is enumerated. That consequence is narrower than a universal theorem claim. It identifies what the implementation computes, why the computation is stable under its stated assumptions, and which observation would falsify the interpretation. The report therefore connects every displayed number to a formula, a contract field, a comparison arm, or a validation check. Where a result depends on the selected finite cases, the cases and their synthetic provenance are stated. Where timing depends on a machine, timing is treated as reproducibility information rather than as the scientific outcome.
+
+The evidence for theoretical basis is interpreted through invariants and counter-regimes together. A successful example alone cannot distinguish a robust calculation from one that merely agrees on an easy input. The implementation therefore retains rational collisions, near-boundary perturbations, nonrotation allocations, and refusal cases beside eligible rotations. Each counter-regime changes one premise while preserving enough of the input structure to locate the source of disagreement. This design supports a specific conclusion: a result is accepted only in the units and domain named by its contract. Broader mathematical implications require a separate derivation, and broader empirical implications require new independently designed cases.
+
+If $\{i\alpha\}=\{j\alpha\}$ for distinct indices below N, then $(i-j)\alpha$ is an integer. Therefore alpha is rational with a reduced denominator at most $|i-j|<N$. Between consecutive values of the complete event set, no equality can occur. A strict ordering can change only by an equality, so the index order is constant on each open component. This argument gives the event-completeness condition used by the implementation.
+
+For a fixed order and fixed floor values, every residue is $n\alpha-\lfloor n\alpha\rfloor$. Subtracting adjacent residues yields Equation~\ref{meq:affine}; the wrap adds one. Thus each gap is affine. The rational enclosure follows from monotonicity on a closed endpoint pair:
+\begin{equation}\Delta_i([a,b])=[\min(\Delta_i(a),\Delta_i(b)),\max(\Delta_i(a),\Delta_i(b))].\label{meq:enclosure}\end{equation}
+Summing adjacent differences telescopes. Slopes cancel because every orbit index appears once with positive and once with negative sign, while only the wrap contributes the unit intercept. The identity is exact, not a tolerance check.
+
+Local candidate work satisfies the finite bound
+\begin{equation}C_{\mathrm{local}}=\sum_{q=1}^{N-1}\max(0,\lfloor qu\rfloor-\lceil q\ell\rceil+1).\label{meq:localwork}\end{equation}
+Full materialization uses
+\begin{equation}C_{\mathrm{full}}=\sum_{q=1}^{N-1}(q+1)=\frac{(N-1)N}{2}+N-1.\label{meq:fullwork}\end{equation}
+For width w, the local inner range is approximately qw plus endpoint effects. This explains why narrow intervals can reduce candidate inspection while preserving the same outer denominator loop. It does not prove a uniform advantage for wide intervals.
+
+\section{Experimental design}\label{msec:design}
+
+The paired experiment is fixed by inspectable objects rather than by a favorable visual pattern. The relevant objects are thirty frozen synthetic requests; six point counts; five center families; three comparison arms; deterministic exact metrics. Each object has one producer and at least one consumer in the repository, so a reader can follow the value from the input contract to the committed artifact and then to the browser view. This separation matters because a finite decimal, a theorem hypothesis, and an observed finite partition answer different questions. The calculation reports which one is being used before presenting any count. It retains raw arrays alongside summaries, which makes rounding, grouping, and boundary choices visible. The resulting evidence can be recomputed without interpreting pixels or trusting a narrative transcription.
+
+For paired experiment, the operational convention is deliberately finite. Point count means the number of generated points, indexing begins at zero, the phase is reduced modulo one, and the final gap wraps from the largest sorted residue to the smallest. A rational input remains a periodic boundary case even when its finite gap inventory happens to obey a three-length bound. A numeric input remains unverified with respect to irrationality. Allocation controls carry their own provenance and never inherit a theorem label from their geometry. These distinctions make the same interface suitable for positive examples, negative controls, and exact boundary experiments without changing the meaning of a status label.
+
+The principal consequence is a comparison whose work counts are paired by request and whose timings are secondary. That consequence is narrower than a universal theorem claim. It identifies what the implementation computes, why the computation is stable under its stated assumptions, and which observation would falsify the interpretation. The report therefore connects every displayed number to a formula, a contract field, a comparison arm, or a validation check. Where a result depends on the selected finite cases, the cases and their synthetic provenance are stated. Where timing depends on a machine, timing is treated as reproducibility information rather than as the scientific outcome.
+
+The evidence for paired experiment is interpreted through invariants and counter-regimes together. A successful example alone cannot distinguish a robust calculation from one that merely agrees on an easy input. The implementation therefore retains rational collisions, near-boundary perturbations, nonrotation allocations, and refusal cases beside eligible rotations. Each counter-regime changes one premise while preserving enough of the input structure to locate the source of disagreement. This design supports a specific conclusion: a result is accepted only in the units and domain named by its contract. Broader mathematical implications require a separate derivation, and broader empirical implications require new independently designed cases.
+\begin{table}[ht]
+\centering
+\caption{Frozen exact-interval experiment with paired arms, deterministic metrics, and acceptance conditions applied to all thirty authored cases.}\label{mtab:design}
+\begin{tabular}{lll}\toprule
+Element & Setting & Purpose \\ \midrule
+orders & 16, 32, 64, 128, 256, 512 & scale \\
+centers & five rational families & event diversity \\
+half-width & $1/(8N^2)$ & narrow requests \\
+local arm & exact restricted scan & proposal \\
+full arm & full Farey materialization & baseline \\
+midpoint arm & binary floating gaps & diagnostic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{mtab:design} specifies the design. Each case is synthetic and carries exact rational endpoints. The full arm and local arm are run on the same bounds and N. The midpoint arm receives the exact midpoint converted to float and reports whether its single orbit appears to have no more than three grouped lengths. It is not permitted to produce an interval-stability certificate.
+
+There are no random seeds because all arms are deterministic. Case-to-case variation is summarized by the median and interquartile range. The primary conditions are Boolean or rank summaries rather than parametric estimates. The interquartile range is reported as descriptive uncertainty over the fixed case suite. Wall-clock nanoseconds are retained in the artifact but excluded from inference. The soundness probe evaluates exact quarter, midpoint, and three-quarter values within each stable cell and checks both ordering and every enclosure.
+
+\begin{table}[ht]
+\centering
+\caption{Typed exact-certificate statuses and their required payload shapes for successful, boundary, partitioned, and refused interval requests.}\label{mtab:statuses}
+\begin{tabular}{lll}\toprule
+Status & Cells & Interpretation \\ \midrule
+stable & zero or one & no interior event \\
+boundary & zero & point is an event \\
+partitioned & one or more & events exposed \\
+refused & zero & reason required \\
+\bottomrule\end{tabular}
+\end{table}
+Table~\ref{mtab:statuses} is checked by both language implementations. The shape prevents a refused request from masquerading as an empty stable interval.
+
+\section{Results}\label{msec:results}
+
+The experimental outcome is fixed by inspectable objects rather than by a favorable visual pattern. The relevant objects are zero false stable probes; thirty reduced-work cases; median ratio 0.000652; interquartile range 0 to 0.001898; maximum ratio 0.007407. Each object has one producer and at least one consumer in the repository, so a reader can follow the value from the input contract to the committed artifact and then to the browser view. This separation matters because a finite decimal, a theorem hypothesis, and an observed finite partition answer different questions. The calculation reports which one is being used before presenting any count. It retains raw arrays alongside summaries, which makes rounding, grouping, and boundary choices visible. The resulting evidence can be recomputed without interpreting pixels or trusting a narrative transcription.
+
+For experimental outcome, the operational convention is deliberately finite. Point count means the number of generated points, indexing begins at zero, the phase is reduced modulo one, and the final gap wraps from the largest sorted residue to the smallest. A rational input remains a periodic boundary case even when its finite gap inventory happens to obey a three-length bound. A numeric input remains unverified with respect to irrationality. Allocation controls carry their own provenance and never inherit a theorem label from their geometry. These distinctions make the same interface suitable for positive examples, negative controls, and exact boundary experiments without changing the meaning of a status label.
+
+The principal consequence is support for the local exact-work prediction on the frozen narrow suite. That consequence is narrower than a universal theorem claim. It identifies what the implementation computes, why the computation is stable under its stated assumptions, and which observation would falsify the interpretation. The report therefore connects every displayed number to a formula, a contract field, a comparison arm, or a validation check. Where a result depends on the selected finite cases, the cases and their synthetic provenance are stated. Where timing depends on a machine, timing is treated as reproducibility information rather than as the scientific outcome.
+
+The evidence for experimental outcome is interpreted through invariants and counter-regimes together. A successful example alone cannot distinguish a robust calculation from one that merely agrees on an easy input. The implementation therefore retains rational collisions, near-boundary perturbations, nonrotation allocations, and refusal cases beside eligible rotations. Each counter-regime changes one premise while preserving enough of the input structure to locate the source of disagreement. This design supports a specific conclusion: a result is accepted only in the units and domain named by its contract. Broader mathematical implications require a separate derivation, and broader empirical implications require new independently designed cases.
+\begin{table}[ht]
+\centering
+\caption{Main paired comparison across thirty synthetic intervals, including descriptive interquartile variation and the fixed acceptance thresholds.}\label{mtab:results}
+\begin{tabular}{lll}\toprule
+Metric & Result & Threshold \\ \midrule
+false stable certificates & 0 & 0 \\
+reduced-work cases & 30/30 & at least 29/30 \\
+reduced-work share & 1.000 & at least 0.950 \\
+median ratio & 0.000652 & at most 0.250 \\
+interquartile range & [0, 0.001898] & descriptive \\
+maximum ratio & 0.007407 & descriptive \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{mtab:results} shows that every fixed condition passed. A ratio of zero means that exact scaled bounds contained no numerator candidate at any denominator below N; the algorithm still visited denominators and returned a stable cell. The maximum ratio remains more than thirty times below the acceptance maximum. The interquartile range shows that at least half the cases required at most 0.19 percent of full numerator candidates.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/paired-candidates.pdf}
+\caption{Paired full-atlas and local exact numerator candidates for every frozen request, with finite order represented by point color.}\label{mfig:paired}
+\end{figure}
+
+Figure~\ref{mfig:paired} is the most direct evidence for the title: every local count is below its paired full count.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/candidate-ratio.pdf}
+\caption{Median exact candidate ratio at each finite order, compared with the fixed maximum accepted median ratio of one quarter.}\label{mfig:ratio}
+\end{figure}
+
+Figure~\ref{mfig:ratio} shows no reversal as N increases across the selected powers of two.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/event-counts.pdf}
+\caption{Exact rational event counts within each interval, retaining partitioned requests instead of filtering them from the work comparison.}\label{mfig:events}
+\end{figure}
+
+Figure~\ref{mfig:events} confirms that the suite contains both event-free and event-containing requests.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/center-ratios.pdf}
+\caption{Candidate-ratio distributions separated by rational center family, making authored case-family variation visible rather than only reporting an aggregate.}\label{mfig:centers}
+\end{figure}
+
+Figure~\ref{mfig:centers} shows that reduced work is not confined to one center label.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/criterion-outcomes.pdf}
+\caption{Normalized margins for stable-certificate soundness, reduced-work share, and median candidate ratio under the fixed criterion.}\label{mfig:criterion}
+\end{figure}
+
+Figure~\ref{mfig:criterion} separates the three acceptance conditions rather than collapsing them into one score.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/status-comparison.pdf}
+\caption{Floating midpoint classifications beside exact interval statuses, demonstrating that one representative orbit cannot describe all boundary cuts.}\label{mfig:status}
+\end{figure}
+
+Figure~\ref{mfig:status} illustrates why the midpoint arm remains diagnostic and cannot certify an interval.
+
+\section{Ablation}\label{msec:ablation}
+
+The component ablation is fixed by inspectable objects rather than by a favorable visual pattern. The relevant objects are local restriction; fraction reduction; event cuts; affine enclosures; typed refusal limits. Each object has one producer and at least one consumer in the repository, so a reader can follow the value from the input contract to the committed artifact and then to the browser view. This separation matters because a finite decimal, a theorem hypothesis, and an observed finite partition answer different questions. The calculation reports which one is being used before presenting any count. It retains raw arrays alongside summaries, which makes rounding, grouping, and boundary choices visible. The resulting evidence can be recomputed without interpreting pixels or trusting a narrative transcription.
+
+For component ablation, the operational convention is deliberately finite. Point count means the number of generated points, indexing begins at zero, the phase is reduced modulo one, and the final gap wraps from the largest sorted residue to the smallest. A rational input remains a periodic boundary case even when its finite gap inventory happens to obey a three-length bound. A numeric input remains unverified with respect to irrationality. Allocation controls carry their own provenance and never inherit a theorem label from their geometry. These distinctions make the same interface suitable for positive examples, negative controls, and exact boundary experiments without changing the meaning of a status label.
+
+The principal consequence is an explanation of which component reduces work and which components protect correctness. That consequence is narrower than a universal theorem claim. It identifies what the implementation computes, why the computation is stable under its stated assumptions, and which observation would falsify the interpretation. The report therefore connects every displayed number to a formula, a contract field, a comparison arm, or a validation check. Where a result depends on the selected finite cases, the cases and their synthetic provenance are stated. Where timing depends on a machine, timing is treated as reproducibility information rather than as the scientific outcome.
+
+The evidence for component ablation is interpreted through invariants and counter-regimes together. A successful example alone cannot distinguish a robust calculation from one that merely agrees on an easy input. The implementation therefore retains rational collisions, near-boundary perturbations, nonrotation allocations, and refusal cases beside eligible rotations. Each counter-regime changes one premise while preserving enough of the input structure to locate the source of disagreement. This design supports a specific conclusion: a result is accepted only in the units and domain named by its contract. Broader mathematical implications require a separate derivation, and broader empirical implications require new independently designed cases.
+\begin{table}[ht]
+\centering
+\caption{Component-level ablation and failure interpretation derived from executing the corresponding comparison or disabling one certificate guarantee.}\label{mtab:ablation}
+\begin{tabular}{lll}\toprule
+Component removed & Observed or implied effect & Interpretation \\ \midrule
+local bounds & ratio becomes 1 & work benefit removed \\
+event cuts & false stability possible & soundness removed \\
+affine envelopes & ordering only & uncertainty weakened \\
+symbolic closure & missing invariant & corruption harder to detect \\
+cell limit & unbounded response size & browser risk \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{mtab:ablation} distinguishes measured and logical ablations. Replacing local numerator bounds with complete ranges is exactly the full-atlas arm, so candidate ratio becomes one by construction. Removing event cuts permits an interval containing a collision to be labelled stable. Removing envelopes retains ordering but loses exact gap uncertainty. Removing symbolic closure would not necessarily change a correct output, but it would remove an invariant that detects implementation corruption. Removing cell limits changes safety rather than mathematics and can make a browser request unresponsive.
+
+The floating-midpoint arm is a practical ablation of interval reasoning. It computes a valid single finite orbit but discards uncertainty width and internal events. Its frequent stable appearance cannot refute the exact partitioned status because the two outputs quantify different domains. This negative result motivates keeping midpoint visualization while preventing it from issuing stable interval language.
+
+\section{Discussion}\label{msec:discussion}
+
+The result interpretation is fixed by inspectable objects rather than by a favorable visual pattern. The relevant objects are width-dependent numerator ranges; complete exact events; affine gap uncertainty; paired deterministic counts. Each object has one producer and at least one consumer in the repository, so a reader can follow the value from the input contract to the committed artifact and then to the browser view. This separation matters because a finite decimal, a theorem hypothesis, and an observed finite partition answer different questions. The calculation reports which one is being used before presenting any count. It retains raw arrays alongside summaries, which makes rounding, grouping, and boundary choices visible. The resulting evidence can be recomputed without interpreting pixels or trusting a narrative transcription.
+
+For result interpretation, the operational convention is deliberately finite. Point count means the number of generated points, indexing begins at zero, the phase is reduced modulo one, and the final gap wraps from the largest sorted residue to the smallest. A rational input remains a periodic boundary case even when its finite gap inventory happens to obey a three-length bound. A numeric input remains unverified with respect to irrationality. Allocation controls carry their own provenance and never inherit a theorem label from their geometry. These distinctions make the same interface suitable for positive examples, negative controls, and exact boundary experiments without changing the meaning of a status label.
+
+The principal consequence is a local exact method that is useful for narrow requests and predictably loses its work advantage as width expands. That consequence is narrower than a universal theorem claim. It identifies what the implementation computes, why the computation is stable under its stated assumptions, and which observation would falsify the interpretation. The report therefore connects every displayed number to a formula, a contract field, a comparison arm, or a validation check. Where a result depends on the selected finite cases, the cases and their synthetic provenance are stated. Where timing depends on a machine, timing is treated as reproducibility information rather than as the scientific outcome.
+
+The evidence for result interpretation is interpreted through invariants and counter-regimes together. A successful example alone cannot distinguish a robust calculation from one that merely agrees on an easy input. The implementation therefore retains rational collisions, near-boundary perturbations, nonrotation allocations, and refusal cases beside eligible rotations. Each counter-regime changes one premise while preserving enough of the input structure to locate the source of disagreement. This design supports a specific conclusion: a result is accepted only in the units and domain named by its contract. Broader mathematical implications require a separate derivation, and broader empirical implications require new independently designed cases.
+
+The measured reduction follows directly from scaling a narrow interval by each denominator. Most denominators admit zero or one integer numerator instead of q plus one candidates. Reduction and duplicate elimination happen after this restriction, so the work counter captures the relevant difference. The outer loop is unchanged, which explains why the result is a candidate-inspection reduction rather than a new asymptotic order.
+
+Exact cells also improve communication. A stable certificate states that no finite-order event lies inside the request and supplies one ordering whose gap formulas remain valid throughout. A partitioned certificate exposes every cut and returns a separate formula set for each open component. A boundary value is not silently assigned to either neighbor. This makes uncertainty a first-class input rather than a formatting afterthought.
+
+\section{Limitations}\label{msec:limitations}
+
+The threats to validity is fixed by inspectable objects rather than by a favorable visual pattern. The relevant objects are authored synthetic cases; limited center families; finite implementation limits; probe-based regression checks; secondary uncontrolled timing. Each object has one producer and at least one consumer in the repository, so a reader can follow the value from the input contract to the committed artifact and then to the browser view. This separation matters because a finite decimal, a theorem hypothesis, and an observed finite partition answer different questions. The calculation reports which one is being used before presenting any count. It retains raw arrays alongside summaries, which makes rounding, grouping, and boundary choices visible. The resulting evidence can be recomputed without interpreting pixels or trusting a narrative transcription.
+
+For threats to validity, the operational convention is deliberately finite. Point count means the number of generated points, indexing begins at zero, the phase is reduced modulo one, and the final gap wraps from the largest sorted residue to the smallest. A rational input remains a periodic boundary case even when its finite gap inventory happens to obey a three-length bound. A numeric input remains unverified with respect to irrationality. Allocation controls carry their own provenance and never inherit a theorem label from their geometry. These distinctions make the same interface suitable for positive examples, negative controls, and exact boundary experiments without changing the meaning of a status label.
+
+The principal consequence is the need for broader independently designed intervals and formal verification before stronger generalization. That consequence is narrower than a universal theorem claim. It identifies what the implementation computes, why the computation is stable under its stated assumptions, and which observation would falsify the interpretation. The report therefore connects every displayed number to a formula, a contract field, a comparison arm, or a validation check. Where a result depends on the selected finite cases, the cases and their synthetic provenance are stated. Where timing depends on a machine, timing is treated as reproducibility information rather than as the scientific outcome.
+
+The evidence for threats to validity is interpreted through invariants and counter-regimes together. A successful example alone cannot distinguish a robust calculation from one that merely agrees on an easy input. The implementation therefore retains rational collisions, near-boundary perturbations, nonrotation allocations, and refusal cases beside eligible rotations. Each counter-regime changes one premise while preserving enough of the input structure to locate the source of disagreement. This design supports a specific conclusion: a result is accepted only in the units and domain named by its contract. Broader mathematical implications require a separate derivation, and broader empirical implications require new independently designed cases.
+
+Internal validity relies on the event-completeness derivation, full-atlas parity, exact probes, and closure identities. A shared conceptual mistake in both exact implementations remains possible, although the full-atlas path and hand fixtures reduce that risk. External validity is limited because the suite contains thirty authored intervals. It does not represent all widths, endpoint placements, or workloads.
+
+Construct validity is strongest for exact candidate inspection, which is counted identically in both arms. It is weaker for wall-clock time, which includes interpreter, allocation, reduction, and system effects; timing is excluded from the main claim. The reference limit of 512 and browser limit of 120 bound the current implementation. A wide interval may approach full-atlas work or exceed the allowed number of cells and receive a refusal.
+
+\section{Reproducibility}\label{msec:reproducibility}
+
+The reproduction is fixed by inspectable objects rather than by a favorable visual pattern. The relevant objects are committed exact cases; canonical source hash; Python reference; BigInt browser parity; vector figure generator. Each object has one producer and at least one consumer in the repository, so a reader can follow the value from the input contract to the committed artifact and then to the browser view. This separation matters because a finite decimal, a theorem hypothesis, and an observed finite partition answer different questions. The calculation reports which one is being used before presenting any count. It retains raw arrays alongside summaries, which makes rounding, grouping, and boundary choices visible. The resulting evidence can be recomputed without interpreting pixels or trusting a narrative transcription.
+
+For reproduction, the operational convention is deliberately finite. Point count means the number of generated points, indexing begins at zero, the phase is reduced modulo one, and the final gap wraps from the largest sorted residue to the smallest. A rational input remains a periodic boundary case even when its finite gap inventory happens to obey a three-length bound. A numeric input remains unverified with respect to irrationality. Allocation controls carry their own provenance and never inherit a theorem label from their geometry. These distinctions make the same interface suitable for positive examples, negative controls, and exact boundary experiments without changing the meaning of a status label.
+
+The principal consequence is a deterministic rebuild whose exact counts and hashes can be compared independently of machine timing. That consequence is narrower than a universal theorem claim. It identifies what the implementation computes, why the computation is stable under its stated assumptions, and which observation would falsify the interpretation. The report therefore connects every displayed number to a formula, a contract field, a comparison arm, or a validation check. Where a result depends on the selected finite cases, the cases and their synthetic provenance are stated. Where timing depends on a machine, timing is treated as reproducibility information rather than as the scientific outcome.
+
+The evidence for reproduction is interpreted through invariants and counter-regimes together. A successful example alone cannot distinguish a robust calculation from one that merely agrees on an easy input. The implementation therefore retains rational collisions, near-boundary perturbations, nonrotation allocations, and refusal cases beside eligible rotations. Each counter-regime changes one premise while preserving enough of the input structure to locate the source of disagreement. This design supports a specific conclusion: a result is accepted only in the units and domain named by its contract. Broader mathematical implications require a separate derivation, and broader empirical implications require new independently designed cases.
+
+Run \path{python scripts/build_interval_benchmark.py} from the repository root to regenerate the JSON evidence. Run the targeted Python tests for interval cells, benchmark behavior, and contracts. Run the frontend type checker and focused BigInt tests for browser parity. The bilingual Level-4 notebooks execute the production method and read the committed summary in fresh kernels. Run \path{python manuscripts/shared/generate_figures.py} to rebuild the vector plots.
+
+The evidence artifact records protocol version, criterion, summary, row-level arms, exact source cases, source hash, runtime metadata, and final hash. A reproduction should compare false stable count, event counts, candidate counts, ratios, and summary conditions. Nanosecond fields are expected to vary across machines and are not acceptance evidence.
+
+\section{Conclusions}\label{msec:conclusions}
+Adaptive Exact Gap Cells turns a rational uncertainty interval into complete finite-order event cuts, maximal open order cells, and exact affine gap envelopes. On the thirty frozen narrow intervals it returned no false stable probe, inspected fewer candidates than full-atlas materialization in every case, and achieved median candidate ratio 0.000652 with interquartile range 0 to 0.001898. The exact-work prediction therefore held on the declared suite.
+
+The method is appropriate when a finite rotation parameter is known only within rational bounds and the consumer needs a certificate valid over the interval. It is not a new three-gap theorem, does not certify irrationality, and does not establish universal runtime superiority. Broader interval families, proof-assistant formalization, and evaluation beyond the current finite limits are the next scientific steps.
+
+The implementation result is also practical: a browser can present exact interval structure with explicit limits while the unrestricted reference lane retains a larger finite range. Both lanes use the same refusal and cell vocabulary. This separation allows responsive exploration without weakening the offline certificate or silently rounding its boundary decisions.
+
+\section{References}
+The cited literature separates five foundations. The early rotation papers establish the finite gap bound and its arithmetic structure. Farey-permutation studies establish constant ordering between rational events, which the proposed method uses rather than claims. Continued-fraction and number-theory references supply exact rational navigation. Lattice, interval-exchange, topology, discrepancy, and higher-dimensional studies explain related objects whose units and hypotheses remain distinct in the product. Formal proof projects show the stronger evidence needed to call a theorem machine checked.
+
+The numerical-computation sources establish a second foundation. Interval analysis explains set-valued enclosures; validated numerics explains how a computation can carry a correctness domain; arbitrary-precision and floating-point sources identify rounding failure modes; adaptive-predicate work shows why combinatorial decisions near boundaries require exact escalation. The proposed method combines these ideas for a specific finite circle-rotation contract. The experimental result does not rest on numbers reported by these sources. Both the local and full comparison arms are executed in the product on the same committed rational intervals.
+
+Algorithmic references support sorting costs, candidate enumeration, and reproducible finite computation. They also clarify the claim boundary: the observed ratio is a count of numerator candidates, not a new lower bound for Farey selection. The bibliography therefore supports derivations and method placement, while the benchmark artifact supports the quantitative outcome. This division lets a reader challenge either the mathematical composition or the empirical case suite without confusing citation authority with measured evidence.
+
+The source groups also delimit what was not evaluated. No cited runtime result is imported as a comparison number, no published permutation count substitutes for the product's exact events, and no interval-analysis guarantee is assumed without deriving the finite collision set. The rotation references justify the event locations; the numerical references justify exact decision procedures; the algorithm references justify the work metric. Reusing these ingredients does not make them new. The tested contribution is the way they are assembled into a versioned interval certificate and exercised against a full atlas on identical requests.
+
+This placement matters for negative results. A floating midpoint can be correct for its single value while remaining incapable of interval certification. Full atlas materialization can be exact while doing unnecessary work for a narrow request. The proposed local scan can reduce candidates while retaining the same outer denominator loop, so it does not change asymptotic order in the form tested. Each statement is supported by a distinct source or computation, which prevents a favorable empirical ratio from being mistaken for a stronger mathematical claim.
+\begin{thebibliography}{99}
+\bibitem{sos1958} V. T. Sos, On the distribution mod 1 of the sequence n alpha, Annales Universitatis Scientiarum Budapestinensis, 1958.
+\bibitem{suranyi1958} J. Suranyi, Uber die Anordnung der Vielfachen einer reellen Zahl mod 1, Annales Universitatis Scientiarum Budapestinensis, 1958.
+\bibitem{swierczkowski1958} S. Swierczkowski, On successive settings of an arc on the circumference of a circle, Fundamenta Mathematicae, 1958.
+\bibitem{slater1967} N. B. Slater, Gaps and steps for the sequence n theta mod 1, Proceedings of the Cambridge Philosophical Society, 1967.
+\bibitem{ravenstein1988} T. Ravenstein, The three gap theorem, Journal of the Australian Mathematical Society Series A, 1988.
+\bibitem{alessandri1998} V. Alessandri and V. Berthe, Three distance theorems and combinatorics on words, L'Enseignement Mathematique, 1998.
+\bibitem{hamada2023} T. Hamada, A concise geometric proof of the three distance theorem, arXiv:2308.11999, 2023.
+\bibitem{shutov2014} A. V. Shutov, Farey permutations and the three distance theorem, Chebyshevskii Sbornik, 2014.
+\bibitem{liechty2022} K. Liechty and T. K. Petersen, On the distribution of Sos permutations, Journal of Combinatorial Theory Series A, 2022.
+\bibitem{mayero2000} M. Mayero, The three gap theorem in Coq, formal development and documentation, 2000.
+\bibitem{vandoorn2024} F. van Doorn, Three Gap Theorem, Lean formalization repository, 2024.
+\bibitem{marklof2017} J. Marklof and A. Strombergsson, The three gap theorem and the space of lattices, American Mathematical Monthly, 2017.
+\bibitem{taha2018} A. Taha, The three gap theorem, interval exchange transformations, and zippered rectangles, 2018.
+\bibitem{haynes2020} A. Haynes and J. Marklof, A five distance theorem for Kronecker sequences, International Mathematics Research Notices, 2020.
+\bibitem{berthe2015} V. Berthe and D. H. Kim, Some constructions for the higher-dimensional three-distance theorem, 2015.
+\bibitem{dasgupta2023} A. Dasgupta and D. Roeder, Symmetries of the three-gap theorem, American Mathematical Monthly, 2023.
+\bibitem{suarez2026} L. Suarez Salas and J. A. Perea, Estimation of persistence diagrams via the three gap theorem, arXiv:2603.04570, 2026.
+\bibitem{shewchuk1997} J. R. Shewchuk, Adaptive precision floating-point arithmetic and fast robust geometric predicates, Discrete and Computational Geometry, 1997.
+\bibitem{flint2026} FLINT developers, Continued fractions and Farey neighbors, FLINT documentation, 2026.
+\bibitem{khinchin1964} A. Ya. Khinchin, Continued Fractions, University of Chicago Press, 1964.
+\bibitem{hardy2008} G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers, sixth edition, Oxford University Press, 2008.
+\bibitem{graham1994} R. Graham, D. Knuth, and O. Patashnik, Concrete Mathematics, second edition, Addison-Wesley, 1994.
+\bibitem{brent2010} R. Brent and P. Zimmermann, Modern Computer Arithmetic, Cambridge University Press, 2010.
+\bibitem{moore1966} R. E. Moore, Interval Analysis, Prentice-Hall, 1966.
+\bibitem{tucker2011} W. Tucker, Validated Numerics, Princeton University Press, 2011.
+\bibitem{priest1991} D. Priest, Algorithms for arbitrary precision floating point arithmetic, IEEE Symposium on Computer Arithmetic, 1991.
+\bibitem{goldberg1991} D. Goldberg, What every computer scientist should know about floating-point arithmetic, ACM Computing Surveys, 1991.
+\bibitem{ieee2019} IEEE, IEEE Standard for Floating-Point Arithmetic 754-2019, 2019.
+\bibitem{pawlewicz2009} J. Pawlewicz and M. Patrascu, Order statistics in the Farey sequences in sublinear time and counting primitive lattice points in polygons, Algorithmica, 2009.
+\bibitem{knuth1998} D. E. Knuth, The Art of Computer Programming, Volume 3: Sorting and Searching, second edition, Addison-Wesley, 1998.
+\bibitem{edelsbrunner2010} H. Edelsbrunner and J. Harer, Computational Topology: An Introduction, American Mathematical Society, 2010.
+\bibitem{ghrist2008} R. Ghrist, Barcodes: the persistent topology of data, Bulletin of the American Mathematical Society, 2008.
+\bibitem{niederreiter1992} H. Niederreiter, Random Number Generation and Quasi-Monte Carlo Methods, SIAM, 1992.
+\bibitem{kuipers1974} L. Kuipers and H. Niederreiter, Uniform Distribution of Sequences, Wiley, 1974.
+\bibitem{cormen2022} T. Cormen, C. Leiserson, R. Rivest, and C. Stein, Introduction to Algorithms, fourth edition, MIT Press, 2022.
+\end{thebibliography}
+
+\end{document}

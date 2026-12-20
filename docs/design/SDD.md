@@ -1,6 +1,6 @@
 # GapTheo software design document
 
-Status: full implementation in progress; release pending validation and owner review
+Status: full implementation in progress; release pending validation and publication
 
 GapTheo is a bilingual research instrument for finite orbits of circle rotations. Its core object is the ordered partition induced by `{nα + φ} mod 1`; it places the direct geometric computation beside arithmetic and dynamical descriptions, and makes theorem hypotheses explicit in every result. It is an exploratory and reproducibility tool, not a proof assistant and not a claim of new theorem-level results.
 
@@ -98,7 +98,7 @@ The app is statically deployed on GitHub Pages at `https://gaptheo.fasl-work.com
 
 ## Method ladder
 
-| ID | Tier | Method or view | Role | Acceptance criterion and limitation |
+| id | tier | Method or view | Role | Acceptance criterion and limitation |
 |---|---|---|---|---|
 | M-01 | classical | Sorted orbit and cyclic gaps | Exact finite numeric baseline | Cyclic closure and direct-oracle tests pass; floating-point inputs do not prove irrationality |
 | M-02 | classical | Gap multiplicity grouping | Count distinct observed lengths under a documented tolerance | Raw lengths remain inspectable and sensitivity is reported |

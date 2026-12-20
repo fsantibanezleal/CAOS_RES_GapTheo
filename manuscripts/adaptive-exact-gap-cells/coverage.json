@@ -1,0 +1,10 @@
+{
+  "kind": "manuscript",
+  "title_support": [
+    "mtab:results",
+    "mfig:paired"
+  ],
+  "claims": {
+    "BS-01": "msec:method"
+  }
+}

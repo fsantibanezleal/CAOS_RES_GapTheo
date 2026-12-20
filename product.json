@@ -10,6 +10,22 @@
   "license": "Apache-2.0",
   "holder": "Felipe Santibáñez-Leal",
   "year": 2026,
+  "manuscripts": [
+    {
+      "kind": "technical-report",
+      "title": "GapTheo: Exact uncertainty cells and reproducible certificates for finite circle rotations",
+      "version": "0.1.0",
+      "covers": []
+    },
+    {
+      "kind": "manuscript",
+      "title": "Local exact uncertainty cells reduce Farey candidate inspection in finite circle rotations",
+      "version": "0.1.0",
+      "covers": [
+        "BS-01"
+      ]
+    }
+  ],
   "app": "surface",
   "focus": true,
   "method_entrypoints": [
@@ -17,7 +33,8 @@
     "pipeline.gaptheo.model.gap_partition",
     "pipeline.gaptheo.model.farey_bracket",
     "pipeline.gaptheo.model.continued_fraction",
-    "pipeline.gaptheo.model.dual_return_gaps"
+    "pipeline.gaptheo.model.dual_return_gaps",
+    "pipeline.gaptheo.interval_cells.interval_certificate"
   ],
   "method_packages": []
 }
