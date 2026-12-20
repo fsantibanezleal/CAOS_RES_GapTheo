@@ -1,6 +1,6 @@
 # Adversarial validation: exact uncertainty intervals
 
-These checks become release gates when the feature status changes to live.
+These checks are live release gates.
 
 | requirement | adversarial check | gate |
 |---|---|---|
@@ -13,4 +13,4 @@ These checks become release gates when the feature status changes to live.
 | AGC-007 | compute acceptance after dropping a failed row or rewriting the thresholds; the independent aggregation rejects the reported verdict | `tests/test_interval_benchmark.py::test_adversarial_preregistered_acceptance_is_computed_from_held_out_rows` |
 | AGC-008 | perturb a parity fixture, exceed safe integers, request 121 points and return more than 32 cells; parity fails and each oversized request must be a bilingual refusal | `frontend/src/core/intervalCells.test.ts::adversarial: BigInt cells match exact parity fixtures and fail closed beyond limits` |
 | AGC-009 | change the lower bound, upper bound and point count separately while retaining stale status, events or envelopes; the linked-reading test rejects each stale view | `frontend/src/App.test.tsx::adversarial: uncertainty controls update every adaptive gap cell reading from one request` |
-| AGC-010 | replace a rational object with a float, remove a required event or alter the canonical hash; schema and canonicalization checks reject the document | `tests/test_contracts.py::test_interval_certificate_example_matches_its_contract` |
+| AGC-010 | replace a rational object with a float, remove a required event or alter the canonical hash; schema and canonicalization checks reject the document | `tests/test_contracts.py::test_adversarial_interval_certificate_example_matches_its_contract` |

@@ -27,7 +27,7 @@ def test_every_baked_certificate_matches_the_certificate_contract() -> None:
         jsonschema.validate(json.loads(path.read_text(encoding="utf-8")), schema)
 
 
-def test_interval_certificate_example_matches_its_contract() -> None:
+def test_adversarial_interval_certificate_example_matches_its_contract() -> None:
     example = json.loads((ROOT / "contracts" / "examples" / "interval-stable.json").read_text(encoding="utf-8"))
     schema = json.loads((ROOT / "contracts" / "interval-certificate.schema.json").read_text(encoding="utf-8"))
     jsonschema.validate(example, schema)

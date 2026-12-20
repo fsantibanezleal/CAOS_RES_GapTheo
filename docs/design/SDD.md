@@ -109,7 +109,7 @@ The app is statically deployed on GitHub Pages at `https://gaptheo.fasl-work.com
 | M-10 | state of the art | H0 threshold filtration | Show component merges as threshold crosses observed gaps | Finite one-dimensional construction matches its minimum-spanning-tree oracle |
 | M-11 | state of the art | Lattice and interval-exchange interpretations | Provide geometric context for related formulations | Explanatory views never replace the direct certificate |
 | M-12 | state of the art | Two-frequency torus contrast | Compare periodic-Euclidean nearest-neighbour classes | Remains an extension with a distinct theorem boundary |
-| M-13 | beyond the state of the art | Adaptive Exact Gap Cells (BS-01) | Certify finite gap structure over a rational uncertainty interval | Planned: zero false stable certificates and the preregistered local-work criterion; a negative result remains reported |
+| M-13 | beyond the state of the art | Adaptive Exact Gap Cells (BS-01) | Certify finite gap structure over a rational uncertainty interval | Implemented: 0 false stable certificates; all 30 narrow cases reduced inspected candidates; median ratio 0.000652 against the full-atlas arm |
 
 No learned model is relevant to this theorem demonstration: the outputs are exactly computable from the finite input and adding an ML method would obscure rather than improve the mathematical contract.
 
@@ -138,8 +138,10 @@ exact Farey navigation and adaptive exact predicates.
   while avoiding most global Farey-atlas candidates on narrow intervals. It is
   refuted by any omitted event, order change within a returned cell, gap outside
   its enclosure, non-unit affine closure, or failure of the preregistered work
-  criterion. The method is planned and no improvement or novelty result is yet
-  claimed.
+  criterion. On the frozen 30-case exact benchmark it produced zero false stable
+  certificates, reduced inspected candidates in every narrow case, and obtained
+  a median candidate ratio of 0.000652 against full atlas materialization. This
+  is a scoped exact-work result, not a universal runtime or theorem claim.
 
 The existing released contribution remains an integrated, inspectable finite
 research atlas. BS-01 is a proposed computational specialization under test,

@@ -1,7 +1,5 @@
 # Requirements: exact uncertainty intervals
 
-Status: planned
-
 EARS requirements for Adaptive Exact Gap Cells. The internal BS-01 and M-13
 identifiers remain in design and metadata; reader-visible surfaces use the
 method name.
@@ -17,4 +15,4 @@ method name.
 | AGC-007 | THE proposed method SHALL meet zero false stable certificates and SHALL report whether at least 95 percent of narrow cases inspect fewer candidates with median ratio at most 0.25. | `tests/test_interval_benchmark.py::test_adversarial_preregistered_acceptance_is_computed_from_held_out_rows` |
 | AGC-008 | WHEN the browser receives safe rational bounds within its declared point and cell limits, THE BigInt lane SHALL match the Python parity fixtures; OTHERWISE it SHALL display a bilingual refusal. | `frontend/src/core/intervalCells.test.ts::adversarial: BigInt cells match exact parity fixtures and fail closed beyond limits` |
 | AGC-009 | WHEN a reader changes either uncertainty bound or point count, THE synchronized workbench SHALL update the status, event witnesses, cell inventory, affine gap envelopes and comparison readings from one shared request. | `frontend/src/App.test.tsx::adversarial: uncertainty controls update every adaptive gap cell reading from one request` |
-| AGC-010 | THE public interval certificate SHALL validate against `contracts/interval-certificate.schema.json`, carry a canonical hash, and preserve rational values as numerator-denominator objects rather than binary numbers. | `tests/test_contracts.py::test_interval_certificate_example_matches_its_contract` |
+| AGC-010 | THE public interval certificate SHALL validate against `contracts/interval-certificate.schema.json`, carry a canonical hash, and preserve rational values as numerator-denominator objects rather than binary numbers. | `tests/test_contracts.py::test_adversarial_interval_certificate_example_matches_its_contract` |

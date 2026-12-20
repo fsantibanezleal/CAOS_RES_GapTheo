@@ -2,4 +2,3 @@
 # One line per feature folder: "<feature>: <reason>". A status other than live with no line here, or a line with no
 # reason, is a finding: a feature cannot leave the gate by relabelling itself. Reviewed with the pull request that adds
 # a line. The example workbench is live, so this file lists nothing.
-interval-certificate: specified before implementation; gates are named and become live with the exact engine
