@@ -1,4 +1,4 @@
-import { Callout, Equation, Refs, Tabs } from "@fasl-work/caos-app-shell";
+import { Callout, Equation, Refs, TabGroups } from "@fasl-work/caos-app-shell";
 import { MethodFigure, PageHead, useT } from "./research/ResearchShared";
 import { ScientificFigure } from "./ScientificFigures";
 import benchmark from "../data/benchmark.json";
@@ -198,6 +198,18 @@ export function ExperimentsPage() {
       ),
     },
   ];
+  const groups = [
+    {
+      id: "design",
+      label: t({ en: "Design", es: "Diseño" }),
+      tabs: tabs.slice(0, 4),
+    },
+    {
+      id: "checks",
+      label: t({ en: "Checks", es: "Comprobaciones" }),
+      tabs: tabs.slice(4),
+    },
+  ];
   return (
     <main className="page-body prose">
       <PageHead
@@ -207,7 +219,7 @@ export function ExperimentsPage() {
           es: "El diseño experimental prueba casos del teorema, fronteras numéricas, invariancias y controles negativos deliberados. Separa aplicabilidad matemática de invariantes de software y registra criterios de refutación deterministas.",
         }}
       />
-      <Tabs tabs={tabs} ariaLabel="experiments" />
+      <TabGroups groups={groups} ariaLabel="experiments" />
     </main>
   );
 }

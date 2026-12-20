@@ -1,4 +1,4 @@
-import { Tabs } from "@fasl-work/caos-app-shell";
+import { TabGroups } from "@fasl-work/caos-app-shell";
 import { MethodBlock, PageHead, useT } from "./research/ResearchShared";
 
 export function MethodologyPage() {
@@ -239,6 +239,18 @@ export function MethodologyPage() {
       ),
     },
   ];
+  const groups = [
+    {
+      id: "construction",
+      label: t({ en: "Construction", es: "Construcción" }),
+      tabs: tabs.slice(0, 4),
+    },
+    {
+      id: "certification",
+      label: t({ en: "Certification", es: "Certificación" }),
+      tabs: tabs.slice(4),
+    },
+  ];
   return (
     <main className="page-body prose">
       <PageHead
@@ -248,7 +260,7 @@ export function MethodologyPage() {
           es: "Siete familias explican el estado finito y su incertidumbre exacta desde direcciones geométricas, aritméticas, simbólicas, duales y topológicas. Cada vista nombra sus unidades, cálculo y límite de validez.",
         }}
       />
-      <Tabs tabs={tabs} ariaLabel="methodology" />
+      <TabGroups groups={groups} ariaLabel="methodology" />
     </main>
   );
 }

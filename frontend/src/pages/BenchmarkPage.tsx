@@ -1,4 +1,4 @@
-import { Callout, Equation, Refs, Tabs, useShellLang } from "@fasl-work/caos-app-shell";
+import { Callout, Equation, Refs, TabGroups, useShellLang } from "@fasl-work/caos-app-shell";
 import { MethodFigure, PageHead, useT } from "./research/ResearchShared";
 import { ScientificFigure } from "./ScientificFigures";
 import benchmark from "../data/benchmark.json";
@@ -233,6 +233,18 @@ export function BenchmarkPage() {
       ),
     },
   ];
+  const groups = [
+    {
+      id: "results",
+      label: t({ en: "Results", es: "Resultados" }),
+      tabs: tabs.slice(0, 4),
+    },
+    {
+      id: "interpretation",
+      label: t({ en: "Interpretation", es: "Interpretación" }),
+      tabs: tabs.slice(4),
+    },
+  ];
   return (
     <main className="page-body prose">
       <PageHead
@@ -242,7 +254,7 @@ export function BenchmarkPage() {
           es: "El benchmark lee la matriz de doce certificados y la comparación exacta de treinta intervalos. Informa invariantes finitos y trabajo exacto sin tratar tiempos dependientes de la máquina como evidencia científica.",
         }}
       />
-      <Tabs tabs={tabs} ariaLabel="benchmark" />
+      <TabGroups groups={groups} ariaLabel="benchmark" />
     </main>
   );
 }
