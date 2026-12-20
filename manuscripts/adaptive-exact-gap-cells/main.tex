@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,array,longtable}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,longtable,pdflscape}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage[T1]{fontenc}
@@ -94,14 +94,14 @@ Table~\ref{tab:notation} fixes the symbols used by the derivation and serialized
 \section{Proposed method}\label{msec:method}
 
 
-The mathematical role of Adaptive Exact Gap Cells is that a rational uncertainty interval is cut only at finite-order events found inside the request. Its output is event cuts, open cells, exact orderings, affine gaps, and work counters. It assumes rational endpoints, N at most 512 in the reference lane, and a cell limit. The actual inputs are reduced rational lower and upper bounds, point count, and the maximum returned-cell limit; unrelated controls shown elsewhere in the workbench do not parameterize this method. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Adaptive Exact Gap Cells is that a rational uncertainty interval is cut only at finite-order events found inside the request. Its output is event cuts, open cells, exact orderings, affine gaps, and work counters. It assumes rational endpoints, N at most 512 in the reference lane, and a cell limit. The actual inputs are reduced rational lower and upper bounds, point count, and the maximum returned-cell limit; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.interval\_cells.interval\_certificate}, and the local scan visits N-1 denominators and candidates proportional to interval width. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
 
 Its first governing relation is
 \begin{equation}
 E_N([\ell,u])=\{p/q\in[\ell,u]:1\le q<N,\gcd(p,q)=1\}.
 \label{eq:method-exact-one}
 \end{equation}
-The implementation evaluates this relation in the arithmetic domain declared by the input. Finite display calculations use deterministic binary floating arithmetic where their contract says so; rational rotation mode and interval decisions use integer operations. A displayed decimal is never promoted into evidence of irrationality. This separation makes the status depend on provenance and exact predicates rather than on a visually small residual.
+All request rationals are reduced to positive denominators. Multiplication, ceiling, floor, greatest common divisor, comparison, and affine evaluation use integers. Event keys are canonical numerator-denominator pairs. The Python payload retains integers through canonical JSON and SHA-256; the browser retains BigInt through decisions but converts selected results only at the presentation boundary and emits no canonical digest.
 
 For each denominator below N, exact ceiling and floor operations restrict numerators to those capable of entering the request. Reduced fractions are deduplicated and sorted as event cuts. An exact interior witness fixes the ordering on each open component; adjacent residues then yield integer-affine gaps and exact endpoint extrema. Python produces the schema-validated, hashed reference certificate. TypeScript repeats the decision arithmetic with BigInt for interaction, but its display projection is not claimed to be byte-identical to the Python payload.
 
@@ -116,11 +116,11 @@ The second relation checked by the production path is
 \Delta_i(\alpha)=s_i\alpha+t_i,\qquad \sum_i s_i=0,\quad\sum_i t_i=1.
 \label{eq:method-exact-two}
 \end{equation}
-The raw values needed to check Equation~\ref{eq:method-exact-two} remain inspectable before summarization. Depending on the method, the relevant witness is an order, residual, class count, parent-child identity, visit index, or rational enclosure. This trace is more informative than a pass badge: when a value changes near a rational boundary, the reader can locate the first changed array rather than infer a cause from pixels.
+The Python entry point scans N minus one denominators plus the interval-restricted numerator candidates, constructs cells, and validates closure before hashing. Hand boundaries, full-atlas event equality, exact probes, schema rejection, and selected BigInt paths test different faults. The measured reduction is accepted only on the frozen narrow suite; wide requests, larger bit sizes, formal proof, and full cross-runtime serialization remain outside the result.
 
-The production entry point is \texttt{pipeline.gaptheo.interval\_cells.interval\_certificate}; the local scan visits N-1 denominators and candidates proportional to interval width. Explicit intermediate values and deterministic ordering are preferred to hidden optimization. The selected parameters or scenario provenance are retained with the result. No model is trained, no output is used to fit a threshold, and repeated execution tests replay rather than statistical generalization.
+The exact reference is finite and resource bounded. It accepts one connected rational interval, uses N at most 512, and may refuse a request whose event partition exceeds the cell cap. Candidate ratio omits integer bit complexity, so very large endpoint denominators can cost more than the counter suggests. The browser cap is lower and its output is a noncanonical projection. These limitations do not weaken the returned Python cells: within an accepted request, completeness follows from the collision-denominator argument and affine formulas. They do limit generalization to disconnected, probabilistic, wide, or extremely large-integer uncertainty sets.
 
-Validation uses exact probes, full-atlas parity, browser BigInt parity, and the frozen comparison. The negative boundary is equally important: the measured reduction is scoped to narrow synthetic intervals and is not an asymptotic theorem. Tests therefore assert the normalized inputs and intermediate representation before derived prose. Agreement with the direct oracle is interpreted only where assumptions and units overlap; a disagreement preserves both values and fails the relevant gate. This rule prevents the system from choosing the arm with the most attractive count and states precisely what a future reimplementation must reproduce.
+The uncertainty panel consumes exact bounds, events, cells, affine envelopes, candidate and full-atlas work counts, validation status, schema version, and digest. It presents formatted decimals only beside the fractions, so a compact display cannot become the source of a boundary decision. Browser consumers receive a capped, noncanonical projection; only the Python producer may emit the canonical payload and hash used by archival or benchmark evidence.
 
 For each denominator q, the first and last candidate numerators are computed without floating conversion:
 \begin{equation}p_{\min}(q)=\lceil q\ell\rceil,\qquad p_{\max}(q)=\lfloor qu\rfloor.\label{meq:bounds}\end{equation}
