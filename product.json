@@ -19,7 +19,7 @@
     },
     {
       "kind": "manuscript",
-      "title": "Local exact uncertainty cells reduce Farey candidate inspection in finite circle rotations",
+      "title": "Local exact uncertainty cells reduce Farey candidate inspection on narrow rational intervals",
       "version": "0.1.0",
       "covers": [
         "BS-01"

@@ -119,7 +119,15 @@ def main() -> None:
         centers[center].append(row["arms"]["adaptiveExactGapCells"]["candidateRatio"])
     fig, ax = plt.subplots(figsize=(5.6, 3.4))
     names = sorted(centers)
-    ax.boxplot([centers[name] for name in names], tick_labels=names)
+    short_names = {
+        "five-thirteenths": "5/13",
+        "eight-twenty-one": "8/21",
+        "three-eighths": "3/8",
+        "seven-nineteenths": "7/19",
+        "golden-convergent": "377/610",
+    }
+    ax.boxplot([centers[name] for name in names], tick_labels=[short_names.get(name, name) for name in names])
+    ax.set_xlabel("rational center")
     ax.set_ylabel("local/full candidate ratio")
     ax.set_title("Candidate ratios by rational center family")
     save("center-ratios")
@@ -131,7 +139,7 @@ def main() -> None:
         1 - summary["medianNarrowCandidateRatio"] / 0.25,
     ]
     fig, ax = plt.subplots(figsize=(5.6, 3.4))
-    ax.bar(["soundness", "fewer-share", "ratio margin"], observed, color=["0.25", "0.4", "0.55"])
+    ax.bar(["probe check", "fewer-share", "ratio margin"], observed, color=["0.25", "0.4", "0.55"])
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("normalized criterion margin")
     ax.set_title("Frozen acceptance-criterion outcomes")
