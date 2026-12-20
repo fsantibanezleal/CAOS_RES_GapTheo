@@ -813,8 +813,8 @@ function ProofAtlas({
 }) {
   const es = useShellLang() === "es";
   const [intervalInput, setIntervalInput] = useState(() => ({
-    lower: Math.max(0, scenario.alpha - 0.0001).toFixed(6),
-    upper: Math.min(1, scenario.alpha + 0.0001).toFixed(6),
+    lower: String(Math.round(Math.max(0, scenario.alpha - 0.0001) * 1_000_000) / 1_000_000),
+    upper: String(Math.round(Math.min(1, scenario.alpha + 0.0001) * 1_000_000) / 1_000_000),
   }));
   const intervalResult = useMemo(
     () => computeIntervalCells(intervalInput.lower, intervalInput.upper, scenario.pointCount),
@@ -914,7 +914,7 @@ function ProofAtlas({
               ? "Introduce límites decimales o fracciones. El cálculo usa enteros exactos y se niega a afirmar estabilidad cuando el intervalo cruza un evento racional."
               : "Enter decimal or fractional bounds. Exact integers are used, and stability is refused whenever the interval crosses a rational ordering event."}
           </p>
-          <div className="control-grid">
+          <div className="interval-control-grid">
             <label className="field">
               <span className="field-label">{es ? "Límite inferior" : "Lower bound"}</span>
               <input

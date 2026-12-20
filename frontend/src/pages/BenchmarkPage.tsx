@@ -15,6 +15,11 @@ const CATEGORY_ES: Record<string, string> = {
 export function BenchmarkPage() {
   const t = useT();
   const es = useShellLang() === "es";
+  const ratioFormat = new Intl.NumberFormat(es ? "es-ES" : "en-US", {
+    maximumFractionDigits: 6,
+    minimumFractionDigits: 6,
+    useGrouping: false,
+  });
   const maxResidual = Math.max(
     ...benchmark.cells.map((cell) => cell.sumResidual),
   );
@@ -108,7 +113,7 @@ export function BenchmarkPage() {
           <div className="metric-grid">
             <div className="metric"><span>{t({ en: "false stable certificates", es: "certificados estables falsos" })}</span><strong>{intervalBenchmark.summary.falseStableCertificates}</strong><small>{t({ en: "required: zero", es: "requerido: cero" })}</small></div>
             <div className="metric"><span>{t({ en: "cases with fewer candidates", es: "casos con menos candidatos" })}</span><strong>{Math.round(intervalBenchmark.summary.narrowCasesWithFewerCandidatesShare * intervalBenchmark.summary.narrowCaseCount)} / {intervalBenchmark.summary.narrowCaseCount}</strong><small>{t({ en: "required share: at least 0.95", es: "proporción requerida: al menos 0,95" })}</small></div>
-            <div className="metric"><span>{t({ en: "median candidate ratio", es: "razón mediana de candidatos" })}</span><strong>{intervalBenchmark.summary.medianNarrowCandidateRatio.toFixed(6)}</strong><small>{t({ en: "required: at most 0.25", es: "requerido: como máximo 0,25" })}</small></div>
+            <div className="metric"><span>{t({ en: "median candidate ratio", es: "razón mediana de candidatos" })}</span><strong>{ratioFormat.format(intervalBenchmark.summary.medianNarrowCandidateRatio)}</strong><small>{t({ en: "required: at most 0.25", es: "requerido: como máximo 0,25" })}</small></div>
           </div>
           <Equation
             tex={"\\rho=C_{local}/C_{full}=0.000652"}
