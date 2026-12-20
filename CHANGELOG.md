@@ -3,6 +3,12 @@
 All notable changes to this product. Versions are X.XX.XXX (VERSION is the single source); every release is
 tagged.
 
+## [0.04.001], 2026-12-20
+
+### Fixed
+
+- Record the completed release state in the normative software design document.
+
 ## [0.04.000], 2026-12-20
 
 ### Added
