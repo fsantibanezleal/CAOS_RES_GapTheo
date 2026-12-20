@@ -1,0 +1,27 @@
+{
+  "kind": "technical-report",
+  "title_support": [
+    "tab:main-results",
+    "fig:paired"
+  ],
+  "methods": {
+    "M-01": "method-sorted",
+    "M-02": "method-grouping",
+    "M-03": "method-farey",
+    "M-04": "method-cf",
+    "M-05": "method-return",
+    "M-06": "method-farthest",
+    "M-07": "method-random",
+    "M-08": "method-anchored",
+    "M-09": "method-word",
+    "M-10": "method-topology",
+    "M-11": "method-lattice",
+    "M-12": "method-torus",
+    "M-13": "method-exact"
+  },
+  "contracts": {
+    "scenario": "sec:data",
+    "certificate": "sec:data",
+    "interval-certificate": "sec:data"
+  }
+}

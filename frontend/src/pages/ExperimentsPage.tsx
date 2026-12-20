@@ -71,6 +71,24 @@ export function ExperimentsPage() {
       ),
     },
     {
+      id: "interval-protocol",
+      label: t({ en: "Exact intervals", es: "Intervalos exactos" }),
+      content: (
+        <section>
+          <h2>{t({ en: "Frozen local-work comparison", es: "Comparación congelada de trabajo local" })}</h2>
+          <p>{t({
+            en: "Thirty rational narrow intervals cross N in {16, 32, 64, 128, 256, 512} with five center families. Bounds and cases were frozen before evaluation. Adaptive exact cells and a full finite-order Farey atlas receive the same interval; a floating midpoint probe is retained only to detect false stability.",
+            es: "Treinta intervalos racionales estrechos cruzan N en {16, 32, 64, 128, 256, 512} con cinco familias de centros. Las cotas y los casos se congelaron antes de evaluar. Las celdas adaptativas y el atlas completo reciben el mismo intervalo; una sonda de punto medio se conserva solo para detectar estabilidad falsa.",
+          })}</p>
+          <Equation tex={"r_i=C_{\mathrm{local},i}/C_{\mathrm{atlas},i}"} caption={t({ en: "The acceptance statistic counts exact candidates, not machine-specific time.", es: "La estadística de aceptación cuenta candidatos exactos, no tiempo dependiente de la máquina." })} />
+          <Callout variant="strong" title={t({ en: "Predeclared criterion", es: "Criterio predeclarado" })}>
+            <span>{t({ en: "Pass only with zero false stable certificates, fewer candidates in at least 95% of cases, and median r at most 0.25.", es: "Aprueba solo con cero certificados estables falsos, menos candidatos en al menos 95 % de los casos y mediana r como máximo 0,25." })}</span>
+          </Callout>
+          <Refs ids={["shutov2014", "flintFarey", "shewchuk1997"]} label={t({ en: "Method foundations", es: "Fundamentos del método" })} />
+        </section>
+      ),
+    },
+    {
       id: "phase",
       label: t({ en: "Phase invariance", es: "Invariancia de fase" }),
       content: (

@@ -1,6 +1,6 @@
 # GapTheo software design document
 
-Status: full implementation in progress; release pending validation and owner review
+Status: full implementation in progress; release pending validation and publication
 
 GapTheo is a bilingual research instrument for finite orbits of circle rotations. Its core object is the ordered partition induced by `{nα + φ} mod 1`; it places the direct geometric computation beside arithmetic and dynamical descriptions, and makes theorem hypotheses explicit in every result. It is an exploratory and reproducibility tool, not a proof assistant and not a claim of new theorem-level results.
 
@@ -30,6 +30,9 @@ The product’s mathematical and visual choices are grounded in the persisted re
 | Keep irrational rotation, rational periodicity, and arbitrary allocations distinct | The theorem’s hypothesis is irrationality; a finite decimal cannot establish it. Rational and seeded allocation controls are contrasts. | [Three-gap theorem overview](https://en.wikipedia.org/wiki/Three-gap_theorem) |
 | Use return-time, lattice, interval-exchange, and H₀ views as related interpretations | These are related mathematical constructions with distinct assumptions and are labelled as explanatory or exploratory where the cited work does not establish a direct equivalence for the selected finite configuration. | [Marklof and Strömbergsson](https://arxiv.org/abs/1304.3363); [Taha](https://arxiv.org/abs/1503.02272); [Suárez-Salas and Perea](https://arxiv.org/abs/2306.08826) |
 | Verify claims by independent calculations and adversarial regimes | A direct sort is compared with the Farey/continued-fraction prediction; rational, duplicate, endpoint, near-boundary, and allocation controls test the interpretation boundary. | [Coq formalization](https://www.irif.fr/~mayero/three-gap/) |
+| Treat finite-order Farey cells and their permutations as prior art | The order is constant between rational events; the new work does not claim that cell/permutation correspondence. | [Shutov, Farey permutations and the three distance theorem](https://www.mathnet.ru/eng/cheb336) |
+| Navigate rational events with exact arithmetic | Continued-fraction and Farey primitives are established exact-computation tools; BS-01 contributes a scoped certificate composition, not exact rational arithmetic itself. | [FLINT continued fractions and Farey neighbors](https://flintlib.org/doc/algorithms/number-theory/continued-fractions.html) |
+| Fail closed near ordering boundaries | Adaptive exact predicates are established numerical-robustness practice; interval endpoints, event cuts, and gap envelopes remain rational in the reference lane. | [Shewchuk, Adaptive Precision Floating-Point Arithmetic and Fast Robust Predicates](https://people.eecs.berkeley.edu/~jrs/papers/robustr.pdf) |
 
 UNVERIFIED: the review records bibliographic and scope claims from the named sources, but does not claim a line-by-line formal verification of every proposition in those works. The lattice and topology views are explanatory implementations, not proof certificates.
 
@@ -95,20 +98,21 @@ The app is statically deployed on GitHub Pages at `https://gaptheo.fasl-work.com
 
 ## Method ladder
 
-| Method or view | Role | Status and limitation |
-|---|---|---|
-| Sorted orbit and cyclic gaps | Exact finite numeric baseline | Implemented; floating-point inputs do not prove irrationality |
-| Gap multiplicity grouping | Count distinct observed lengths under a documented tolerance | Implemented; raw lengths remain available to inspect tolerance effects |
-| Farey-neighbor prediction | Arithmetic cross-check for irrational rotation cases | Implemented with explicit finite convention; compared to direct gaps |
-| Continued-fraction convergents | Explain approximation scales and transition regimes | Implemented as a finite numerical expansion |
-| Return-time gaps | Dual finite inspection for a target interval | Related dynamical view; parameterized target and finite boundary are explicit |
-| Farthest-point allocation | Deterministic contrast that maximizes distance from existing sites | Not a rotation orbit; never tested as a theorem case |
-| Seeded random allocation | Reproducible negative control | Not a rotation orbit; randomness is seeded and outcome is labelled synthetic |
-| Anchored allocation | Place points near selected geometric anchors | Contrast only; allocation provenance is visible |
-| Cyclic gap word | Inspect adjacency and symbol sequence of grouped gap classes | Exploratory symmetry observations are not a complete classification |
-| H₀ threshold filtration | Show component merges as threshold crosses observed gaps | Finite one-dimensional construction; no claim of higher homology |
-| Lattice and interval-exchange interpretations | Provide geometric context for related formulations | Explanatory views; they do not replace the direct certificate |
-| Two-frequency torus contrast | Plot n(alpha,beta) mod 1 and periodic-Euclidean nearest-neighbor classes | Extension panel only; a separate higher-dimensional theorem, not a generalization of circular gaps |
+| id | tier | Method or view | Role | Acceptance criterion and limitation |
+|---|---|---|---|---|
+| M-01 | classical | Sorted orbit and cyclic gaps | Exact finite numeric baseline | Cyclic closure and direct-oracle tests pass; floating-point inputs do not prove irrationality |
+| M-02 | classical | Gap multiplicity grouping | Count distinct observed lengths under a documented tolerance | Raw lengths remain inspectable and sensitivity is reported |
+| M-03 | classical | Farey-neighbor prediction | Arithmetic cross-check for irrational rotation cases | Exact finite convention agrees with eligible direct cases |
+| M-04 | classical | Continued-fraction convergents | Explain approximation scales and transition regimes | Convergents and errors match independent fixtures |
+| M-05 | state of the art | Return-time gaps | Dual finite inspection for a target interval | Boundary convention and finite target are explicit |
+| M-06 | classical | Farthest-point allocation | Deterministic geometric contrast | Never labelled as rotation-theorem evidence |
+| M-07 | classical | Seeded random allocation | Reproducible negative control | Seed replays and result remains labelled synthetic |
+| M-08 | classical | Anchored allocation | Place points near selected geometric anchors | Allocation provenance remains visible and outside the theorem claim |
+| M-09 | state of the art | Cyclic gap word | Inspect adjacency and symbol sequence of exact gap classes | Observations remain scoped below complete classification |
+| M-10 | state of the art | H0 threshold filtration | Show component merges as threshold crosses observed gaps | Finite one-dimensional construction matches its minimum-spanning-tree oracle |
+| M-11 | state of the art | Lattice and interval-exchange interpretations | Provide geometric context for related formulations | Explanatory views never replace the direct certificate |
+| M-12 | state of the art | Two-frequency torus contrast | Compare periodic-Euclidean nearest-neighbour classes | Remains an extension with a distinct theorem boundary |
+| M-13 | beyond the state of the art | Adaptive Exact Gap Cells (BS-01) | Certify finite gap structure over a rational uncertainty interval | Implemented: 0 false stable certificates; all 30 narrow cases reduced inspected candidates; median ratio 0.000652 against the full-atlas arm |
 
 No learned model is relevant to this theorem demonstration: the outputs are exactly computable from the finite input and adding an ML method would obscure rather than improve the mathematical contract.
 
@@ -124,9 +128,27 @@ Adversarial checks include N=1 and small N, zero phase, exact rational inputs wi
 
 ## Beyond the state of the art
 
-The cited literature already contains geometric, continued-fraction, word-theoretic, dynamical, formal, and interactive treatments. GapTheo’s defensible contribution is an integrated, inspectable finite research atlas: synchronized views share one explicit scenario; direct and arithmetic certificates are compared; contrast allocators expose hypothesis boundaries; and the app provides reproducible, bilingual, source-linked exploration. This is an implementation and pedagogy contribution, not a new theorem or a claim to supersede the cited mathematics.
+The cited literature already contains geometric, continued-fraction,
+word-theoretic, dynamical, formal, and interactive treatments. Farey cells and
+their correspondence with fractional-part permutations are prior art, as are
+exact Farey navigation and adaptive exact predicates.
 
-None claimed.
+- BS-01: Adaptive Exact Gap Cells proposes a local certificate for a rational
+  uncertainty interval. It enumerates only relevant order events, decomposes
+  the interval into maximal open order cells, and represents every cyclic gap
+  on each cell by an exact affine form with a rational enclosure. Its hypothesis
+  is that the combined local certificate can preserve zero false stable claims
+  while avoiding most global Farey-atlas candidates on narrow intervals. It is
+  refuted by any omitted event, order change within a returned cell, gap outside
+  its enclosure, non-unit affine closure, or failure of the preregistered work
+  criterion. On the frozen 30-case exact benchmark it produced zero false stable
+  certificates, reduced inspected candidates in every narrow case, and obtained
+  a median candidate ratio of 0.000652 against full atlas materialization. This
+  is a scoped exact-work result, not a universal runtime or theorem claim.
+
+The existing released contribution remains an integrated, inspectable finite
+research atlas. BS-01 is a proposed computational specialization under test,
+not a new three-gap theorem, a proof of irrationality, or a formal proof.
 
 Research update (25 October 2026): the current topology literature includes a 2026 method that uses the three-gap theorem and Persistent Künneth formula to approximate persistence diagrams of sliding-window embeddings of quasiperiodic signals. GapTheo does not implement that method. Its topology panel is a separate finite H₀ connectivity calculation in the intrinsic circle metric, with an explicit minimum-spanning-tree interpretation. The product contribution remains integration and reproducibility, not that paper's algorithm, a new theorem, classification, or validated learning outcome.
 

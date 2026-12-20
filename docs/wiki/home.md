@@ -13,4 +13,5 @@ See:
 
 - docs/research/mathematical-contract.md
 - docs/research/reproducibility.md
-- manuscripts/gaptheo/tex/main.tex
+- manuscripts/technical-report/main.tex
+- manuscripts/adaptive-exact-gap-cells/main.tex

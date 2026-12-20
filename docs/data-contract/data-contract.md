@@ -2,6 +2,11 @@
 
 The scenario contract defines reproducible input. The certificate contract defines inspectable output. JSON Schemas live in `contracts/` and are versioned with the implementation.
 
+The interval-certificate contract is separate because its input is an exact
+rational uncertainty set rather than a point scenario. It preserves all
+rational values as numerator-denominator objects and either returns exact cells
+or a typed refusal. See [interval certificate fields](03-interval-certificate.md).
+
 ## Required invariants
 
 - Scenario identity and category are stable.

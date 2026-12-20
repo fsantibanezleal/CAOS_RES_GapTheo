@@ -204,14 +204,48 @@ export function MethodologyPage() {
         />
       ),
     },
+    {
+      id: "exact-cells",
+      label: t({ en: "Exact intervals", es: "Intervalos exactos" }),
+      content: (
+        <MethodBlock
+          title={{
+            en: "Adaptive exact gap cells",
+            es: "Celdas adaptativas exactas de brechas",
+          }}
+          paragraphs={[
+            {
+              en: "A request supplies rational lower and upper bounds for alpha and a finite point count. The method visits only numerator candidates whose fractions can lie inside that interval, reduces them exactly, and exposes every rational order event with denominator below N.",
+              es: "Una solicitud entrega cotas racionales inferior y superior para alfa y un conteo finito. El método visita solo numeradores cuyas fracciones pueden caer dentro del intervalo, los reduce exactamente y expone cada evento racional con denominador menor que N.",
+            },
+            {
+              en: "Between consecutive events the orbit order is constant. Each returned open cell carries that exact ordering plus an integer-affine formula and rational enclosure for every cyclic gap. The slopes cancel and intercepts sum to one, so closure holds identically throughout the cell.",
+              es: "Entre eventos consecutivos el orden orbital es constante. Cada celda abierta devuelve ese orden más una fórmula afín entera y un recinto racional para cada brecha. Las pendientes se cancelan y los interceptos suman uno, por lo que el cierre vale en toda la celda.",
+            },
+          ]}
+          equation={"E_N([\\ell,u])=\\{p/q\\in[\\ell,u]:1\\le q<N,\\gcd(p,q)=1\\}"}
+          caption={{
+            en: "Only finite-order rational events can change the orbit ordering inside the request.",
+            es: "Solo eventos racionales de orden finito cambian el orden orbital dentro de la solicitud.",
+          }}
+          figure="farey"
+          visual="contracts"
+          refs={["shutov2014", "flintFarey", "shewchuk1997"]}
+          boundary={{
+            en: "The frozen result concerns exact candidate inspection on thirty synthetic narrow intervals. It does not establish a new three-gap theorem, a better asymptotic bound, or universal wall-clock superiority.",
+            es: "El resultado congelado concierne a candidatos exactos inspeccionados en treinta intervalos sintéticos estrechos. No establece un nuevo teorema, una mejor cota asintótica ni superioridad universal de tiempo.",
+          }}
+        />
+      ),
+    },
   ];
   return (
     <main className="page-body prose">
       <PageHead
         title={{ en: "Methodology", es: "Metodología" }}
         lede={{
-          en: "Six method families explain the same finite state from geometric, arithmetic, symbolic, dual, and topological directions. Each view names its units, exact computation, and validity boundary.",
-          es: "Seis familias explican el mismo estado finito desde direcciones geométricas, aritméticas, simbólicas, duales y topológicas. Cada vista nombra sus unidades, cálculo exacto y límite de validez.",
+          en: "Seven method families explain the finite state and its exact input uncertainty from geometric, arithmetic, symbolic, dual, and topological directions. Each view names its units, computation, and validity boundary.",
+          es: "Siete familias explican el estado finito y su incertidumbre exacta desde direcciones geométricas, aritméticas, simbólicas, duales y topológicas. Cada vista nombra sus unidades, cálculo y límite de validez.",
         }}
       />
       <Tabs tabs={tabs} ariaLabel="methodology" />

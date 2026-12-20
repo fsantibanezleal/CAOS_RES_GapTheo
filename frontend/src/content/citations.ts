@@ -68,4 +68,22 @@ export const CITATIONS: Citation[] = [
     citation: "A. Haynes and J. Marklof, A five distance theorem for Kronecker sequences.",
     url: "https://arxiv.org/abs/2009.08444",
   },
+  {
+    id: "shutov2014",
+    label: "Shutov 2014",
+    citation: "A. V. Shutov, Farey permutations and the three distance theorem.",
+    url: "https://www.mathnet.ru/eng/cheb336",
+  },
+  {
+    id: "flintFarey",
+    label: "FLINT exact arithmetic",
+    citation: "FLINT developers, Continued fractions and Farey neighbors documentation.",
+    url: "https://flintlib.org/doc/algorithms/number-theory/continued-fractions.html",
+  },
+  {
+    id: "shewchuk1997",
+    label: "Shewchuk 1997",
+    citation: "J. R. Shewchuk, Adaptive precision floating-point arithmetic and fast robust predicates.",
+    url: "https://people.eecs.berkeley.edu/~jrs/papers/robustr.pdf",
+  },
 ];
