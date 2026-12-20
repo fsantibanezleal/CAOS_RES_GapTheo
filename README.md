@@ -41,7 +41,7 @@ npm run gate
 - [Deep literature review](docs/research/deep-review.md)
 - [Mathematical contract](docs/research/mathematical-contract.md)
 - [Reproducibility record](docs/research/reproducibility.md)
-- [GapTheo technical report](manuscripts/technical-report/main.tex)
-- [Adaptive exact gap cells manuscript](manuscripts/adaptive-exact-gap-cells/main.tex)
+- [GapTheo technical report v0.1.0](https://doi.org/10.5281/zenodo.25459218) ([source](manuscripts/technical-report/main.tex))
+- [Adaptive Exact Gap Cells preprint v0.1.0](https://doi.org/10.5281/zenodo.25459220) ([source](manuscripts/adaptive-exact-gap-cells/main.tex))
 
 The static site is deployed at [gaptheo.fasl-work.com](https://gaptheo.fasl-work.com). A finite numerical result demonstrates a case and checks implementation invariants; it does not prove irrationality or establish the infinite theorem.
