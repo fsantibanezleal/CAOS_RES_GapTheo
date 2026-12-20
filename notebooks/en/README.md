@@ -18,7 +18,8 @@ A bilingual research sequence on finite circle rotations. The notebooks call the
 | [02-arithmetic-and-boundaries/01-farey-scales.ipynb](02-arithmetic-and-boundaries/01-farey-scales.ipynb) | 1 | Farey brackets and continued-fraction approximants |
 | [02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb](02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb) | 2 | Rational periodicity and non-rotation allocation controls |
 | [02-arithmetic-and-boundaries/03-research-perspectives.ipynb](02-arithmetic-and-boundaries/03-research-perspectives.ipynb) | 3 | Literature perspectives and the boundary of the app’s contribution |
+| [02-arithmetic-and-boundaries/04-adaptive-exact-gap-cells.ipynb](02-arithmetic-and-boundaries/04-adaptive-exact-gap-cells.ipynb) | 4 | Exact uncertainty cells, affine gap envelopes, and frozen comparison evidence |
 
 ## Contribution boundary
 
-These lessons teach the currently implemented direct, arithmetic, dynamical, and topology readings. They do not claim a new theorem or classification.
+These lessons teach the implemented direct, arithmetic, dynamical, topology, and exact-uncertainty readings. The Level-4 lesson reports a scoped computational result for BS-01; it does not claim a new theorem, classification, asymptotic bound, or universal runtime advantage.

@@ -54,6 +54,30 @@ inputs. This boundary is part of the product rather than a footnote.
   is the principal compact reference for continued fractions, gap words, and
   the relation between the direct partition and symbolic descriptions.
 
+### Exact uncertainty cells and novelty boundary
+
+- [Shutov, Farey permutations and the three distance theorem](https://www.mathnet.ru/eng/cheb336)
+  establishes that finite-order fractional-part permutations are organized by
+  Farey intervals. GapTheo therefore treats order cells and their permutation
+  interpretation as prior art.
+- [FLINT's exact continued-fraction and Farey-neighbor algorithms](https://flintlib.org/doc/algorithms/number-theory/continued-fractions.html)
+  demonstrate mature exact rational navigation. Exact fractions and Farey
+  stepping are implementation foundations, not a novelty claim.
+- [Shewchuk's adaptive exact predicates](https://people.eecs.berkeley.edu/~jrs/papers/robustr.pdf)
+  establish the broader robustness pattern of escalating precision near a
+  combinatorial boundary. GapTheo's contribution is not adaptive predicates
+  themselves.
+
+Adaptive Exact Gap Cells combines these established ingredients for a narrower
+input contract: a rational uncertainty interval and finite point count. It
+enumerates only order events inside the requested interval, returns maximal
+open cells, and attaches exact affine formulas and rational envelopes to every
+cyclic gap. The frozen comparison evaluates local numerator candidates against
+a full order-atlas arm and a floating midpoint arm. The supported result is
+limited to zero false stable certificates on the declared probes and reduced
+candidate inspection on the 30 synthetic narrow intervals. It is not a new
+three-gap theorem, an asymptotic improvement, or a universal runtime result.
+
 ### Dual, dynamical, and geometric viewpoints
 
 - The return-time or dual mode changes the question from “what are the gaps

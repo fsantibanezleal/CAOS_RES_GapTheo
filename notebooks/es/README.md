@@ -18,7 +18,8 @@ Secuencia bilingüe de investigación sobre rotaciones finitas del círculo. Los
 | [02-arithmetic-and-boundaries/01-farey-scales.ipynb](02-arithmetic-and-boundaries/01-farey-scales.ipynb) | 1 | Intervalos de Farey y aproximantes de fracciones continuas |
 | [02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb](02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb) | 2 | Periodicidad racional y controles de asignación ajenos a rotaciones |
 | [02-arithmetic-and-boundaries/03-research-perspectives.ipynb](02-arithmetic-and-boundaries/03-research-perspectives.ipynb) | 3 | Perspectivas de la literatura y alcance de la contribución de la aplicación |
+| [02-arithmetic-and-boundaries/04-adaptive-exact-gap-cells.ipynb](02-arithmetic-and-boundaries/04-adaptive-exact-gap-cells.ipynb) | 4 | Celdas exactas de incertidumbre, envolventes afines y evidencia comparativa congelada |
 
 ## Límite de la contribución
 
-Estas lecciones enseñan las lecturas directas, aritméticas, dinámicas y topológicas implementadas. No afirman un teorema ni una clasificación nuevos.
+Estas lecciones enseñan las lecturas directas, aritméticas, dinámicas, topológicas y de incertidumbre exacta. La lección de nivel 4 informa un resultado computacional acotado para BS-01; no afirma un nuevo teorema, clasificación, cota asintótica ni ventaja universal de tiempo.

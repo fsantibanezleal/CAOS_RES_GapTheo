@@ -17,6 +17,9 @@ SOURCES = {
     "lattice": "https://arxiv.org/abs/1304.3363",
     "iet": "https://arxiv.org/abs/1503.02272",
     "topology": "https://arxiv.org/abs/2306.08826",
+    "shutov": "https://www.mathnet.ru/eng/cheb336",
+    "flint": "https://flintlib.org/doc/algorithms/number-theory/continued-fractions.html",
+    "shewchuk": "https://people.eecs.berkeley.edu/~jrs/papers/robustr.pdf",
 }
 SCENARIOS = {
     "orbit": "{\n    'id': 'golden-lesson',\n    'category': 'irrational',\n    'alpha': (5**0.5 - 1) / 2,\n    'alphaMode': 'irrational',\n    'pointCount': 13,\n    'phase': 0.07,\n    'allocator': 'rotation',\n}",
@@ -24,6 +27,7 @@ SCENARIOS = {
     "farey": "{\n    'id': 'sqrt2-lesson',\n    'category': 'irrational',\n    'alpha': 2**0.5 - 1,\n    'alphaMode': 'irrational',\n    'pointCount': 29,\n    'phase': 0.0,\n    'allocator': 'rotation',\n}",
     "boundary": "{\n    'id': 'rational-lesson',\n    'category': 'rational',\n    'alpha': 5 / 13,\n    'alphaMode': 'rational',\n    'pointCount': 26,\n    'phase': 0.0,\n    'allocator': 'rotation',\n}",
     "compare": "{\n    'id': 'comparison-lesson',\n    'category': 'irrational',\n    'alpha': (5**0.5 - 1) / 2,\n    'alphaMode': 'irrational',\n    'pointCount': 55,\n    'phase': 0.03,\n    'allocator': 'rotation',\n    'beta': 0.21,\n}",
+    "interval": "{\n    'id': 'interval-certificate-lesson',\n    'category': 'numeric',\n    'alpha': 2 / 7 + 1 / 10000,\n    'alphaMode': 'numeric',\n    'pointCount': 89,\n    'phase': 0.0,\n    'allocator': 'rotation',\n    'beta': 0.2,\n}",
 }
 LESSONS = [
     (
@@ -146,6 +150,30 @@ LESSONS = [
         ],
         ["hamada", "berthe", "lattice", "iet", "topology"],
     ),
+    (
+        "02-arithmetic-and-boundaries/04-adaptive-exact-gap-cells.ipynb", 4, "interval",
+        "Adaptive exact gap cells under rational input uncertainty",
+        "Celdas adaptativas exactas bajo incertidumbre racional de entrada",
+        "Can a rational interval certify every finite orbit order it contains without materializing the full Farey atlas?",
+        "¿Puede un intervalo racional certificar cada orden orbital finito que contiene sin materializar todo el atlas de Farey?",
+        [
+            "order changes occur only at reduced rationals whose denominator is below the point count",
+            "local denominator scans retain exact Fraction endpoints instead of rounded decimal predicates",
+            "maximal open cells carry one orbit ordering and an affine formula for every cyclic gap",
+            "the affine gap slopes cancel and the intercepts sum to one identically on each cell",
+            "a stable result is issued only when the requested interval contains no ordering event",
+            "the frozen synthetic benchmark compares local work with a full Farey atlas and a floating midpoint arm",
+        ],
+        [
+            "el orden cambia solamente en racionales reducidos cuyo denominador es menor que el conteo",
+            "el barrido local conserva extremos Fraction exactos y evita predicados decimales redondeados",
+            "cada celda abierta máxima lleva un orden orbital y una fórmula afín para cada brecha circular",
+            "las pendientes de las brechas se cancelan y los interceptos suman uno idénticamente en cada celda",
+            "el resultado estable se emite solamente cuando el intervalo pedido no contiene eventos de orden",
+            "el benchmark sintético congelado compara trabajo local con el atlas completo y un brazo de punto medio",
+        ],
+        ["shutov", "flint", "shewchuk", "hamada", "berthe"],
+    ),
 ]
 
 
@@ -207,10 +235,11 @@ def notes(lang: str, title: str, facts: list[str]) -> str:
 def setup_code(lang: str, scenario: str) -> str:
     comment = "# Import the production pipeline used by GapTheo.\n" if lang == "en" else "# Importar la tubería de producción de GapTheo.\n"
     return comment + (
-        "import sys\nfrom pathlib import Path\nimport matplotlib.pyplot as plt\n"
+        "import json\nimport sys\nfrom fractions import Fraction\nfrom pathlib import Path\nimport matplotlib.pyplot as plt\n"
         "sys.path.insert(0, str(Path.cwd().parents[2] / 'data-pipeline'))\n"
         "from pipeline.gaptheo.model import certificate, continued_fraction, dual_return_gaps\n"
         "from pipeline.gaptheo.model import farey_bracket, gap_partition, star_discrepancy\n"
+        "from pipeline.gaptheo.interval_cells import full_farey_scan, interval_certificate\n"
         f"scenario = {scenario}\nresult = certificate(scenario)\n"
     )
 
@@ -303,6 +332,34 @@ def method_cells(lang: str, key: str) -> list[dict]:
                 f"{label} de {key} con los arreglos crudos antes de concluir."
             )
             cells.append(mkcell("markdown", interpretation))
+    if key == "interval":
+        cells.extend([
+            mkcell("markdown", (
+                "The exact request uses rational endpoints and refuses to infer stability from one rounded midpoint. "
+                "Every returned open cell has a witness, an ordering, exact affine gaps, rational enclosures, and an "
+                "identity closure certificate. Boundary events remain explicit cuts rather than being assigned silently."
+                if not es else
+                "La solicitud exacta usa extremos racionales y rechaza inferir estabilidad desde un punto medio redondeado. "
+                "Cada celda abierta devuelve testigo, orden, brechas afines exactas, recintos racionales y un certificado "
+                "de cierre idéntico. Los eventos de frontera quedan como cortes explícitos."
+            )),
+            mkcell("code", (
+                "# Build one exact uncertainty certificate around 2/7.\n"
+                "interval_n = 89\n"
+                "interval_center = Fraction(2, 7)\n"
+                "interval_half_width = Fraction(1, 8 * interval_n**2)\n"
+                "interval_lower = interval_center - interval_half_width\n"
+                "interval_upper = interval_center + interval_half_width\n"
+                "exact_interval = interval_certificate(interval_lower, interval_upper, interval_n)\n"
+                "full_atlas = full_farey_scan(interval_n)\n"
+                "print('status:', exact_interval['status'])\n"
+                "print('events:', exact_interval['work']['uniqueEvents'])\n"
+                "print('cells:', exact_interval['work']['cellsReturned'])\n"
+                "print('local candidates:', exact_interval['work']['numeratorCandidates'])\n"
+                "print('full-atlas candidates:', full_atlas.numerator_candidates)\n"
+                "print('closure identities:', {tuple(cell['closure'].values()) for cell in exact_interval['cells']})\n"
+            )),
+        ])
     return cells
 
 
@@ -408,7 +465,49 @@ def build(lang: str, spec: tuple, number: int) -> dict:
             f"idénticas las cantidades. La comparación útil es que ambas secuencias {title} exponen escalas ligadas al "
             f"mismo alfa bajo una convención finita fija."
         )))
-    point_count = {"orbit": 13, "split": 34, "farey": 29, "boundary": 26, "compare": 55}[key]
+    if level >= 4:
+        cells.append(mkcell("markdown", (
+            "## Evidence\n\nThe preregistered criterion requires zero false stable certificates, fewer inspected "
+            "candidates than the full-atlas arm in at least 95% of narrow cases, and a median candidate ratio at most "
+            "0.25. The committed benchmark contains thirty synthetic exact intervals over six point counts and five "
+            "centers. Timings are machine-specific and are not part of the claim."
+            if not es else
+            "## Evidencia\n\nEl criterio prerregistrado exige cero certificados estables falsos, menos candidatos "
+            "inspeccionados que el atlas completo en al menos 95 % de los casos estrechos y una razón mediana no mayor "
+            "que 0,25. El benchmark comprometido contiene treinta intervalos sintéticos exactos sobre seis conteos y "
+            "cinco centros. Los tiempos dependen de la máquina y no forman parte de la afirmación."
+        )))
+        cells.append(mkcell("code", (
+            "# Read the frozen benchmark and render the declared evidence table.\n"
+            "benchmark_path = Path.cwd().parents[2] / 'benchmarks' / 'interval-cells.json'\n"
+            "benchmark = json.loads(benchmark_path.read_text(encoding='utf-8'))\n"
+            "summary = benchmark['summary']\n"
+            "evidence_rows = [\n"
+            "    ['cases', summary['caseCount'], '30'],\n"
+            "    ['false stable', summary['falseStableCertificates'], '0'],\n"
+            "    ['fewer-candidate share', f\"{summary['narrowCasesWithFewerCandidatesShare']:.3f}\", '>= 0.95'],\n"
+            "    ['median candidate ratio', f\"{summary['medianNarrowCandidateRatio']:.6f}\", '<= 0.25'],\n"
+            "]\n"
+            "fig, ax = plt.subplots(figsize=(7.0, 2.4), dpi=85)\n"
+            "ax.axis('off')\n"
+            "table = ax.table(cellText=evidence_rows, colLabels=['measure', 'observed', 'criterion'], loc='center')\n"
+            "table.auto_set_font_size(False)\n"
+            "table.set_fontsize(9)\n"
+            "table.scale(1, 1.35)\n"
+            "plt.show()\n"
+            "print('criterion passed:', summary['criterionPassed'])\n"
+            "print('synthetic source:', benchmark['source']['synthetic'])\n"
+        )))
+        cells.append(mkcell("markdown", (
+            "The table supports BS-01 only on the declared exact-work task: the local scan preserves stable-certificate "
+            "soundness on the frozen probes and inspects a small fraction of the full-atlas numerator candidates. It does "
+            "not establish a better asymptotic bound, a universal runtime advantage, or a new three-gap theorem."
+            if not es else
+            "La tabla respalda BS-01 solamente en la tarea exacta declarada: el barrido local conserva la solidez del "
+            "certificado estable en las sondas congeladas e inspecciona una fracción pequeña de los candidatos del atlas. "
+            "No establece una mejor cota asintótica, una ventaja universal de tiempo ni un nuevo teorema de tres brechas."
+        )))
+    point_count = {"orbit": 13, "split": 34, "farey": 29, "boundary": 26, "compare": 55, "interval": 89}[key]
     cells.extend([
         mkcell("markdown", f"## {h['results']}\n\n" + (
             "The final cell reports the finite answer and its audit fields." if not es else
@@ -440,7 +539,9 @@ def build(lang: str, spec: tuple, number: int) -> dict:
         "metadata": {
             "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
             "language_info": {"name": "python"},
-            "caos": {"beyond": [], "data": ["data/input/canonical-scenarios.json"], "language": lang,
+            "caos": {"beyond": ["BS-01"] if level == 4 else [],
+                     "data": (["data/input/canonical-scenarios.json", "benchmarks/interval-cells.json"]
+                              if key == "interval" else ["data/input/canonical-scenarios.json"]), "language": lang,
                      "level": level, "packages": [], "sources": [SOURCES[source] for source in source_keys],
                      "title": title, "topic": path.split("/", 1)[0]},
         },

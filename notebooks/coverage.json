@@ -11,15 +11,17 @@
     "M-09": ["02-arithmetic-and-boundaries/03-research-perspectives.ipynb"],
     "M-10": ["02-arithmetic-and-boundaries/03-research-perspectives.ipynb"],
     "M-11": ["02-arithmetic-and-boundaries/03-research-perspectives.ipynb"],
-    "M-12": ["02-arithmetic-and-boundaries/03-research-perspectives.ipynb"]
+    "M-12": ["02-arithmetic-and-boundaries/03-research-perspectives.ipynb"],
+    "M-13": ["02-arithmetic-and-boundaries/04-adaptive-exact-gap-cells.ipynb"]
   },
   "contracts": {
     "scenario": ["02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb"],
-    "certificate": ["02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb"]
+    "certificate": ["02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb"],
+    "interval-certificate": ["02-arithmetic-and-boundaries/04-adaptive-exact-gap-cells.ipynb"]
   },
   "stages": {
     "dataset": ["02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb"],
-    "evaluate": ["02-arithmetic-and-boundaries/03-research-perspectives.ipynb"],
+    "evaluate": ["02-arithmetic-and-boundaries/03-research-perspectives.ipynb", "02-arithmetic-and-boundaries/04-adaptive-exact-gap-cells.ipynb"],
     "export": ["02-arithmetic-and-boundaries/02-rational-and-contrast.ipynb"],
     "features": ["01-getting-started/02-the-method-step-by-step.ipynb"],
     "infer": ["01-getting-started/02-the-method-step-by-step.ipynb"],
