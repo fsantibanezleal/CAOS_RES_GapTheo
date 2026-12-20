@@ -134,7 +134,7 @@ This static boundary also makes archival reproduction possible: source, cases, a
 \section{Methods}\label{sec:methods}
 
 \subsection{Sorted orbit and cyclic gaps}\label{method-sorted}
-The mathematical role of Sorted orbit and cyclic gaps is that fractional parts are normalized, stably sorted, and closed with the wrap interval. Its output is the ordered points, every raw gap, and the unit-sum residual. It assumes an explicitly finite point count and a declared phase. The actual inputs are alpha, phase, point count, and the allocator provenance that selects the point generator; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.model.gap\_partition}, and sorting dominates at order N log N. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Sorted orbit and cyclic gaps is that fractional parts are normalized, stably sorted, and closed with the wrap interval. Its output is the ordered points, every raw gap, and the unit-sum residual. It assumes an explicitly finite point count and a declared phase. The method receives alpha, phase, point count, and the allocator provenance that selects the point generator. Point count and rational-mode checks run before residue generation. A malformed rational pair is rejected, while a valid rational orbit with collisions is retained and labeled as a boundary case; no unrelated display setting can remove those collisions. The production entry point is \texttt{pipeline.gaptheo.model.gap\_partition}, and sorting dominates at order N log N.
 
 Its first governing relation is
 \begin{equation}
@@ -164,7 +164,7 @@ Downstream consumers receive stable point and gap identities with the numerical 
 
 
 \subsection{Gap multiplicity grouping}\label{method-grouping}
-The mathematical role of Gap multiplicity grouping is that raw positive arc lengths are grouped only after geometry has been retained. Its output is representative lengths, multiplicities, and additive residuals. It assumes a documented absolute tolerance applied after sorting. The actual inputs are the retained raw gap vector and the explicit absolute grouping tolerance; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.model.gap\_partition}, and the post-sort scan is linear in N. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Gap multiplicity grouping is that raw positive arc lengths are grouped only after geometry has been retained. Its output is representative lengths, multiplicities, and additive residuals. It assumes a documented absolute tolerance applied after sorting. The method receives the retained raw gap vector and the explicit absolute grouping tolerance. This stage refuses a negative or nonfinite tolerance and otherwise leaves the upstream arc array untouched. Its warning state records sensitivity when nearby representatives can change membership, rather than widening the cutoff until a preferred number of classes appears. The production entry point is \texttt{pipeline.gaptheo.model.gap\_partition}, and the post-sort scan is linear in N.
 
 Its first governing relation is
 \begin{equation}
@@ -194,7 +194,7 @@ The inventory consumer shows each class beside its member count, representative,
 
 
 \subsection{Farey-neighbor prediction}\label{method-farey}
-The mathematical role of Farey-neighbor prediction is that neighboring reduced fractions bracket the selected rotation number at the finite order. Its output is the left and right neighbors and their determinant. It assumes the rotation lane and one fixed point-count convention. The actual inputs are alpha and the finite Farey order induced by point count; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.model.farey\_bracket}, and denominator search is bounded by the selected finite order. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Farey-neighbor prediction is that neighboring reduced fractions bracket the selected rotation number at the finite order. Its output is the left and right neighbors and their determinant. It assumes the rotation lane and one fixed point-count convention. The method receives alpha and the finite Farey order induced by point count. The search first validates the order bound and the selected alpha representation. Equality with a rational cut produces boundary output, failure of determinant or containment produces an explicit validation error, and neither case is repaired by switching to a decimal neighbor search. The production entry point is \texttt{pipeline.gaptheo.model.farey\_bracket}, and denominator search is bounded by the selected finite order.
 
 Its first governing relation is
 \begin{equation}
@@ -224,7 +224,7 @@ The Proof Atlas consumes neighbor numerators, denominators, determinant, contain
 
 
 \subsection{Continued-fraction convergents}\label{method-cf}
-The mathematical role of Continued-fraction convergents is that Euclidean quotients provide a nested approximation history for the chosen number. Its output is convergents, denominator scales, and absolute errors. It assumes a finite expansion limit and a numeric alpha. The actual inputs are alpha and the maximum number of continued-fraction terms; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.model.continued\_fraction}, and the Euclidean recurrence is logarithmic in denominator size for rational input. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Continued-fraction convergents is that Euclidean quotients provide a nested approximation history for the chosen number. Its output is convergents, denominator scales, and absolute errors. It assumes a finite expansion limit and a numeric alpha. The method receives alpha and the maximum number of continued-fraction terms. The recurrence accepts a positive term cap and a valid rational or numeric alpha. Rational zero remainder terminates normally; exhaustion of the numeric cap is reported as truncation. Neither condition licenses the interface to infer an infinite tail. The production entry point is \texttt{pipeline.gaptheo.model.continued\_fraction}, and the Euclidean recurrence is logarithmic in denominator size for rational input.
 
 Its first governing relation is
 \begin{equation}
@@ -254,7 +254,7 @@ The approximation panel consumes the complete finite recurrence rows, including 
 
 
 \subsection{Target-interval return gaps}\label{method-return}
-The mathematical role of Target-interval return gaps is that indices whose orbit points enter a half-open target interval are selected before differences are formed. Its output is visit indices and integer return jumps. It assumes a visible target width beta and strict upper boundary. The actual inputs are the orbit point sequence, target width beta, and strict or non-strict endpoint convention; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.model.dual\_return\_gaps}, and one orbit scan and one linear difference pass. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Target-interval return gaps is that indices whose orbit points enter a half-open target interval are selected before differences are formed. Its output is visit indices and integer return jumps. It assumes a visible target width beta and strict upper boundary. The method receives the orbit point sequence, target width beta, and strict or non-strict endpoint convention. The selector validates beta, horizon, and endpoint convention before scanning visits. Fewer than two visits yields an empty jump inventory with an explanatory status, not fabricated return times or a fallback to primary arc gaps. The production entry point is \texttt{pipeline.gaptheo.model.dual\_return\_gaps}, and one orbit scan and one linear difference pass.
 
 Its first governing relation is
 \begin{equation}
@@ -284,7 +284,7 @@ The dual view consumes visits and jumps together with beta, horizon, and endpoin
 
 
 \subsection{Farthest-point allocation}\label{method-farthest}
-The mathematical role of Farthest-point allocation is that the next point bisects a currently largest empty circular arc with deterministic ties. Its output is the chosen parent arc and two child arcs. It assumes a geometric allocation contrast rather than a rotation. The actual inputs are point count and the deterministic largest-arc tie rule; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and a direct implementation sorts after each insertion. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Farthest-point allocation is that the next point bisects a currently largest empty circular arc with deterministic ties. Its output is the chosen parent arc and two child arcs. It assumes a geometric allocation contrast rather than a rotation. The method receives point count and the deterministic largest-arc tie rule. The allocator requires a finite target count and a valid initial point set. Invalid duplicates or an impossible count stop replay; equal longest arcs instead exercise the documented stable tie rule and remain part of the certificate. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and a direct implementation sorts after each insertion.
 
 Its first governing relation is
 \begin{equation}
@@ -314,7 +314,7 @@ Animation consumes the complete split-event sequence, not merely final points. T
 
 
 \subsection{Seeded random allocation}\label{method-random}
-The mathematical role of Seeded random allocation is that a recorded pseudorandom seed produces a reproducible negative control. Its output is sampled points, gaps, and the seed provenance. It assumes the named generator and unchanged seed. The actual inputs are point count and the recorded unsigned 32-bit seed; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and sampling is linear and sorting is N log N. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Seeded random allocation is that a recorded pseudorandom seed produces a reproducible negative control. Its output is sampled points, gaps, and the seed provenance. It assumes the named generator and unchanged seed. The method receives point count and the recorded unsigned 32-bit seed. The generator accepts an integer seed, named recurrence, and bounded count. An unsupported generator identity is a refusal, whereas an unusual but valid realization remains visible as contrast evidence and is never replaced by a more evenly spaced sample. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and sampling is linear and sorting is N log N.
 
 Its first governing relation is
 \begin{equation}
@@ -344,7 +344,7 @@ The comparison view consumes seed, generator identity, points, raw gaps, and the
 
 
 \subsection{Anchored allocation}\label{method-anchored}
-The mathematical role of Anchored allocation is that declared anchor points are placed before deterministic largest-gap bisection. Its output is anchor provenance, insertion order, and resulting gaps. It assumes a fixed anchor count and deterministic tie policy. The actual inputs are point count, anchor count, anchor coordinates, and the same deterministic largest-arc tie rule; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and the same repeated-sort bound as farthest placement. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Anchored allocation is that declared anchor points are placed before deterministic largest-gap bisection. Its output is anchor provenance, insertion order, and resulting gaps. It assumes a fixed anchor count and deterministic tie policy. The method receives point count, anchor count, anchor coordinates, and the same deterministic largest-arc tie rule. Anchor validation precedes every completion step. Duplicate normalized anchors, excess anchors, or nonfinite coordinates are rejected with their cause; accepted asymmetry remains authored input and is not balanced before the farthest-point continuation begins. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and the same repeated-sort bound as farthest placement.
 
 Its first governing relation is
 \begin{equation}
@@ -374,7 +374,7 @@ The lineage view consumes anchor flags and insertion order in addition to coordi
 
 
 \subsection{Cyclic gap word}\label{method-word}
-The mathematical role of Cyclic gap word is that ordered gap classes are encoded as symbols without discarding circular adjacency. Its output is a cyclic word, class map, and local symmetry probes. It assumes the grouping tolerance and a selected anchor. The actual inputs are the already grouped cyclic gaps, their stable class identifiers, and the selected cyclic origin; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and encoding is linear after gap grouping. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Cyclic gap word is that ordered gap classes are encoded as symbols without discarding circular adjacency. Its output is a cyclic word, class map, and local symmetry probes. It assumes the grouping tolerance and a selected anchor. The method receives the already grouped cyclic gaps, their stable class identifiers, and the selected cyclic origin. Encoding starts only after gap grouping has produced stable identifiers and an explicit tolerance. Missing class membership is a linked-data failure, while a finite word lacking an attractive symmetry is a valid descriptive result rather than a reason to regroup the gaps. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and encoding is linear after gap grouping.
 
 Its first governing relation is
 \begin{equation}
@@ -404,7 +404,7 @@ The symbol view consumes stable gap identifiers, the class map, tolerance, and c
 
 
 \subsection{Finite connectivity filtration}\label{method-topology}
-The mathematical role of Finite connectivity filtration is that nearest-neighbor circle edges enter a threshold graph in gap-length order. Its output is component counts and finite zero-dimensional merge thresholds. It assumes the intrinsic circle metric and finite sample. The actual inputs are the finite circle points, intrinsic circle distance, and the observed gap thresholds; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and sorting the N edge weights costs N log N. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Finite connectivity filtration is that nearest-neighbor circle edges enter a threshold graph in gap-length order. Its output is component counts and finite zero-dimensional merge thresholds. It assumes the intrinsic circle metric and finite sample. The method receives the finite circle points, intrinsic circle distance, and the observed gap thresholds. The filtration requires one closed cyclic edge list with valid endpoint identities and nonnegative weights. A malformed edge blocks the view; tied valid weights are processed as one threshold batch so their arbitrary replay order cannot alter the reported component count. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and sorting the N edge weights costs N log N.
 
 Its first governing relation is
 \begin{equation}
@@ -434,7 +434,7 @@ The filtration consumes threshold, component representatives, merge weights, and
 
 
 \subsection{Lattice and interval-exchange lenses}\label{method-lattice}
-The mathematical role of Lattice and interval-exchange lenses is that integer approximation vectors and the two-interval exchange present related geometry beside the direct certificate. Its output is active vectors, exchange intervals, and their labels. It assumes the interpretation remains linked to one selected rotation. The actual inputs are alpha, point count, the finite vector range, and the active Farey bracket; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{frontend/src/core/gapEngine.ts}, and the displayed finite vector range is bounded by N. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Lattice and interval-exchange lenses is that integer approximation vectors and the two-interval exchange present related geometry beside the direct certificate. Its output is active vectors, exchange intervals, and their labels. It assumes the interpretation remains linked to one selected rotation. The method receives alpha, point count, the finite vector range, and the active Farey bracket. The lens checks the frequency and integer viewport bounds before drawing vectors. A denominator outside the viewport remains in the arithmetic tables with an off-view status; the viewport is not expanded silently and does not redefine the certified scenario. The production entry point is \texttt{frontend/src/core/gapEngine.ts}, and the displayed finite vector range is bounded by N.
 
 Its first governing relation is
 \begin{equation}
@@ -464,7 +464,7 @@ The explanatory lens consumes the selected scenario and separately computed deno
 
 
 \subsection{Two-frequency torus contrast}\label{method-torus}
-The mathematical role of Two-frequency torus contrast is that a Kronecker sequence on the square torus exposes a distinct higher-dimensional distance problem. Its output is periodic Euclidean nearest-neighbor distances. It assumes two declared frequencies and finite N. The actual inputs are two declared frequencies, point count, and periodic Euclidean distance on the square torus; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{frontend/src/core/gapEngine.ts}, and the direct all-pairs comparison is quadratic in N. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Two-frequency torus contrast is that a Kronecker sequence on the square torus exposes a distinct higher-dimensional distance problem. Its output is periodic Euclidean nearest-neighbor distances. It assumes two declared frequencies and finite N. The method receives two declared frequencies, point count, and periodic Euclidean distance on the square torus. The extension validates both frequencies, finite sample count, and periodic metric before the quadratic scan. Duplicate points and equal nearest neighbors are reported under deterministic ties, while any attempt to request the one-dimensional theorem badge is rejected by the lane's contrast status. The production entry point is \texttt{frontend/src/core/gapEngine.ts}, and the direct all-pairs comparison is quadratic in N.
 
 Its first governing relation is
 \begin{equation}
@@ -494,7 +494,7 @@ The extension view consumes two frequencies, sample size, metric identity, and p
 
 
 \subsection{Adaptive Exact Gap Cells}\label{method-exact}
-The mathematical role of Adaptive Exact Gap Cells is that a rational uncertainty interval is cut only at finite-order events found inside the request. Its output is event cuts, open cells, exact orderings, affine gaps, and work counters. It assumes rational endpoints, N at most 512 in the reference lane, and a cell limit. The actual inputs are reduced rational lower and upper bounds, point count, and the maximum returned-cell limit; unrelated controls shown elsewhere in the workbench do not parameterize this method. The production entry point is \texttt{pipeline.gaptheo.interval\_cells.interval\_certificate}, and the local scan visits N-1 denominators and candidates proportional to interval width. Preconditions are checked before computation, and a failed premise changes the status to boundary, contrast, warning, or refusal instead of selecting a more convenient numerical path.
+The mathematical role of Adaptive Exact Gap Cells is that a rational uncertainty interval is cut only at finite-order events found inside the request. Its output is event cuts, open cells, exact orderings, affine gaps, and work counters. It assumes rational endpoints, N at most 512 in the reference lane, and a cell limit. The method receives reduced rational lower and upper bounds, point count, and the maximum returned-cell limit. The engine normalizes rational endpoints, checks their order and point-count cap, and estimates the event-cell limit before construction. Invalid or oversized requests return the typed refusal shape; accepted requests never fall back to floating arithmetic or a sampled stability label. The production entry point is \texttt{pipeline.gaptheo.interval\_cells.interval\_certificate}, and the local scan visits N-1 denominators and candidates proportional to interval width.
 
 Its first governing relation is
 \begin{equation}
