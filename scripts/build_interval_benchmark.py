@@ -12,10 +12,15 @@ from pipeline.gaptheo.interval_benchmark import build  # noqa: E402
 
 
 def main() -> int:
-    destination = ROOT / "benchmarks" / "interval-cells.json"
-    destination.parent.mkdir(parents=True, exist_ok=True)
     result = build(ROOT)
-    destination.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    payload = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+    destinations = (
+        ROOT / "benchmarks" / "interval-cells.json",
+        ROOT / "frontend" / "src" / "data" / "interval-cells.json",
+    )
+    for destination in destinations:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(payload, encoding="utf-8", newline="\n")
     summary = result["summary"]
     print(json.dumps(summary, indent=2))
     return 0 if summary["criterionPassed"] else 1

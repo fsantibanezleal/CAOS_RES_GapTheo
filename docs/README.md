@@ -11,7 +11,8 @@ three-gap theorem; it does not claim a new theorem or proof.
 - [Mathematical contract](research/mathematical-contract.md): definitions, hypotheses, circular conventions, and
   exact versus numerical claims.
 - [Reproducibility record](research/reproducibility.md): canonical inputs, certificate fields, validation, and replay.
-- [Manuscript source](../manuscripts/gaptheo/tex/main.tex): the research note developed from this review.
+- [Technical report source](../manuscripts/technical-report/main.tex): the complete product, method, and evidence report.
+- [Adaptive exact gap cells manuscript](../manuscripts/adaptive-exact-gap-cells/main.tex): the focused method and benchmark paper.
 
 ## Implementation
 

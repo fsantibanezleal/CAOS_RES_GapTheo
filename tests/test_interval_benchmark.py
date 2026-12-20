@@ -7,6 +7,7 @@ from pipeline.gaptheo.interval_benchmark import build, canonical_hash
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT = ROOT / "benchmarks" / "interval-cells.json"
+FRONTEND_ARTIFACT = ROOT / "frontend" / "src" / "data" / "interval-cells.json"
 
 
 def test_adversarial_benchmark_preserves_protocol_and_reports_every_arm() -> None:
@@ -52,3 +53,7 @@ def test_generated_benchmark_keeps_the_same_protocol_and_verdict() -> None:
     committed = json.loads(ARTIFACT.read_text(encoding="utf-8"))
     assert regenerated["source"]["sha256"] == committed["source"]["sha256"]
     assert regenerated["summary"] == committed["summary"]
+
+
+def test_browser_projection_is_the_exact_committed_interval_benchmark() -> None:
+    assert FRONTEND_ARTIFACT.read_bytes() == ARTIFACT.read_bytes()

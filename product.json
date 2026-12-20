@@ -2,8 +2,8 @@
   "name": "GapTheo",
   "slug": "gaptheo",
   "tagline": {
-    "en": "Reproducible computation and visualization of finite circle rotations and their gaps.",
-    "es": "Cómputo y visualización reproducibles de rotaciones finitas del círculo y sus brechas."
+    "en": "Exact uncertainty cells and reproducible certificates for finite circle rotations.",
+    "es": "Celdas exactas de incertidumbre y certificados reproducibles para rotaciones finitas del círculo."
   },
   "repo": "https://github.com/fsantibanezleal/CAOS_RES_GapTheo",
   "visibility": "public",
