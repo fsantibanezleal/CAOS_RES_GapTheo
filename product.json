@@ -13,14 +13,14 @@
   "manuscripts": [
     {
       "kind": "technical-report",
-      "concept_doi": "",
+      "concept_doi": "10.5281/zenodo.25459217",
       "title": "GapTheo: Exact uncertainty cells and reproducible certificates for finite circle rotations",
       "version": "0.1.0",
       "covers": []
     },
     {
       "kind": "manuscript",
-      "concept_doi": "",
+      "concept_doi": "10.5281/zenodo.25459219",
       "title": "Local exact uncertainty cells reduce Farey candidate inspection on narrow rational intervals",
       "version": "0.1.0",
       "covers": [
