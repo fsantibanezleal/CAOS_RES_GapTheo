@@ -118,7 +118,11 @@ def main() -> int:
         require(required_heading in workbench, f"missing literal scientific heading: {required_heading}", failures)
 
     for name, page in pages.items():
-        require("<Tabs" in page, f"{name} must render shell Tabs", failures)
+        require(
+            re.search(r"<(?:Tabs|TabGroups)\b", page) is not None,
+            f"{name} must render shell Tabs or TabGroups",
+            failures,
+        )
 
     intro = pages["Introduction"]
     for tab_id in ("problem", "mechanism", "readings", "notation", "scope"):
