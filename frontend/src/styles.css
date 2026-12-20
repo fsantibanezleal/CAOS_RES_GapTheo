@@ -631,6 +631,7 @@
   background: var(--color-surface-2);
 }
 
+.interval-control-grid,
 .return-controls {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));

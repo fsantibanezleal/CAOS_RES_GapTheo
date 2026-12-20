@@ -2,14 +2,41 @@
   "name": "GapTheo",
   "slug": "gaptheo",
   "tagline": {
-    "en": "Reproducible computation and visualization of finite circle rotations and their gaps.",
-    "es": "Cómputo y visualización reproducibles de rotaciones finitas del círculo y sus brechas."
+    "en": "Exact uncertainty cells and reproducible certificates for finite circle rotations.",
+    "es": "Celdas exactas de incertidumbre y certificados reproducibles para rotaciones finitas del círculo."
   },
   "repo": "https://github.com/fsantibanezleal/CAOS_RES_GapTheo",
   "visibility": "public",
   "license": "Apache-2.0",
   "holder": "Felipe Santibáñez-Leal",
   "year": 2026,
+  "manuscripts": [
+    {
+      "kind": "technical-report",
+      "concept_doi": "10.5281/zenodo.25459217",
+      "title": "GapTheo: Exact uncertainty cells and reproducible certificates for finite circle rotations",
+      "version": "0.1.0",
+      "covers": []
+    },
+    {
+      "kind": "manuscript",
+      "concept_doi": "10.5281/zenodo.25459219",
+      "title": "Local exact uncertainty cells reduce Farey candidate inspection on narrow rational intervals",
+      "version": "0.1.0",
+      "covers": [
+        "BS-01"
+      ]
+    }
+  ],
   "app": "surface",
-  "focus": true
+  "focus": true,
+  "method_entrypoints": [
+    "pipeline.gaptheo.model.certificate",
+    "pipeline.gaptheo.model.gap_partition",
+    "pipeline.gaptheo.model.farey_bracket",
+    "pipeline.gaptheo.model.continued_fraction",
+    "pipeline.gaptheo.model.dual_return_gaps",
+    "pipeline.gaptheo.interval_cells.interval_certificate"
+  ],
+  "method_packages": []
 }

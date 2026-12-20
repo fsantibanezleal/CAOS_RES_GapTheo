@@ -36,6 +36,10 @@ import {
   polar,
   starDiscrepancy,
 } from "../core/gapEngine";
+import {
+  computeIntervalCells,
+  rationalLabel,
+} from "../core/intervalCells";
 import scenarioData from "../data/scenarios.json";
 
 type ScenarioPreset = Scenario & {
@@ -808,6 +812,14 @@ function ProofAtlas({
   scenario: Scenario;
 }) {
   const es = useShellLang() === "es";
+  const [intervalInput, setIntervalInput] = useState(() => ({
+    lower: String(Math.round(Math.max(0, scenario.alpha - 0.0001) * 1_000_000) / 1_000_000),
+    upper: String(Math.round(Math.min(1, scenario.alpha + 0.0001) * 1_000_000) / 1_000_000),
+  }));
+  const intervalResult = useMemo(
+    () => computeIntervalCells(intervalInput.lower, intervalInput.upper, scenario.pointCount),
+    [intervalInput.lower, intervalInput.upper, scenario.pointCount],
+  );
   const [a, b] = certificate.farey.left;
   const [c, d] = certificate.farey.right;
   const leftAlpha = a / b;
@@ -892,6 +904,60 @@ function ProofAtlas({
         </div>
       </section>
       <aside className="stack">
+        <div className="card" data-interval-certificate>
+          <div className="panel-title">
+            <span>{es ? "Celdas exactas del intervalo" : "Exact interval cells"}</span>
+            <span className="mono" data-interval-status>{intervalResult.status}</span>
+          </div>
+          <p className="quiet">
+            {es
+              ? "Introduce límites decimales o fracciones. El cálculo usa enteros exactos y se niega a afirmar estabilidad cuando el intervalo cruza un evento racional."
+              : "Enter decimal or fractional bounds. Exact integers are used, and stability is refused whenever the interval crosses a rational ordering event."}
+          </p>
+          <div className="interval-control-grid">
+            <label className="field">
+              <span className="field-label">{es ? "Límite inferior" : "Lower bound"}</span>
+              <input
+                aria-label={es ? "Límite inferior exacto" : "Exact lower bound"}
+                data-interval-lower
+                type="text"
+                value={intervalInput.lower}
+                onChange={(event) => setIntervalInput({ ...intervalInput, lower: event.target.value })}
+              />
+            </label>
+            <label className="field">
+              <span className="field-label">{es ? "Límite superior" : "Upper bound"}</span>
+              <input
+                aria-label={es ? "Límite superior exacto" : "Exact upper bound"}
+                data-interval-upper
+                type="text"
+                value={intervalInput.upper}
+                onChange={(event) => setIntervalInput({ ...intervalInput, upper: event.target.value })}
+              />
+            </label>
+          </div>
+          {intervalResult.reason ? (
+            <Callout variant="honest" title={es ? "Solicitud rechazada" : "Request refused"}>
+              <span data-interval-reason>{intervalResult.reason}</span>
+            </Callout>
+          ) : (
+            <div className="metric-grid" data-interval-readings>
+              <div><small>{es ? "eventos" : "events"}</small><strong>{intervalResult.events.length}</strong></div>
+              <div><small>{es ? "celdas" : "cells"}</small><strong>{intervalResult.cells.length}</strong></div>
+              <div><small>{es ? "candidatos" : "candidates"}</small><strong>{intervalResult.work.numeratorCandidates}</strong></div>
+            </div>
+          )}
+          {intervalResult.events.length > 0 && (
+            <p className="mono" data-interval-events>
+              {intervalResult.events.slice(0, 6).map(rationalLabel).join(" · ")}
+            </p>
+          )}
+          {intervalResult.cells[0]?.gaps[0] && (
+            <p className="quiet" data-interval-envelope>
+              {es ? "Primera envolvente" : "First envelope"}: {rationalLabel(intervalResult.cells[0].gaps[0].minimum)} – {rationalLabel(intervalResult.cells[0].gaps[0].maximum)}
+            </p>
+          )}
+        </div>
         <div className="card">
           <div className="panel-title">
             <span>

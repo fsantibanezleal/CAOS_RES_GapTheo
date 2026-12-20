@@ -1,8 +1,8 @@
 {
   "name": "caos-res-gaptheo",
-  "version": "0.3.6",
+  "version": "0.4.0",
   "private": true,
-  "description": "GapTheo: a reproducible visual atlas of three-gap dynamics.",
+  "description": "GapTheo: exact uncertainty cells and reproducible certificates for finite circle rotations.",
   "scripts": {
     "build": "npm --prefix frontend run build",
     "dev": "npm --prefix frontend run dev",

@@ -70,6 +70,33 @@ export function ImplementationPage() {
         />
       ),
     },
+    {
+      id: "exact-interval",
+      label: t({ en: "Exact interval core", es: "Núcleo de intervalo exacto" }),
+      content: (
+        <MethodBlock
+          title={{ en: "Integer-only uncertainty cells", es: "Celdas de incertidumbre solo con enteros" }}
+          paragraphs={[
+            {
+              en: "The interval engine parses each bound as a reduced rational and enumerates only reduced fractions p/q that can lie inside the request with q < N. Consecutive events partition the request into maximal open cells on which the orbit order is constant.",
+              es: "El motor interpreta cada cota como fracción reducida y enumera solo las fracciones p/q que pueden caer en la solicitud con q < N. Los eventos consecutivos dividen la solicitud en celdas abiertas máximas donde el orden orbital es constante.",
+            },
+            {
+              en: "Each cell stores its exact permutation, integer-affine gap formulas, rational lower and upper envelopes, and multiplicities. The Python reference and browser BigInt implementations share parity fixtures; the browser refuses requests beyond its declared N and cell limits instead of silently approximating them.",
+              es: "Cada celda guarda su permutación exacta, fórmulas de brechas afines enteras, envolventes racionales y multiplicidades. La referencia Python y la implementación BigInt comparten casos de paridad; el navegador rechaza solicitudes fuera de sus límites declarados de N y celdas en vez de aproximarlas en silencio.",
+            },
+          ]}
+          equation={"E_N([L,U])=\{p/q\in[L,U]:\gcd(p,q)=1,\ q<N\}"}
+          caption={{ en: "Only finite-order event fractions inside the request are materialized.", es: "Solo se materializan los eventos de orden finito dentro de la solicitud." }}
+          figure="farey"
+          refs={["shutov2014", "flintFarey", "shewchuk1997"]}
+          boundary={{
+            en: "The candidate reduction is measured on the frozen authored suite; it is not an asymptotic complexity or universal timing claim.",
+            es: "La reducción de candidatos se mide en la suite congelada; no es una afirmación asintótica ni universal de tiempo.",
+          }}
+        />
+      ),
+    },
   ];
   const tabs = [
     {

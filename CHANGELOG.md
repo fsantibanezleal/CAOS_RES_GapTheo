@@ -3,6 +3,20 @@
 All notable changes to this product. Versions are X.XX.XXX (VERSION is the single source); every release is
 tagged.
 
+## [0.04.000], 2026-12-20
+
+### Added
+
+- Add Adaptive Exact Gap Cells for rational input intervals, with maximal finite-order cells, exact affine gap envelopes, and fail-closed browser limits.
+- Add a versioned interval-certificate contract, matching Python and browser BigInt implementations, and adversarial parity tests.
+- Add a frozen thirty-case exact-work comparison that passes its predeclared criterion with zero false stable certificates and a 0.000652 median candidate ratio.
+- Add a Level-4 bilingual notebook pair, a full technical report, and a focused method manuscript.
+
+### Changed
+
+- Integrate exact interval inputs and results throughout the public workbench, research pages, product identity, and repository documentation.
+- Replace the superseded short research note with publication-ready report and method sources.
+
 ## [0.03.006], 2026-10-25
 
 ### Fixed

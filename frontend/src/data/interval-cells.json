@@ -1,0 +1,1382 @@
+{
+  "protocolVersion": "1.0.0",
+  "criterion": {
+    "maxFalseStable": 0,
+    "minFewerShare": 0.95,
+    "maxMedianCandidateRatio": 0.25
+  },
+  "summary": {
+    "caseCount": 30,
+    "narrowCaseCount": 30,
+    "falseStableCertificates": 0,
+    "narrowCasesWithFewerCandidatesShare": 1.0,
+    "medianNarrowCandidateRatio": 0.0006522138010660906,
+    "criterionPassed": true
+  },
+  "rows": [
+    {
+      "id": "n16-five-thirteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 10227,
+        "denominator": 26624
+      },
+      "upper": {
+        "numerator": 10253,
+        "denominator": 26624
+      },
+      "pointCount": 16,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 17600
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 135,
+          "elapsedNs": 244100
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 1,
+          "candidateRatio": 0.007407407407407408,
+          "elapsedNs": 644900
+        }
+      }
+    },
+    {
+      "id": "n16-eight-twenty-one",
+      "synthetic": true,
+      "lower": {
+        "numerator": 16363,
+        "denominator": 43008
+      },
+      "upper": {
+        "numerator": 16405,
+        "denominator": 43008
+      },
+      "pointCount": 16,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 12800
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 0,
+          "numeratorCandidates": 135,
+          "elapsedNs": 184000
+        },
+        "adaptiveExactGapCells": {
+          "status": "stable",
+          "soundStable": true,
+          "eventsInRequest": 0,
+          "numeratorCandidates": 0,
+          "candidateRatio": 0.0,
+          "elapsedNs": 302700
+        }
+      }
+    },
+    {
+      "id": "n16-three-eighths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 767,
+        "denominator": 2048
+      },
+      "upper": {
+        "numerator": 769,
+        "denominator": 2048
+      },
+      "pointCount": 16,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 11400
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 135,
+          "elapsedNs": 179200
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 1,
+          "candidateRatio": 0.007407407407407408,
+          "elapsedNs": 503800
+        }
+      }
+    },
+    {
+      "id": "n16-seven-nineteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 14317,
+        "denominator": 38912
+      },
+      "upper": {
+        "numerator": 14355,
+        "denominator": 38912
+      },
+      "pointCount": 16,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 10600
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 0,
+          "numeratorCandidates": 135,
+          "elapsedNs": 177900
+        },
+        "adaptiveExactGapCells": {
+          "status": "stable",
+          "soundStable": true,
+          "eventsInRequest": 0,
+          "numeratorCandidates": 0,
+          "candidateRatio": 0.0,
+          "elapsedNs": 276700
+        }
+      }
+    },
+    {
+      "id": "n16-golden-convergent",
+      "synthetic": true,
+      "lower": {
+        "numerator": 385743,
+        "denominator": 624640
+      },
+      "upper": {
+        "numerator": 386353,
+        "denominator": 624640
+      },
+      "pointCount": 16,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 12300
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 0,
+          "numeratorCandidates": 135,
+          "elapsedNs": 184100
+        },
+        "adaptiveExactGapCells": {
+          "status": "stable",
+          "soundStable": true,
+          "eventsInRequest": 0,
+          "numeratorCandidates": 0,
+          "candidateRatio": 0.0,
+          "elapsedNs": 289400
+        }
+      }
+    },
+    {
+      "id": "n32-five-thirteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 40947,
+        "denominator": 106496
+      },
+      "upper": {
+        "numerator": 40973,
+        "denominator": 106496
+      },
+      "pointCount": 32,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 23400
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 527,
+          "elapsedNs": 1796300
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 2,
+          "candidateRatio": 0.003795066413662239,
+          "elapsedNs": 1010200
+        }
+      }
+    },
+    {
+      "id": "n32-eight-twenty-one",
+      "synthetic": true,
+      "lower": {
+        "numerator": 65515,
+        "denominator": 172032
+      },
+      "upper": {
+        "numerator": 65557,
+        "denominator": 172032
+      },
+      "pointCount": 32,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 18700
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 527,
+          "elapsedNs": 985400
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 1,
+          "candidateRatio": 0.0018975332068311196,
+          "elapsedNs": 1099900
+        }
+      }
+    },
+    {
+      "id": "n32-three-eighths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 3071,
+        "denominator": 8192
+      },
+      "upper": {
+        "numerator": 3073,
+        "denominator": 8192
+      },
+      "pointCount": 32,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 16900
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 527,
+          "elapsedNs": 946500
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 3,
+          "candidateRatio": 0.0056925996204933585,
+          "elapsedNs": 1035600
+        }
+      }
+    },
+    {
+      "id": "n32-seven-nineteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 57325,
+        "denominator": 155648
+      },
+      "upper": {
+        "numerator": 57363,
+        "denominator": 155648
+      },
+      "pointCount": 32,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 16900
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 527,
+          "elapsedNs": 951300
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 1,
+          "candidateRatio": 0.0018975332068311196,
+          "elapsedNs": 1015000
+        }
+      }
+    },
+    {
+      "id": "n32-golden-convergent",
+      "synthetic": true,
+      "lower": {
+        "numerator": 1543887,
+        "denominator": 2498560
+      },
+      "upper": {
+        "numerator": 1544497,
+        "denominator": 2498560
+      },
+      "pointCount": 32,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 16900
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 0,
+          "numeratorCandidates": 527,
+          "elapsedNs": 935700
+        },
+        "adaptiveExactGapCells": {
+          "status": "stable",
+          "soundStable": true,
+          "eventsInRequest": 0,
+          "numeratorCandidates": 0,
+          "candidateRatio": 0.0,
+          "elapsedNs": 570800
+        }
+      }
+    },
+    {
+      "id": "n64-five-thirteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 163827,
+        "denominator": 425984
+      },
+      "upper": {
+        "numerator": 163853,
+        "denominator": 425984
+      },
+      "pointCount": 64,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 34200
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 2079,
+          "elapsedNs": 5387000
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 4,
+          "candidateRatio": 0.001924001924001924,
+          "elapsedNs": 2035200
+        }
+      }
+    },
+    {
+      "id": "n64-eight-twenty-one",
+      "synthetic": true,
+      "lower": {
+        "numerator": 262123,
+        "denominator": 688128
+      },
+      "upper": {
+        "numerator": 262165,
+        "denominator": 688128
+      },
+      "pointCount": 64,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 32000
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 2079,
+          "elapsedNs": 4625800
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 3,
+          "candidateRatio": 0.001443001443001443,
+          "elapsedNs": 2080100
+        }
+      }
+    },
+    {
+      "id": "n64-three-eighths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 12287,
+        "denominator": 32768
+      },
+      "upper": {
+        "numerator": 12289,
+        "denominator": 32768
+      },
+      "pointCount": 64,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 40500
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 2079,
+          "elapsedNs": 4749600
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 7,
+          "candidateRatio": 0.003367003367003367,
+          "elapsedNs": 2038900
+        }
+      }
+    },
+    {
+      "id": "n64-seven-nineteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 229357,
+        "denominator": 622592
+      },
+      "upper": {
+        "numerator": 229395,
+        "denominator": 622592
+      },
+      "pointCount": 64,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 51200
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 2079,
+          "elapsedNs": 5389000
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 3,
+          "candidateRatio": 0.001443001443001443,
+          "elapsedNs": 2073800
+        }
+      }
+    },
+    {
+      "id": "n64-golden-convergent",
+      "synthetic": true,
+      "lower": {
+        "numerator": 6176463,
+        "denominator": 9994240
+      },
+      "upper": {
+        "numerator": 6177073,
+        "denominator": 9994240
+      },
+      "pointCount": 64,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 32300
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 0,
+          "numeratorCandidates": 2079,
+          "elapsedNs": 4465500
+        },
+        "adaptiveExactGapCells": {
+          "status": "stable",
+          "soundStable": true,
+          "eventsInRequest": 0,
+          "numeratorCandidates": 0,
+          "candidateRatio": 0.0,
+          "elapsedNs": 1162800
+        }
+      }
+    },
+    {
+      "id": "n128-five-thirteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 655347,
+        "denominator": 1703936
+      },
+      "upper": {
+        "numerator": 655373,
+        "denominator": 1703936
+      },
+      "pointCount": 128,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 81300
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 8255,
+          "elapsedNs": 24980800
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 9,
+          "candidateRatio": 0.0010902483343428226,
+          "elapsedNs": 4143300
+        }
+      }
+    },
+    {
+      "id": "n128-eight-twenty-one",
+      "synthetic": true,
+      "lower": {
+        "numerator": 1048555,
+        "denominator": 2752512
+      },
+      "upper": {
+        "numerator": 1048597,
+        "denominator": 2752512
+      },
+      "pointCount": 128,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 80900
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 8255,
+          "elapsedNs": 22295900
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 6,
+          "candidateRatio": 0.000726832222895215,
+          "elapsedNs": 4311200
+        }
+      }
+    },
+    {
+      "id": "n128-three-eighths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 49151,
+        "denominator": 131072
+      },
+      "upper": {
+        "numerator": 49153,
+        "denominator": 131072
+      },
+      "pointCount": 128,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 72700
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 8255,
+          "elapsedNs": 20981900
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 15,
+          "candidateRatio": 0.0018170805572380376,
+          "elapsedNs": 4383500
+        }
+      }
+    },
+    {
+      "id": "n128-seven-nineteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 917485,
+        "denominator": 2490368
+      },
+      "upper": {
+        "numerator": 917523,
+        "denominator": 2490368
+      },
+      "pointCount": 128,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 73200
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 8255,
+          "elapsedNs": 20216800
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 6,
+          "candidateRatio": 0.000726832222895215,
+          "elapsedNs": 3885900
+        }
+      }
+    },
+    {
+      "id": "n128-golden-convergent",
+      "synthetic": true,
+      "lower": {
+        "numerator": 24706767,
+        "denominator": 39976960
+      },
+      "upper": {
+        "numerator": 24707377,
+        "denominator": 39976960
+      },
+      "pointCount": 128,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 79900
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 0,
+          "numeratorCandidates": 8255,
+          "elapsedNs": 20354400
+        },
+        "adaptiveExactGapCells": {
+          "status": "stable",
+          "soundStable": true,
+          "eventsInRequest": 0,
+          "numeratorCandidates": 0,
+          "candidateRatio": 0.0,
+          "elapsedNs": 2202100
+        }
+      }
+    },
+    {
+      "id": "n256-five-thirteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 2621427,
+        "denominator": 6815744
+      },
+      "upper": {
+        "numerator": 2621453,
+        "denominator": 6815744
+      },
+      "pointCount": 256,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 212500
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 32895,
+          "elapsedNs": 111246500
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 19,
+          "candidateRatio": 0.0005775953792369661,
+          "elapsedNs": 8206600
+        }
+      }
+    },
+    {
+      "id": "n256-eight-twenty-one",
+      "synthetic": true,
+      "lower": {
+        "numerator": 4194283,
+        "denominator": 11010048
+      },
+      "upper": {
+        "numerator": 4194325,
+        "denominator": 11010048
+      },
+      "pointCount": 256,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 141100
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 32895,
+          "elapsedNs": 125044600
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 12,
+          "candidateRatio": 0.000364797081623347,
+          "elapsedNs": 8755300
+        }
+      }
+    },
+    {
+      "id": "n256-three-eighths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 196607,
+        "denominator": 524288
+      },
+      "upper": {
+        "numerator": 196609,
+        "denominator": 524288
+      },
+      "pointCount": 256,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 120500
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 32895,
+          "elapsedNs": 134844100
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 31,
+          "candidateRatio": 0.0009423924608603131,
+          "elapsedNs": 8871900
+        }
+      }
+    },
+    {
+      "id": "n256-seven-nineteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 3669997,
+        "denominator": 9961472
+      },
+      "upper": {
+        "numerator": 3670035,
+        "denominator": 9961472
+      },
+      "pointCount": 256,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 149300
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 32895,
+          "elapsedNs": 124508800
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 13,
+          "candidateRatio": 0.0003951968384252926,
+          "elapsedNs": 10023100
+        }
+      }
+    },
+    {
+      "id": "n256-golden-convergent",
+      "synthetic": true,
+      "lower": {
+        "numerator": 98827983,
+        "denominator": 159907840
+      },
+      "upper": {
+        "numerator": 98828593,
+        "denominator": 159907840
+      },
+      "pointCount": 256,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 151600
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 0,
+          "numeratorCandidates": 32895,
+          "elapsedNs": 123411700
+        },
+        "adaptiveExactGapCells": {
+          "status": "stable",
+          "soundStable": true,
+          "eventsInRequest": 0,
+          "numeratorCandidates": 0,
+          "candidateRatio": 0.0,
+          "elapsedNs": 5102600
+        }
+      }
+    },
+    {
+      "id": "n512-five-thirteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 10485747,
+        "denominator": 27262976
+      },
+      "upper": {
+        "numerator": 10485773,
+        "denominator": 27262976
+      },
+      "pointCount": 512,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 243500
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 131327,
+          "elapsedNs": 604130200
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 39,
+          "candidateRatio": 0.0002969686355433384,
+          "elapsedNs": 16870900
+        }
+      }
+    },
+    {
+      "id": "n512-eight-twenty-one",
+      "synthetic": true,
+      "lower": {
+        "numerator": 16777195,
+        "denominator": 44040192
+      },
+      "upper": {
+        "numerator": 16777237,
+        "denominator": 44040192
+      },
+      "pointCount": 512,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 252100
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 131327,
+          "elapsedNs": 622806300
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 24,
+          "candidateRatio": 0.0001827499295651313,
+          "elapsedNs": 19802000
+        }
+      }
+    },
+    {
+      "id": "n512-three-eighths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 786431,
+        "denominator": 2097152
+      },
+      "upper": {
+        "numerator": 786433,
+        "denominator": 2097152
+      },
+      "pointCount": 512,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 193200
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 131327,
+          "elapsedNs": 591832400
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 63,
+          "candidateRatio": 0.0004797185651084697,
+          "elapsedNs": 17715700
+        }
+      }
+    },
+    {
+      "id": "n512-seven-nineteenths",
+      "synthetic": true,
+      "lower": {
+        "numerator": 14680045,
+        "denominator": 39845888
+      },
+      "upper": {
+        "numerator": 14680083,
+        "denominator": 39845888
+      },
+      "pointCount": 512,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 241400
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 1,
+          "numeratorCandidates": 131327,
+          "elapsedNs": 564005500
+        },
+        "adaptiveExactGapCells": {
+          "status": "partitioned",
+          "soundStable": true,
+          "eventsInRequest": 1,
+          "numeratorCandidates": 26,
+          "candidateRatio": 0.00019797909036222558,
+          "elapsedNs": 17861000
+        }
+      }
+    },
+    {
+      "id": "n512-golden-convergent",
+      "synthetic": true,
+      "lower": {
+        "numerator": 395312847,
+        "denominator": 639631360
+      },
+      "upper": {
+        "numerator": 395313457,
+        "denominator": 639631360
+      },
+      "pointCount": 512,
+      "widthAtMostInverseSquare": true,
+      "arms": {
+        "midpointFloat": {
+          "claimsStable": true,
+          "elapsedNs": 222000
+        },
+        "fullFareyAtlas": {
+          "eventsInRequest": 0,
+          "numeratorCandidates": 131327,
+          "elapsedNs": 565102500
+        },
+        "adaptiveExactGapCells": {
+          "status": "stable",
+          "soundStable": true,
+          "eventsInRequest": 0,
+          "numeratorCandidates": 0,
+          "candidateRatio": 0.0,
+          "elapsedNs": 10086400
+        }
+      }
+    }
+  ],
+  "source": {
+    "path": "data/input/interval-benchmark-cases.json",
+    "sha256": "ddd1234b12d03e5636877f644e04a99bfb62e4d219fd506d3ed6d3b3e9576bb7",
+    "synthetic": true,
+    "cases": [
+      {
+        "id": "n16-five-thirteenths",
+        "lower": {
+          "numerator": 10227,
+          "denominator": 26624
+        },
+        "upper": {
+          "numerator": 10253,
+          "denominator": 26624
+        },
+        "pointCount": 16
+      },
+      {
+        "id": "n16-eight-twenty-one",
+        "lower": {
+          "numerator": 16363,
+          "denominator": 43008
+        },
+        "upper": {
+          "numerator": 16405,
+          "denominator": 43008
+        },
+        "pointCount": 16
+      },
+      {
+        "id": "n16-three-eighths",
+        "lower": {
+          "numerator": 767,
+          "denominator": 2048
+        },
+        "upper": {
+          "numerator": 769,
+          "denominator": 2048
+        },
+        "pointCount": 16
+      },
+      {
+        "id": "n16-seven-nineteenths",
+        "lower": {
+          "numerator": 14317,
+          "denominator": 38912
+        },
+        "upper": {
+          "numerator": 14355,
+          "denominator": 38912
+        },
+        "pointCount": 16
+      },
+      {
+        "id": "n16-golden-convergent",
+        "lower": {
+          "numerator": 385743,
+          "denominator": 624640
+        },
+        "upper": {
+          "numerator": 386353,
+          "denominator": 624640
+        },
+        "pointCount": 16
+      },
+      {
+        "id": "n32-five-thirteenths",
+        "lower": {
+          "numerator": 40947,
+          "denominator": 106496
+        },
+        "upper": {
+          "numerator": 40973,
+          "denominator": 106496
+        },
+        "pointCount": 32
+      },
+      {
+        "id": "n32-eight-twenty-one",
+        "lower": {
+          "numerator": 65515,
+          "denominator": 172032
+        },
+        "upper": {
+          "numerator": 65557,
+          "denominator": 172032
+        },
+        "pointCount": 32
+      },
+      {
+        "id": "n32-three-eighths",
+        "lower": {
+          "numerator": 3071,
+          "denominator": 8192
+        },
+        "upper": {
+          "numerator": 3073,
+          "denominator": 8192
+        },
+        "pointCount": 32
+      },
+      {
+        "id": "n32-seven-nineteenths",
+        "lower": {
+          "numerator": 57325,
+          "denominator": 155648
+        },
+        "upper": {
+          "numerator": 57363,
+          "denominator": 155648
+        },
+        "pointCount": 32
+      },
+      {
+        "id": "n32-golden-convergent",
+        "lower": {
+          "numerator": 1543887,
+          "denominator": 2498560
+        },
+        "upper": {
+          "numerator": 1544497,
+          "denominator": 2498560
+        },
+        "pointCount": 32
+      },
+      {
+        "id": "n64-five-thirteenths",
+        "lower": {
+          "numerator": 163827,
+          "denominator": 425984
+        },
+        "upper": {
+          "numerator": 163853,
+          "denominator": 425984
+        },
+        "pointCount": 64
+      },
+      {
+        "id": "n64-eight-twenty-one",
+        "lower": {
+          "numerator": 262123,
+          "denominator": 688128
+        },
+        "upper": {
+          "numerator": 262165,
+          "denominator": 688128
+        },
+        "pointCount": 64
+      },
+      {
+        "id": "n64-three-eighths",
+        "lower": {
+          "numerator": 12287,
+          "denominator": 32768
+        },
+        "upper": {
+          "numerator": 12289,
+          "denominator": 32768
+        },
+        "pointCount": 64
+      },
+      {
+        "id": "n64-seven-nineteenths",
+        "lower": {
+          "numerator": 229357,
+          "denominator": 622592
+        },
+        "upper": {
+          "numerator": 229395,
+          "denominator": 622592
+        },
+        "pointCount": 64
+      },
+      {
+        "id": "n64-golden-convergent",
+        "lower": {
+          "numerator": 6176463,
+          "denominator": 9994240
+        },
+        "upper": {
+          "numerator": 6177073,
+          "denominator": 9994240
+        },
+        "pointCount": 64
+      },
+      {
+        "id": "n128-five-thirteenths",
+        "lower": {
+          "numerator": 655347,
+          "denominator": 1703936
+        },
+        "upper": {
+          "numerator": 655373,
+          "denominator": 1703936
+        },
+        "pointCount": 128
+      },
+      {
+        "id": "n128-eight-twenty-one",
+        "lower": {
+          "numerator": 1048555,
+          "denominator": 2752512
+        },
+        "upper": {
+          "numerator": 1048597,
+          "denominator": 2752512
+        },
+        "pointCount": 128
+      },
+      {
+        "id": "n128-three-eighths",
+        "lower": {
+          "numerator": 49151,
+          "denominator": 131072
+        },
+        "upper": {
+          "numerator": 49153,
+          "denominator": 131072
+        },
+        "pointCount": 128
+      },
+      {
+        "id": "n128-seven-nineteenths",
+        "lower": {
+          "numerator": 917485,
+          "denominator": 2490368
+        },
+        "upper": {
+          "numerator": 917523,
+          "denominator": 2490368
+        },
+        "pointCount": 128
+      },
+      {
+        "id": "n128-golden-convergent",
+        "lower": {
+          "numerator": 24706767,
+          "denominator": 39976960
+        },
+        "upper": {
+          "numerator": 24707377,
+          "denominator": 39976960
+        },
+        "pointCount": 128
+      },
+      {
+        "id": "n256-five-thirteenths",
+        "lower": {
+          "numerator": 2621427,
+          "denominator": 6815744
+        },
+        "upper": {
+          "numerator": 2621453,
+          "denominator": 6815744
+        },
+        "pointCount": 256
+      },
+      {
+        "id": "n256-eight-twenty-one",
+        "lower": {
+          "numerator": 4194283,
+          "denominator": 11010048
+        },
+        "upper": {
+          "numerator": 4194325,
+          "denominator": 11010048
+        },
+        "pointCount": 256
+      },
+      {
+        "id": "n256-three-eighths",
+        "lower": {
+          "numerator": 196607,
+          "denominator": 524288
+        },
+        "upper": {
+          "numerator": 196609,
+          "denominator": 524288
+        },
+        "pointCount": 256
+      },
+      {
+        "id": "n256-seven-nineteenths",
+        "lower": {
+          "numerator": 3669997,
+          "denominator": 9961472
+        },
+        "upper": {
+          "numerator": 3670035,
+          "denominator": 9961472
+        },
+        "pointCount": 256
+      },
+      {
+        "id": "n256-golden-convergent",
+        "lower": {
+          "numerator": 98827983,
+          "denominator": 159907840
+        },
+        "upper": {
+          "numerator": 98828593,
+          "denominator": 159907840
+        },
+        "pointCount": 256
+      },
+      {
+        "id": "n512-five-thirteenths",
+        "lower": {
+          "numerator": 10485747,
+          "denominator": 27262976
+        },
+        "upper": {
+          "numerator": 10485773,
+          "denominator": 27262976
+        },
+        "pointCount": 512
+      },
+      {
+        "id": "n512-eight-twenty-one",
+        "lower": {
+          "numerator": 16777195,
+          "denominator": 44040192
+        },
+        "upper": {
+          "numerator": 16777237,
+          "denominator": 44040192
+        },
+        "pointCount": 512
+      },
+      {
+        "id": "n512-three-eighths",
+        "lower": {
+          "numerator": 786431,
+          "denominator": 2097152
+        },
+        "upper": {
+          "numerator": 786433,
+          "denominator": 2097152
+        },
+        "pointCount": 512
+      },
+      {
+        "id": "n512-seven-nineteenths",
+        "lower": {
+          "numerator": 14680045,
+          "denominator": 39845888
+        },
+        "upper": {
+          "numerator": 14680083,
+          "denominator": 39845888
+        },
+        "pointCount": 512
+      },
+      {
+        "id": "n512-golden-convergent",
+        "lower": {
+          "numerator": 395312847,
+          "denominator": 639631360
+        },
+        "upper": {
+          "numerator": 395313457,
+          "denominator": 639631360
+        },
+        "pointCount": 512
+      }
+    ]
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "timingsAreMachineSpecific": true
+  },
+  "hash": "fe7af2850fb3404bc466fb260be35a07b09aec62354d8c2a5d6da7352d9e1200"
+}

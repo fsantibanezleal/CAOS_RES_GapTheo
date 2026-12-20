@@ -1,7 +1,8 @@
-import { Callout, Equation, Refs, Tabs, useShellLang } from "@fasl-work/caos-app-shell";
+import { Callout, Equation, Refs, TabGroups, useShellLang } from "@fasl-work/caos-app-shell";
 import { MethodFigure, PageHead, useT } from "./research/ResearchShared";
 import { ScientificFigure } from "./ScientificFigures";
 import benchmark from "../data/benchmark.json";
+import intervalBenchmark from "../data/interval-cells.json";
 const CATEGORY_ES: Record<string, string> = {
   "Irrational rotations": "Rotaciones irracionales",
   "Transcendental rotations": "Rotaciones trascendentes",
@@ -14,6 +15,11 @@ const CATEGORY_ES: Record<string, string> = {
 export function BenchmarkPage() {
   const t = useT();
   const es = useShellLang() === "es";
+  const ratioFormat = new Intl.NumberFormat(es ? "es-ES" : "en-US", {
+    maximumFractionDigits: 6,
+    minimumFractionDigits: 6,
+    useGrouping: false,
+  });
   const maxResidual = Math.max(
     ...benchmark.cells.map((cell) => cell.sumResidual),
   );
@@ -91,6 +97,36 @@ export function BenchmarkPage() {
             })}
           />
           <ScientificFigure kind="benchmark" />
+        </section>
+      ),
+    },
+    {
+      id: "exact-intervals",
+      label: t({ en: "Exact intervals", es: "Intervalos exactos" }),
+      content: (
+        <section>
+          <h2>{t({ en: "Local exact work on frozen narrow intervals", es: "Trabajo exacto local en intervalos estrechos congelados" })}</h2>
+          <p>{t({
+            en: "Thirty synthetic rational intervals cross six point counts and five center families. The local method, full finite-order Farey atlas, and floating midpoint arm receive identical bounds. Candidate counts are deterministic; nanosecond timings remain machine-specific and are excluded from the acceptance claim.",
+            es: "Treinta intervalos racionales sintéticos cruzan seis conteos y cinco familias de centros. El método local, el atlas completo de Farey y el brazo de punto medio reciben las mismas cotas. Los conteos son deterministas; los tiempos dependen de la máquina y se excluyen de la afirmación.",
+          })}</p>
+          <div className="metric-grid">
+            <div className="metric"><span>{t({ en: "false stable certificates", es: "certificados estables falsos" })}</span><strong>{intervalBenchmark.summary.falseStableCertificates}</strong><small>{t({ en: "required: zero", es: "requerido: cero" })}</small></div>
+            <div className="metric"><span>{t({ en: "cases with fewer candidates", es: "casos con menos candidatos" })}</span><strong>{Math.round(intervalBenchmark.summary.narrowCasesWithFewerCandidatesShare * intervalBenchmark.summary.narrowCaseCount)} / {intervalBenchmark.summary.narrowCaseCount}</strong><small>{t({ en: "required share: at least 0.95", es: "proporción requerida: al menos 0,95" })}</small></div>
+            <div className="metric"><span>{t({ en: "median candidate ratio", es: "razón mediana de candidatos" })}</span><strong>{ratioFormat.format(intervalBenchmark.summary.medianNarrowCandidateRatio)}</strong><small>{t({ en: "required: at most 0.25", es: "requerido: como máximo 0,25" })}</small></div>
+          </div>
+          <Equation
+            tex={"\\rho=C_{local}/C_{full}=0.000652"}
+            caption={t({ en: "Observed median exact candidate ratio across the thirty frozen narrow intervals.", es: "Razón mediana exacta observada en los treinta intervalos estrechos congelados." })}
+          />
+          <Callout variant="strong" title={t({ en: "Scoped result", es: "Resultado acotado" })}>
+            <span>{t({
+              en: "The fixed criterion passed with zero false stable probes, fewer candidates in every case, and a 0.000652 median ratio. This is an exact-work result on the authored suite, not an asymptotic or universal runtime claim.",
+              es: "El criterio pasó con cero sondas estables falsas, menos candidatos en cada caso y razón mediana 0,000652. Es un resultado de trabajo exacto sobre la suite creada, no una afirmación asintótica ni universal de tiempo.",
+            })}</span>
+          </Callout>
+          <ScientificFigure kind="benchmark" />
+          <Refs ids={["shutov2014", "flintFarey", "shewchuk1997"]} label={t({ en: "Method foundations", es: "Fundamentos del método" })} />
         </section>
       ),
     },
@@ -197,16 +233,28 @@ export function BenchmarkPage() {
       ),
     },
   ];
+  const groups = [
+    {
+      id: "results",
+      label: t({ en: "Results", es: "Resultados" }),
+      tabs: tabs.slice(0, 4),
+    },
+    {
+      id: "interpretation",
+      label: t({ en: "Interpretation", es: "Interpretación" }),
+      tabs: tabs.slice(4),
+    },
+  ];
   return (
     <main className="page-body prose">
       <PageHead
         title={{ en: "Benchmark", es: "Benchmark" }}
         lede={{
-          en: "The benchmark is generated from the committed twelve-case artifact matrix. It reports theorem-bound checks, partition closure, dual return bounds, additive residuals, and star discrepancy without typed-in result claims.",
-          es: "El benchmark se genera desde la matriz versionada de doce casos. Informa límites del teorema, cierre de partición, retornos duales, residuos aditivos y discrepancia sin resultados escritos manualmente.",
+          en: "The benchmark reads the committed twelve-case certificate matrix and thirty-case exact-interval comparison. It reports finite invariants and exact candidate work without treating machine-specific timings as scientific evidence.",
+          es: "El benchmark lee la matriz de doce certificados y la comparación exacta de treinta intervalos. Informa invariantes finitos y trabajo exacto sin tratar tiempos dependientes de la máquina como evidencia científica.",
         }}
       />
-      <Tabs tabs={tabs} ariaLabel="benchmark" />
+      <TabGroups groups={groups} ariaLabel="benchmark" />
     </main>
   );
 }

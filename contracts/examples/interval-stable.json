@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.1.0",
+  "method": "adaptive-exact-gap-cells",
+  "methodVersion": "0.1.0",
+  "request": {
+    "lower": { "numerator": 3, "denominator": 10 },
+    "upper": { "numerator": 31, "denominator": 100 },
+    "pointCount": 3
+  },
+  "status": "stable",
+  "reason": null,
+  "events": [],
+  "cells": [
+    {
+      "lower": { "numerator": 3, "denominator": 10 },
+      "upper": { "numerator": 31, "denominator": 100 },
+      "witness": { "numerator": 61, "denominator": 200 },
+      "ordering": [0, 1, 2],
+      "gaps": [
+        { "startIndex": 0, "endIndex": 1, "slope": 1, "intercept": 0, "minimum": { "numerator": 3, "denominator": 10 }, "maximum": { "numerator": 31, "denominator": 100 } },
+        { "startIndex": 1, "endIndex": 2, "slope": 1, "intercept": 0, "minimum": { "numerator": 3, "denominator": 10 }, "maximum": { "numerator": 31, "denominator": 100 } },
+        { "startIndex": 2, "endIndex": 0, "slope": -2, "intercept": 1, "minimum": { "numerator": 19, "denominator": 50 }, "maximum": { "numerator": 2, "denominator": 5 } }
+      ],
+      "closure": { "slope": 0, "intercept": 1 }
+    }
+  ],
+  "work": {
+    "denominatorsVisited": 2,
+    "numeratorCandidates": 0,
+    "uniqueEvents": 0,
+    "cellsReturned": 1
+  },
+  "hash": "af7522a0aed69d69b2cb074cd4045b9e626aac28d4bcff2a43e7d98d9ed5b731"
+}

@@ -1,0 +1,849 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,longtable,pdflscape}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{3em}
+\newcommand{\doctype}{Technical report}
+\newcommand{\docversion}{v0.1.0}
+\newcommand{\docdate}{20 December 2026}
+\newcommand{\versiondoi}{10.5281/zenodo.25459218}
+\newcommand{\conceptdoi}{10.5281/zenodo.25459217}
+\newcommand{\docrepo}{github.com/fsantibanezleal/CAOS\_RES\_GapTheo}
+\newcommand{\headerblock}{%
+\begin{center}\fbox{\parbox{0.94\textwidth}{\small\raggedright
+\textbf{\doctype} \quad$\cdot$\quad \docversion, \docdate \quad$\cdot$\quad Licence CC BY 4.0\\[2pt]
+CAOS Research programme \quad$\cdot$\quad GapTheo finite circle rotations\\[2pt]
+Version DOI \href{https://doi.org/\versiondoi}{\texttt{\versiondoi}} \quad$\cdot$\quad concept DOI (always latest) \href{https://doi.org/\conceptdoi}{\texttt{\conceptdoi}}\\[2pt]
+Not peer reviewed. Source code, data and computational records: \href{https://\docrepo}{\texttt{\docrepo}}
+}}\end{center}\vspace{4pt}}
+\title{GapTheo: Exact uncertainty cells and reproducible certificates for finite circle rotations}
+\author{Felipe Santib\'a\~nez-Leal}
+\date{}
+\begin{document}
+\maketitle
+\headerblock
+
+\begin{abstract}
+Finite rotations of the circle provide an elementary statement with unusually sharp implementation risks: point-count conventions differ, rational decimals can be mistaken for certified irrational inputs, tolerance can merge distinct gaps, and order changes occur at dense rational boundaries as the finite order grows. GapTheo is a bilingual browser and reference-computation system that makes those risks inspectable. It computes sorted orbit partitions, multiplicity groups, Farey brackets, continued-fraction scales, target-interval returns, cyclic words, finite connectivity filtrations, geometric allocation controls, and a two-frequency contrast from one serialized scenario. This report adds Adaptive Exact Gap Cells, which accepts rational uncertainty bounds, enumerates only finite-order events inside the requested interval, decomposes the interval into maximal open order cells, and gives every cyclic gap an exact affine formula and rational enclosure. The frozen benchmark contains thirty synthetic narrow intervals at point counts from 16 through 512. No stable label was contradicted by the declared exact probes; all thirty local arms inspected fewer numerator candidates than full Farey-atlas materialization; and the median local-to-full ratio was 0.000652 with interquartile range 0 to 0.001898. These observations meet the pre-specified probe-and-work criterion but do not establish an asymptotic or universal runtime advantage. Python schema validation, selected BigInt decision fixtures, bilingual notebooks, and direct geometric oracles provide distinct checks. The resulting contribution is a reproducible finite certificate architecture and a scoped exact uncertainty method, not a new three-gap theorem or a proof of irrationality.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+A finite orbit is simple to draw but easy to misstate. GapTheo therefore begins with identified residues and includes the wrap arc before grouping any length. Farey and continued-fraction panels are arithmetic explanations of that same sample, not alternative sources of geometry. The eligibility badge is derived from the declared input mode: a rational case is a boundary and a seeded or greedy allocator is a contrast even when its picture looks regular. This ordering of evidence makes the direct partition the finite oracle while leaving the infinite theorem as a separately stated hypothesis.
+
+The three-gap theorem has a long arithmetic and geometric history \cite{sos1958,suranyi1958,swierczkowski1958,slater1967,ravenstein1988,alessandri1998,hamada2023,shutov2014,liechty2022,mayero2000,vandoorn2024,marklof2017,taha2018,haynes2020,berthe2015,dasgupta2023,suarez2026,shewchuk1997,flint2026,khinchin1964,hardy2008,graham1994,brent2010,moore1966,tucker2011,priest1991,goldberg1991,ieee2019,pawlewicz2009,knuth1998,edelsbrunner2010,ghrist2008,niederreiter1992,kuipers1974,cormen2022}. Early formulations establish the finite length bound, later treatments connect it to continued fractions, words, permutations, lattices, interval exchanges, and formal proof. Robust numerical computation adds a separate lesson: predicates deciding combinatorial structure must not rely on an unqualified rounded value. GapTheo joins these strands only where their assumptions align. It never presents the integration itself as a theorem. Its research question is practical and exact: given a finite point count and a rational interval known to contain the rotation number, which orbit orders and gap formulas are valid throughout that entire interval, and how much exact candidate inspection is required compared with materializing the full Farey atlas?
+
+The contributions are fourfold. First, the report specifies one end-to-end data contract from scenario through finite certificate and exact interval certificate. Second, it documents thirteen implemented methods with equations, algorithms, numerical boundaries, and validation. Third, it provides a bilingual executable teaching sequence whose Level-4 lesson reads the same frozen evidence as the product. Fourth, it evaluates local exact event enumeration against full-atlas and floating-midpoint arms under a fixed criterion. Figures~\ref{fig:orbit} and \ref{fig:paired} support the title by showing both the reproducible finite certificate and the measured exact-work reduction. The remaining sections define the problem, contracts, architecture, methods, protocol, results, limitations, and reproduction commands.
+
+The report uses ``certificate'' in an operational sense: a structured finite computation with explicit inputs, invariants, and refusal states. It does not mean a formal proof object accepted by a theorem prover. That distinction governs the evidence hierarchy. Exact derivations justify event completeness and affine gaps; executable tests detect regressions; frozen artifacts support numerical counts; and rendered pages support communication only. The layers reinforce one another but are not interchangeable. This hierarchy also explains why the new result can be impactful as research software without being advertised as a new theorem.
+
+\section{Problem formulation}\label{sec:problem}
+
+The input is a point count, phase, allocator provenance, and either one declared rotation value or rational interval bounds. A single-value request returns a finite partition certificate. An interval request instead returns every rational order event below the selected order and the open components between those events. Invalid ranges, reversed bounds, and excessive interactive work have named refusal states. The output question is consequently explicit: describe one orbit, certify an entire uncertainty interval, or explain why the requested computation was not performed.
+
+Let the unit circle be represented by the half-open interval $[0,1)$ with endpoints identified. For the rotation lane, the $n$th point is $x_n=\{n\alpha+\phi\}$ for $0\le n<N$. Sorting gives $x_{(0)}\le\cdots\le x_{(N-1)}$ and the circular gaps include the wrap interval. The finite objective is not an optimization scalar. It is the complete ordered partition, its grouped length inventory, and a theorem-applicability status derived from declared provenance. A separate exact request supplies rational bounds $\ell\le u$ and asks for every maximal open subinterval on which the orbit ordering is constant.
+\begin{equation}\sum_{i=0}^{N-1}\Delta_i=1.\label{eq:closure}\end{equation}
+\begin{equation}\mathcal C_N([\ell,u])=\text{components of }[\ell,u]\setminus E_N([\ell,u]).\label{eq:cells}\end{equation}
+The constraints are explicit: $2\le N\le512$ in the Python exact reference, $2\le N\le120$ in the interactive browser lane, endpoints lie in the unit interval, and returned cell counts remain below a declared limit. A stable status is sound only if the request contains no finite-order event. A partitioned status exposes every event and cell. Reversed, out-of-range, excessive-order, and excessive-cell requests return typed refusals.
+
+Two boundary distinctions are essential. First, an event at an interval endpoint is retained in the event list but does not create a positive-width component outside the request. Second, a zero-width request has no open component: it is a boundary when the point is an order event and otherwise a pointwise stable query. These cases prevent the implementation from manufacturing a cell merely to satisfy a uniform array shape. Phase does not enter the event set because translating all residues preserves their equality relations, although it changes their displayed coordinates. The exact interval method therefore fixes phase at the rotation convention used by its gap formulas and keeps the single-scenario phase control in the direct lane.
+
+The problem is solved at one declared finite N. It makes no claim that a cell remains stable after increasing N, because new denominators introduce additional collision fractions and refine the parameter partition.
+
+\section{Notation}\label{sec:notation}
+
+All circle coordinates are measured in turns and all return times in index steps. This choice prevents the dual-return view from being compared numerically with an arc-length plot. Rational bounds and enclosures are stored as reduced numerator-denominator pairs; affine slopes and intercepts are integers. Candidate counts are dimensionless measures of exact predicate work and are not elapsed time. These unit declarations are repeated in the relevant table captions so that a copied result retains its interpretation outside the interface.
+\begin{table}[ht]
+\centering
+\caption{Notation used by every finite-orbit and exact-uncertainty calculation in the report, including units and serialized counterparts.}\label{tab:notation}
+\begin{tabular}{lll}\toprule
+Symbol & Meaning & Unit \\ \midrule
+$\alpha,\phi$ & rotation and phase & turns \\
+$N$ & number of finite orbit points & count \\
+$x_n$ & normalized orbit point & turns \\
+$\Delta_i$ & cyclic gap length & turns \\
+$\ell,u$ & exact uncertainty bounds & turns \\
+$E_N$ & rational order-event set & set \\
+$s_i,t_i$ & affine gap coefficients & integer \\
+$R_\Delta$ & partition closure residual & turns \\
+$\tau$ & grouping tolerance & turns \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:notation} distinguishes physical circle coordinates from index jumps and work counters. This distinction prevents the target-return panel from being read as an arc-length result. Rational values are serialized as numerator and denominator objects, so neither JSON nor browser formatting changes their meaning. An affine gap has integer slope and intercept because floors are fixed inside one order cell. The closure identity is therefore symbolic within a cell, not merely a small floating residual.
+
+Parentheses and subscripts carry operational meaning. An index in parentheses denotes sorted position, while an ordinary subscript denotes generating index. Thus $x_{(i)}$ and $x_i$ generally refer to the same set but not the same ordering. The event symbol $E_N$ uses denominators strictly below N because equality of two indices in $0,\ldots,N-1$ involves a nonzero difference of magnitude at most $N-1$. Work counters distinguish denominators visited, numerator candidates before reduction, unique reduced events, and cells returned. Conflating those four numbers would make a deduplicating implementation appear to have inspected less arithmetic than it actually did.
+
+Intervals in the request are closed so endpoint events remain visible; returned order cells are open because the strict ordering fails at a collision. Gap enclosures evaluate affine formulas at the rational closure of each open cell. This does not claim that the boundary ordering belongs to the cell. It supplies the infimum and supremum approached from within, which are the exact range bounds needed for display and comparison. The notation keeps this topological distinction visible rather than encoding it only in prose.
+
+All displayed decimal expansions are secondary renderings. Whenever a decision depends on equality or order in the exact lane, the rational pair remains the authoritative value.
+
+\section{Data and data contracts}\label{sec:data}
+
+The twelve scenario records are authored demonstrations rather than samples from a population. The thirty interval cases are likewise synthetic, carry exact bounds, and remain paired across comparison arms. Schemas reject absent required fields instead of filling them, and the canonical Python artifact carries a digest over normalized JSON. A browser projection is deliberately identified as a presentation object: its BigInt decisions can be checked against selected fixtures, but it is not presented as the hashed Python certificate.
+\begin{table}[ht]
+\centering
+\caption{Versioned data contracts, their producers, principal consumers, and fail-closed behavior when a required field is absent.}\label{tab:contracts}
+\begin{tabular}{lllll}\toprule
+Contract & Version & Producer & Consumer & Missing behavior \\ \midrule
+scenario & 1.0.0 & canonical catalog & pipeline and UI & request rejected \\
+certificate & 1.0.0 & reference pipeline & benchmark and UI & bake fails \\
+interval-certificate & 1.1.0 & Python exact engine & benchmark and notebooks & schema fails \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:contracts} summarizes the three contracts. The scenario contract contains identifier, category, alpha representation, alpha mode, point count, phase, allocator, seed when applicable, and optional beta. The certificate contract contains normalized input provenance, sorted point identities, raw gaps, grouped lengths, partition residual, theorem status, derived arithmetic and dynamical views, and a canonical hash. The interval-certificate contract contains exact bounds, method version, status, reason, events, cells, affine gaps, rational minima and maxima, work counters, and hash.
+
+The canonical data are authored examples, not measurements of an external population. The thirty interval cases are also synthetic and are labelled as such in every row. Six point counts, $16,32,64,128,256,512$, cross five rational center families. Each half-width is $1/(8N^2)$, so every width is at most $1/N^2$. No train, validation, or test split is meaningful because there is no fitted model. The frozen benchmark instead separates method construction from evaluation by committing the cases and criterion before reading the final summary.
+
+Every contract has a different missing-data boundary. A scenario missing a required identity or process field cannot be normalized and is rejected. A canonical direct certificate missing a required invariant fails the bake, because a partial scientific artifact must not be published. An invalid but representable exact request is encoded as a complete refused certificate so clients can distinguish reversal, range, order, and resource limits. This distinction between absent data and a negative computation result is central to reproducibility: neither is imputed, and only the latter is a valid payload.
+
+Examples accompany each schema and are checked by the same repository gates as the canonical artifacts. They document valid shapes but do not relax the schema or serve as default values for missing fields.
+
+\section{System architecture}\label{sec:architecture}
+
+The Python lane owns committed benchmark and certificate artifacts; the browser lane owns responsive recomputation and visualization. Both implement the same finite event mathematics, but only the Python object is validated against the interval-certificate JSON Schema and canonically hashed. Static Pages serves the built client and frozen JSON, with no request-time API. This division keeps interactive limits from changing the scientific artifact and makes a browser refusal an interface safety decision rather than a claim that the offline problem is undefined.
+\begin{table}[ht]
+\centering
+\caption{Architecture stages with deterministic inputs and outputs used to reproduce both the static evidence and interactive certificate views.}\label{tab:architecture}
+\begin{tabular}{lll}\toprule
+Stage & Input & Output \\ \midrule
+ingest & scenario JSON & validated scenario \\
+reference compute & validated scenario & certificate JSON \\
+exact compute & rational interval & interval certificate \\
+artifact bake & canonical catalog & hashes and summaries \\
+browser render & one state & linked bilingual views \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:architecture} shows the data flow. The Python lane is authoritative for committed artifacts and exact benchmark regeneration. The browser lane recomputes interactive requests, applies stricter limits for responsiveness, and compares its BigInt representation against Python fixtures. Static deployment serves code and committed evidence only. No API mutates a certificate. Route pages explain the formulas while the application route exposes direct controls and the current status.
+
+The architecture is intentionally redundant at the arithmetic boundary. Python Fraction normalizes exact rationals using arbitrary-size integers. TypeScript uses explicit BigInt numerator and denominator pairs with positive denominators and greatest-common-divisor reduction. The browser implements the same decision vocabulary and selected parity fixtures, but it does not emit the Python schema envelope, canonical hash, or lossless JSON representation. Only the Python artifact is called the canonical interval certificate. Ordinary floating views remain useful for responsive exploration, but exact interval decisions are never derived from them.
+
+Artifact generation and deployment are deliberately separated. The canonical bake is an explicit repository operation that can change committed evidence; continuous integration only validates those bytes. The static build copies the frozen benchmark into the browser bundle and compiles interaction code, while GitHub Pages serves the resulting files without a database or secret. Consequently, a live request can explore a new interval in memory but cannot rewrite the published benchmark. A future API would require a new data boundary and threat model rather than being smuggled into the current static architecture.
+
+This static boundary also makes archival reproduction possible: source, cases, artifacts, and manuscripts can be evaluated without the continued availability of a server-side computation service.
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Sorted orbit and cyclic gaps}\label{method-sorted}
+The mathematical role of Sorted orbit and cyclic gaps is that fractional parts are normalized, stably sorted, and closed with the wrap interval. Its output is the ordered points, every raw gap, and the unit-sum residual. It assumes an explicitly finite point count and a declared phase. The method receives alpha, phase, point count, and the allocator provenance that selects the point generator. Point count and rational-mode checks run before residue generation. A malformed rational pair is rejected, while a valid rational orbit with collisions is retained and labeled as a boundary case; no unrelated display setting can remove those collisions. The production entry point is \texttt{pipeline.gaptheo.model.gap\_partition}, and sorting dominates at order N log N.
+
+Its first governing relation is
+\begin{equation}
+x_n=\{n\alpha+\phi\}.
+\label{eq:method-sorted-one}
+\end{equation}
+Numeric rotation points are evaluated once, normalized to the half-open unit interval, and kept with their generating indices. Rational mode instead forms integer residues modulo q before division. Sorting compares coordinate then identity, so collision output is deterministic. Gap subtraction occurs after the order is fixed, and only the wrap expression adds one. No tolerance participates in point ordering or raw gap formation.
+
+Stable sorting keeps point identity attached when two rational residues collide. Adjacent differences are formed only after sorting and the last entry is one plus the first coordinate minus the last. This explicit wrap rule prevents a common off-by-one implementation from producing N minus one arcs whose sum appears plausible. Rational mode computes modular residues before adding phase; numeric and declared-irrational modes retain their input provenance rather than deriving irrationality from a decimal. The direct array is the geometric oracle against which arithmetic predictions are compared.
+
+A useful adversarial case places a rational orbit at or beyond its denominator, where point collisions are unavoidable. The stable secondary key makes the output deterministic but does not turn coincident points into a valid irrational case. The certificate records boundary status and still checks the nonnegative arcs and unit sum. Phase-shift fixtures verify that translating all coordinates changes their absolute positions while preserving the multiset of circular lengths. Together these checks isolate sorting, collision, wrap, and phase behavior instead of hiding all four behind a distinct-length count.
+
+Consumers use this result in two directions. The workbench draws the identified points and arcs, while later arithmetic methods read the unchanged sorted indices and lengths. A consumer never reconstructs the partition from grouped labels. This one-way dependency makes a sorting or wrap defect visible everywhere and prevents a downstream prediction from feeding back into the finite oracle.
+
+The failure signature is therefore concrete: N points must yield N cyclic arcs, those arcs must be nonnegative, and their unrounded sum must close the unit circle. Any later view that cannot trace its value to this inventory is explanatory rather than canonical.
+
+The second relation checked by the production path is
+\begin{equation}
+\Delta_i=x_{(i+1)\bmod N}-x_{(i)}+\mathbf 1_{i=N-1}.
+\label{eq:method-sorted-two}
+\end{equation}
+The entry point receives one normalized scenario and returns identified points, raw arcs, and closure diagnostics in O(N log N) time. Small hand orbits establish expected order, rational fixtures establish deterministic collisions, and phase pairs establish translation invariance of the gap multiset. Failure is any missing wrap arc, negative length outside numeric tolerance, changed point identity, or unit-sum residual beyond the declared bound.
+
+The method deliberately exposes rather than repairs finite collisions. If two rational residues coincide, zero-length arcs and boundary status describe that input; adding an epsilon would change the problem. Numeric inputs can also contain nearly equal points, but sorting uses their actual represented values and reports conditioning through status rather than pre-merging coordinates. This policy makes the raw partition suitable for auditing later grouping. It also limits interpretation: a correct finite array says nothing about irrationality beyond the provenance supplied by the scenario, and an eligible theorem badge still depends on that declared premise.
+
+Downstream consumers receive stable point and gap identities with the numerical arrays. Selection, animation, symbolic words, topology, and residual tables can therefore reference one arc without re-sorting independently or guessing correspondence from equal formatted lengths. The closure residual and collision status travel with that identity map, so a view cannot silently display a cleaner partition than the direct oracle returned.
+
+
+\subsection{Gap multiplicity grouping}\label{method-grouping}
+The mathematical role of Gap multiplicity grouping is that raw positive arc lengths are grouped only after geometry has been retained. Its output is representative lengths, multiplicities, and additive residuals. It assumes the fixed documented absolute tolerance applied after sorting. The method receives the retained raw gap vector; the producer applies its fixed absolute tolerance $10^{-8}$ internally. The current producer exposes no tolerance control or warning channel: it applies the module constant $10^{-8}$ to the completed upstream arc array and returns raw gaps plus classes. Sensitivity is therefore assessed by tests and visible raw values, not by a runtime refusal or an automatically widened cutoff. The production entry point is \texttt{pipeline.gaptheo.model.gap\_partition}, and the post-sort scan is linear in N.
+
+Its first governing relation is
+\begin{equation}
+g_i\sim_\tau g_j\Longleftrightarrow |g_i-g_j|<\tau.
+\label{eq:method-grouping-one}
+\end{equation}
+The grouping scan receives positive floating lengths already ordered around the circle. It compares a new length with existing representatives under the declared absolute tolerance and increments exactly one class. Class representatives are descriptive finite values, not interval centers or learned parameters. Counts must total N and the additive residual is evaluated only after representatives are sorted by length.
+
+Grouping is a presentation and inventory operation, never the source of raw geometry. The scan is performed on the sorted positive lengths after every raw arc has been preserved. A class representative and multiplicity are derived under the fixed documented tolerance, while the partition residual continues to use the ungrouped values. Cutoff-adjacent fixtures reveal whether two distinct lengths would merge. The certificate consequently exposes both layers so that a compact three-class display cannot conceal a changed partition.
+
+The grouping relation is operational rather than mathematically transitive in the abstract: the implementation performs a deterministic ordered scan against retained representatives. Its version and tolerance therefore belong to provenance. Tests plant gaps just below and just above the cutoff, including cases whose rounded labels would be identical. A change in tolerance may alter class count and the additive three-length residual, but it must never alter the raw partition or its unit closure. This is why grouped output is treated as a derived reading rather than the canonical geometric object.
+
+The principal falsifier is a raw pair whose separation exceeds tolerance but is assigned one class, or a multiplicity total different from N. Both are checked directly. When three classes occur, the additive relation is evaluated after ordering representatives; failure is shown as a residual and is not suppressed by renaming the classes.
+
+A grouped class records a representative and count but never replaces member lengths. This preservation permits future tolerance changes to be evaluated from the same raw certificate instead of requiring a new orbit computation or trusting labels baked into a figure.
+
+The second relation checked by the production path is
+\begin{equation}
+R_\Delta=\left|1-\sum_{i=0}^{N-1}\Delta_i\right|.
+\label{eq:method-grouping-two}
+\end{equation}
+The same gap-partition entry point performs an O(N) post-sort scan. Tests plant pairs immediately inside and outside the fixed cutoff and verify that raw lengths remain unchanged. The producer returns no grouping-specific status, so sensitivity is inspected from raw values and fixtures. The method never decides irrationality, rotation provenance, or exact interval stability.
+
+Tolerance dependence is the central limitation. The fixed absolute cutoff is transparent and reproducible, yet no single cutoff separates every pair of mathematical lengths across arbitrary N and conditioning. Canonical fixtures exercise values on both sides of it, and the interface retains raw gaps for inspection; it exposes no tolerance control or grouping warning state. Exact rational interval cells avoid this grouping decision when they describe affine gaps. Grouping supports readable finite inventories but does not decide rational event completeness or certify a continuum of parameters.
+
+The inventory consumer shows each class beside its member count and representative under the documented fixed tolerance. It also preserves every raw gap, allowing a reviewer to determine whether cutoff placement or display rounding, rather than orbit geometry, caused a visible change. No downstream view may replace the raw partition with representatives when it computes closure, ordering, or an exact certificate field.
+
+
+\subsection{Farey-neighbor prediction}\label{method-farey}
+The mathematical role of Farey-neighbor prediction is that neighboring reduced fractions bracket the selected rotation number at the finite order. Its output is the left and right neighbors, with determinant and candidates derived by consumers and tests. It assumes the rotation lane and one fixed point-count convention. The method receives alpha and the finite Farey order induced by point count. The current bounded search materializes reduced fractions through the requested order and returns the last value not exceeding alpha and the first larger value. Determinant, containment, and rational-boundary interpretations are computed by consumers or tests; this entry point itself returns no validation status and performs no decimal fallback. The production entry point is \texttt{pipeline.gaptheo.model.farey\_bracket}, and denominator search is bounded by the selected finite order.
+
+Its first governing relation is
+\begin{equation}
+\frac ab<\alpha<\frac cd,\qquad bc-ad=1.
+\label{eq:method-farey-one}
+\end{equation}
+Candidate neighbors are integer pairs. Cross multiplication checks containment without division, and bc minus ad checks adjacency. Candidate length expressions are evaluated from the neighbor coefficients and the selected alpha only after those predicates pass. A decimal cursor may locate the point in the bracket, but it cannot change the rational endpoints or convert a warning input into a certified irrational declaration.
+
+The Python producer computes the finite bracket with integer numerators and denominators. A browser consumer derives candidate scales, while consumers and tests check determinant and containment identities from the returned pair. The selected decimal is only the cursor between rational endpoints. Thus the view explains arithmetic structure without being allowed to overwrite an observed geometric disagreement.
+
+For neighbors a over b and c over d, the determinant check bc minus ad equals one and the permitted Farey order bounds are independently inspectable. The prediction is compared only on inputs declared eligible; a finite numeric cursor with unknown irrationality remains a warning. Perturbation fixtures move alpha across a rational cut and require the active neighbors and candidate expressions to change together. If direct geometry and the Farey reading disagree beyond tolerance, the application exposes the residual instead of relabeling the direct gaps to fit the arithmetic expectation.
+
+The producer returns two fractions. Browser consumers and tests derive their determinant, denominator regime, and candidate gap expressions at the current alpha. Keeping that derivation separate makes the bracket independently inspectable and lets a reader verify why a boundary crossing changes the prediction.
+
+The determinant and denominator checks make the bracket independently falsifiable. A visually plausible pair that fails determinant one, does not contain alpha, or exceeds the finite order is rejected before any predicted length is compared with geometry.
+
+The second relation checked by the production path is
+\begin{equation}
+\lambda_L=b\alpha-a,\qquad \lambda_R=c-d\alpha.
+\label{eq:method-farey-two}
+\end{equation}
+The bounded Python search returns only the two neighbors. Tests derive determinant, containment, adjacency, and denominator checks from that pair; the browser separately derives candidates and a validity flag. Exact rational cuts exercise product-level boundary behavior, and a perturbation across a cut must replace the active bracket.
+
+Finite-order neighbors explain a cell only at the order for which their denominator condition holds. Raising N may introduce mediants and refine the bracket even when alpha is unchanged. The implementation recomputes rather than extrapolates the previous pair. It also distinguishes containment from equality: alpha at a rational cut has no open-cell membership and receives boundary treatment. These rules are verified on small hand cases and event sweeps. They bound the claim to arithmetic explanation of the selected finite state; they do not prove the entered decimal irrational, generate the direct gap partition, or establish novelty for Farey-cell structure.
+
+The Proof Atlas consumes neighbor numerators and denominators, then derives determinant, containment, and candidate expressions. Showing the derived bundle prevents a curve from appearing authoritative when its bracket is invalid or its finite-order condition has changed. The direct partition remains an independent oracle: comparison never adjusts the returned bracket to improve agreement.
+
+
+\subsection{Continued-fraction convergents}\label{method-cf}
+The mathematical role of Continued-fraction convergents is that Euclidean quotients provide a nested approximation history for the chosen number. Its output is convergents, denominator scales, and absolute errors. It assumes a finite expansion limit and a numeric alpha. The method receives alpha and the maximum number of continued-fraction terms. The producer iterates at most twelve terms by default and returns only the term list and convergent rows. A near-zero remainder ends the loop early; reaching the cap simply returns a full-length list, without a truncation flag or cap-refusal field. The manuscript therefore treats termination versus cap exhaustion as a reconstruction from the returned length and remainder logic, not a serialized claim. The production entry point is \texttt{pipeline.gaptheo.model.continued\_fraction}, and the Euclidean recurrence is logarithmic in denominator size for rational input.
+
+Its first governing relation is
+\begin{equation}
+\alpha=[a_0;a_1,a_2,\ldots].
+\label{eq:method-cf-one}
+\end{equation}
+Partial quotients are obtained by the Euclidean floor step. Convergents use integer recurrences with initialized predecessor pairs, and their determinant alternates in sign. Only the final approximation error is rendered as a floating magnitude. A rational declaration terminates when the remainder is zero; a numeric declaration stops at the configured term cap and carries no assertion about an infinite tail.
+
+Convergents are generated by the standard integer recurrence, so every numerator and denominator is exact even though the displayed approximation error is floating. Denominator scales explain why changes often cluster near particular finite orders. A terminating expansion for a finite decimal is reported as such and is not used as evidence of irrationality. The method is therefore an approximation history tied to the entered value, not a proof of the theorem hypothesis or a substitute for direct gap computation.
+
+Each recurrence step stores the quotient and the two previous numerator-denominator pairs, so a faulty convergent can be localized. Quadratic examples provide recognizable repeating behavior, while exact rational declarations terminate. The implementation caps displayed terms to prevent an apparently endless expansion of a floating input from being read as proof. Cross-checks use determinant alternation and the approximation identity, not merely the printed decimal error. Denominators are then used as explanatory event scales; they do not select or discard benchmark cases.
+
+The convergence panel exposes partial quotients rather than only the last approximation. Large terms can explain near-rational conditioning, but they are not quality scores. The finite expansion cap is displayed, and truncation means only that the view stopped. This avoids interpreting a short on-screen list as the complete mathematical expansion.
+
+The resulting convergent table is a provenance-rich arithmetic view. Each row can be recomputed from its predecessors, and its denominator can be compared with finite event scales without asserting that the truncated list determines the entered real number.
+
+The second relation checked by the production path is
+\begin{equation}
+p_k=a_kp_{k-1}+p_{k-2},\quad q_k=a_kq_{k-1}+q_{k-2}.
+\label{eq:method-cf-two}
+\end{equation}
+The continued-fraction routine returns terms, convergents, and errors for a configured finite depth. Quadratic examples test known prefixes; rational examples test termination and exact last convergents. Complexity follows the Euclidean recurrence for rational data, while numeric inputs are bounded by the term cap. A truncated numeric expansion is never serialized as a proof of irrationality or as an exact input certificate.
+
+Approximation error can be small for both irrational and rationally declared inputs, so it cannot serve as an eligibility classifier. A large partial quotient similarly signals near-rational behavior at one scale without proving an infinite property. The view keeps exact recurrence terms and denominators but renders errors from the selected numeric value. Validation checks known prefixes and determinant identities, while the visible cap prevents an unbounded browser loop. The method is useful for locating arithmetic scales and interpreting Farey changes. It does not decide interval stability, replace exact rational bounds, or turn a finite sequence of terms into a complete continued-fraction proof.
+
+The approximation panel consumes the complete finite recurrence rows, including term, numerator, denominator, and signed error. It links a selected denominator to Farey and lattice views but does not supply coordinates back to them, preserving independent recomputation of each arithmetic lens. Truncation depth and termination status remain visible so a short prefix cannot be mistaken for an infinite expansion or a proof of irrationality.
+
+
+\subsection{Target-interval return gaps}\label{method-return}
+The mathematical role of Target-interval return gaps is that indices whose orbit points enter a half-open target interval are selected before differences are formed. Its output is visit indices and integer return jumps. It assumes a visible target width beta and strict upper boundary. The method receives the orbit point sequence, target width beta, and strict or non-strict endpoint convention. The selector derives beta, strictness, and its finite horizon from the normalized scenario, then returns selected indices, their differences, distinct values, and a count. If fewer than two visits occur, the jump list is naturally empty; the function emits no explanatory status and does not substitute primary arc gaps. The production entry point is \texttt{pipeline.gaptheo.model.dual\_return\_gaps}, and one orbit scan and one linear difference pass.
+
+Its first governing relation is
+\begin{equation}
+V_\beta=\{n: \{n\alpha+\phi\}\in[0,\beta)\}.
+\label{eq:method-return-one}
+\end{equation}
+Membership uses the normalized coordinate and the serialized endpoint rule. With a strict upper bound, equality to beta is excluded; the alternate mode includes it. Visit indices remain integers and return jumps are their ordinary differences. No modular distance, gap-grouping tolerance, or Farey prediction enters this calculation, which is why its outputs retain index units throughout.
+
+Visit indices are selected before differences are taken. Their successive differences count orbit steps, whereas the primary gaps measure turns around the circle. Keeping these units separate prevents an attractive but invalid equality between a return integer and an arc length. The upper endpoint convention is serialized because an orbit point exactly at beta changes membership. A fixture that lands on the endpoint checks that toggling the convention changes only the intended visit set and downstream return word.
+
+A return sequence needs at least two visits before a jump can be formed, and sparse targets can therefore return an empty or short word without error. The consumer distinguishes that state from missing data. Endpoint fixtures use rational rotations whose point equals beta exactly and verify the selected strictness. Phase changes may alter the early visit indices even while primary circular gap lengths remain invariant. This contrast is intentional: return behavior depends on the target anchored at zero, whereas the primary partition is invariant under a common rotation.
+
+Return outputs are consumed by the dual interval and word views. They include the selected visit indices so every jump can be recomputed by subtraction. The absence of enough visits is reported as a finite-data state, not imputed. No return integer enters the primary gap grouping or exact uncertainty benchmark.
+
+This method can disagree with primary gap multiplicities without contradiction because it asks when an orbit revisits a target, not how the sampled points partition the circle. The contract keeps both the target and endpoint convention beside every reported jump.
+
+The second relation checked by the production path is
+\begin{equation}
+r_j=v_{j+1}-v_j.
+\label{eq:method-return-two}
+\end{equation}
+The dual-return routine scans N orbit positions and then differences the selected indices, giving linear work after point generation. Endpoint fixtures toggle strictness at an exact hit, and sparse-target fixtures exercise zero or one visit without imputation. The method fails if visit indices are unsorted, a reported jump is not their difference, or any result is described in turns rather than index steps.
+
+The finite horizon is an unavoidable boundary. A target may receive too few visits within N points to reveal its eventual return structure, and increasing N can add new jumps. The method reports the observed visit list rather than padding a desired alphabet. Endpoint convention can also change the result at an exact hit, which is why strictness belongs to the serialized input. These constraints make the output reproducible and explicit for the chosen sample. They prevent comparison of return multiplicities with primary arc multiplicities unless a separate theorem establishes that relation under matching hypotheses.
+
+The dual view consumes visits and jumps together with beta, horizon, and endpoint strictness. A histogram without those inputs would be ambiguous, so the contract keeps the selection rule visible wherever multiplicities are reported. Linked highlighting identifies the two visits responsible for a jump, but the return routine cannot relabel primary circle gaps or convert index-step units into turn lengths for visual convenience.
+
+
+\subsection{Farthest-point allocation}\label{method-farthest}
+The mathematical role of Farthest-point allocation is that the next point bisects a currently largest empty circular arc with deterministic ties. Its output is the chosen parent arc and two child arcs. It assumes a geometric allocation contrast rather than a rotation. The method receives point count and the deterministic largest-arc tie rule. The public control normalizes the point count and phase before allocation. This implementation begins from that phase and repeatedly bisects the longest current arc, resolving equal lengths by lower start coordinate. It accepts no arbitrary initial point set, so duplicate-set refusal is not part of the implemented contract. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and a direct implementation sorts after each insertion.
+
+Its first governing relation is
+\begin{equation}
+x_{n+1}=\operatorname*{argmax}_{x\in\mathbb T}\min_{j\le n}d_\mathbb T(x,x_j).
+\label{eq:method-farthest-one}
+\end{equation}
+Each step derives the current circular arcs from sorted points, orders candidates by descending length and stable identity, and bisects the selected arc. Floating arithmetic is adequate for this declared geometric contrast because no rational theorem predicate is inferred. Parent and child lengths are checked with the same finite tolerance used by the contrast certificate, separate from exact interval arithmetic.
+
+At each insertion, the existing circular partition is reconstructed and the largest empty arc is selected. Equal candidates are resolved by the lexicographically earliest stable arc identifier, and the new point is the exact midpoint in the finite arithmetic used by the lane. Parent-child identifiers preserve the split history. The resulting regularity is a useful geometric contrast, but it has no additive modular recurrence, so theorem eligibility remains contrast regardless of how many distinct gap lengths appear.
+
+The direct implementation repeatedly sorts, making it slower than a specialized priority queue but easier to audit at the current finite sizes. Every insertion names the parent arc and checks that its two child lengths sum to the parent. Tie cases with equally large arcs are essential because an unspecified choice would destroy replay across implementations. The contrast also demonstrates why a three-length observation is insufficient for theorem eligibility: a nonrotation allocator can create few lengths by construction, yet its provenance correctly prevents certification.
+
+The split history also supports animation: a parent arc disappears exactly once and two named children replace it. Conservation of parent length is checked before the next insertion. This event-level invariant is stronger than comparing the final sorted points and allows a tie-policy change to be located at its first divergent step.
+
+The method's value is causal visibility: each new point has one declared parent gap and two children. Final regularity alone would erase that history and could not distinguish deterministic bisection from an unrelated allocator that happened to produce the same set.
+
+The second relation checked by the production path is
+\begin{equation}
+\Delta_{\mathrm{left}}+\Delta_{\mathrm{right}}=\Delta_{\mathrm{parent}}.
+\label{eq:method-farthest-two}
+\end{equation}
+Certificate construction repeats direct sorting after each insertion, an auditable O(N squared log N) choice at current limits. Replay tests compare the entire split sequence, and symmetric fixtures force tie resolution. Each event must conserve its parent length and preserve unrelated arcs. The output remains contrast even if its final inventory happens to contain no more than three distinct values.
+
+Repeated sorting is not the optimal allocator data structure, but it makes every finite choice inspectable and current sizes are bounded. A priority queue could improve runtime while introducing stale-key and tie-update concerns that would need new tests. Floating midpoint arithmetic can accumulate representational asymmetry after many splits; the method therefore remains a deterministic software contrast rather than an exact geometric construction over unbounded depth. Its validation target is replay, tie policy, and split conservation. It is not a baseline for the exact interval candidate ratio and does not support statements about modular rotations.
+
+Animation consumes the complete split-event sequence, not merely final points. This lets a reader pause at the first divergent tie and verify parent conservation before later insertions amplify the difference. Stable parent, child, and inserted-point identities make replay auditable across views. Consumers may summarize counts, but they cannot reconstruct or reorder an omitted event and still present the result as the same deterministic lane.
+
+
+\subsection{Seeded random allocation}\label{method-random}
+The mathematical role of Seeded random allocation is that a recorded pseudorandom seed produces a reproducible negative control. Its output is sampled points, gaps, and the seed provenance. It assumes the named generator and unchanged seed. The method receives point count and the recorded unsigned 32-bit seed. The allocator receives the normalized integer seed and bounded point count, then always uses the one fixed 32-bit recurrence implemented in both languages. There is no generator-identity control or unsupported-generator refusal. An unusual valid realization remains visible as contrast evidence and is never replaced by a more evenly spaced sample. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and sampling is linear and sorting is N log N.
+
+Its first governing relation is
+\begin{equation}
+x_n=U_n(s),\qquad U_n(s)\in[0,1).
+\label{eq:method-random-one}
+\end{equation}
+The unsigned seed initializes the named 32-bit recurrence and each generated word maps deterministically into the unit interval. The mapping and generator order are fixed by method version. Coordinates then enter the direct sorting path unchanged. The lane contains no exact rational reconstruction, and its reproducibility statement is byte-level replay under the same JavaScript arithmetic and generator, not cross-language randomness equivalence.
+
+The seeded generator is deterministic across replays in the TypeScript product, and the seed is part of scenario provenance. Samples are normalized and then passed through the same sorting and gap code as rotations, isolating the effect of the point process. Reproducibility alone does not make the sample arithmetical: the theorem badge stays contrast. A repeated-seed fixture checks byte-stable finite values, while a changed seed is expected to change the geometry without changing the interpretation rules.
+
+Random control is used to refute accidental implication, not to approximate a null distribution. One seed produces one deterministic scenario, and no p-value is computed. The star discrepancy is a finite diagnostic whose interpretation stays separate from the theorem badge. Tests repeat the same seed and compare coordinates before summaries, then change the seed to ensure the generator is actually consulted. Because JavaScript number arithmetic is the declared domain, these points are not exported as exact rational evidence or mixed with the interval-cell benchmark.
+
+The control shares the visualization and certificate shell so interface behavior can be compared under a changed generating mechanism. It does not share theorem status. Any future change of generator would require a method-version change because identical numeric seeds need not denote identical sequences across algorithms.
+
+A random lane that accidentally receives a certified theorem badge is a release failure even if its finite gap count is small. This negative invariant directly tests that process provenance, not visual appearance, controls applicability language. The recorded seed supports replay, while the process label preserves the reason that arithmetic predictions are inapplicable.
+
+The second relation checked by the production path is
+\begin{equation}
+\widehat D_N^*=\max_i\max\left(\frac{i}{N}-x_{(i)},x_{(i)}-\frac{i-1}{N}\right).
+\label{eq:method-random-two}
+\end{equation}
+Sampling is linear and final sorting is O(N log N). Repeating a seed must reproduce every coordinate and gap; changing the seed must alter the sample for the planted fixtures. The certificate stores generator provenance so a later algorithm change cannot reuse the same seed semantics unnoticed. No sample frequency, discrepancy value, or attractive plot can change the contrast label.
+
+One deterministic pseudorandom stream is not a statistical ensemble. The product uses it to change the generating mechanism while preserving repeatability, so no confidence interval, null distribution, or general random-spacing claim follows. Generator quality beyond the planted replay and finite discrepancy diagnostics is outside scope. A different language or PRNG could give another sequence from the same integer seed, which is why method identity accompanies the seed. These limitations are strengths for the intended negative control: they isolate theorem-applicability labeling without pretending that thirty or nine hundred sampled points characterize random circle processes generally.
+
+The comparison view consumes seed, generator identity, points, raw gaps, and the declared contrast status. Omitting the generator name would make replay accidental and would prevent a later method revision from explaining why an old seed changed output. Statistical summaries remain attached to this one finite realization; consumers cannot aggregate them into an ensemble claim unless a separate sampling design and uncertainty contract are introduced.
+
+
+\subsection{Anchored allocation}\label{method-anchored}
+The mathematical role of Anchored allocation is that the browser places a phase-shifted equally spaced prefix before deterministic largest-gap bisection. Its output is the full coordinate sequence and resulting gaps under the anchors allocator label. It assumes normalized phase, a clamped anchor count, and deterministic ties. The method receives normalized phase, point count, clamped anchor count, and the same deterministic largest-arc tie rule. The browser normalizer clamps anchor count to one through four and point count to at least three. Allocation constructs equally spaced anchors from phase and then applies farthest-point completion. The lane accepts no arbitrary anchor-coordinate list, so duplicate-coordinate and nonfinite-anchor refusals are outside the present implementation rather than hidden validation paths. The production entry point is \texttt{frontend.src.core.gapEngine.allocatorValues}, and the same repeated-sort bound as farthest placement.
+
+Its first governing relation is
+\begin{equation}
+A_m(\phi)=\{\operatorname{frac}(\phi+j/m):0\le j<m\}.
+\label{eq:method-anchored-one}
+\end{equation}
+The browser computes the first $m$ coordinates as $\operatorname{frac}(\phi+j/m)$ after clamping $m$ to one through four. Subsequent points use the same sorted-arc selection and midpoint arithmetic as the farthest allocator. The count controls only the constructed prefix and does not alter tie resolution or contrast status. No arbitrary coordinates are accepted, validated, or rejected.
+
+The browser inserts the phase-shifted equal prefix first and never moves those coordinates. Remaining points are added by the farthest-point rule with the same deterministic tie policy. The selected scenario retains anchor count, so a consumer can identify the prefix by position while the point records themselves carry only the common allocator source. Tests verify the four-point prefix fixture and contrast status. Because the process is constructed geometrically rather than by repeated rotation, it remains a negative control for theorem applicability.
+
+The browser clamps anchor count, constructs equally spaced anchors from normalized phase, and caps the effective prefix at point count. Later midpoint insertions append to that coordinate sequence under deterministic largest-arc ties. The implemented point records use sequential identifiers and the common source value \texttt{anchors}; they do not serialize per-point anchor flags. This lane teaches that regular finite partitions can arise from a mechanism unrelated to Diophantine approximation, so its contrast label is part of the result.
+
+This lane separates a constructed equal prefix from the deterministic completion rule. The UI exposes phase, anchor count, allocator, and insertion animation rather than presenting only the final partition. A reproduction matches the first $m$ coordinates and the complete appended sequence; it does not rely on a nonexistent arbitrary anchor list or per-point anchor flag.
+
+The output supports a bounded audit question: does the coordinate prefix equal $A_m(\phi)$, and does subsequent replay follow deterministic largest-gap bisection? Scenario anchor count and sequence position answer it. The current schema does not claim that every final gap carries anchor dependence or that individual points serialize an anchor/generated class.
+
+The second relation checked by the production path is
+\begin{equation}
+X_N=A_m(\phi)\cup\{y_m,\ldots,y_{N-1}\}.
+\label{eq:method-anchored-two}
+\end{equation}
+The browser constructs the equally spaced anchor prefix from normalized phase and clamped anchor count, then performs deterministic completion with the repeated-sort bound of the farthest lane. The focused fixture asserts the four prefix coordinates and that the completed sequence differs from the phase-only farthest lane. No arbitrary anchor-list validation, per-point flag, or refusal is claimed.
+
+The equal prefix can dominate a small final partition, so completion is interpreted conditional on phase and clamped count. The method neither estimates coordinates from data nor optimizes their placement. Normalization clamps the count instead of producing an invalid-anchor refusal, and point records do not distinguish prefix members with flags. Reproducibility checks cover the coordinate sequence, but they do not make the process arithmetical. The lane remains outside the rotation theorem even when its gap inventory resembles one.
+
+The view consumes normalized phase, clamped anchor count, allocator label, and coordinate insertion order. It can verify the first $m$ values against $A_m(\phi)$ and replay later bisections. It does not receive anchor flags or an invalid-anchor refusal. Consumers therefore describe the prefix by scenario and position, without presenting sequential point identifiers as stronger provenance than the implementation supplies.
+
+
+\subsection{Cyclic gap word}\label{method-word}
+The mathematical role of Cyclic gap word is that ordered gap classes are encoded as symbols without discarding circular adjacency. Its output is a cyclic word, class map, and local symmetry probes. It assumes the grouping tolerance and a selected anchor. The method receives the already grouped cyclic gaps, their stable class identifiers, and the selected cyclic origin. Encoding starts only after gap grouping has produced stable identifiers and an explicit tolerance. Missing class membership is a linked-data failure, while a finite word lacking an attractive symmetry is a valid descriptive result rather than a reason to regroup the gaps. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and encoding is linear after gap grouping.
+
+Its first governing relation is
+\begin{equation}
+w_i=\kappa(\Delta_i)\in\{A,B,C\}.
+\label{eq:method-word-one}
+\end{equation}
+Class assignment reads the completed grouping map, so symbols inherit the tolerance already declared by that upstream method. The cyclic sequence is stored in current gap order and comparisons may rotate it to a canonical origin. Symbol equality is exact string equality after assignment; it never feeds back into numeric grouping. This dependency direction prevents a desired word pattern from changing geometric classes.
+
+Each raw gap position inherits the identifier of its grouped class, producing a word whose adjacency is cyclic. Changing phase may rotate the starting position without changing the circular class sequence, so comparisons use cyclic shifts rather than literal string equality. The tool reports local repetitions and symmetries but does not claim a complete Sturmian classification. Its value is traceability: a selected arc, class count, and word symbol refer to the same stable gap identifier across linked views.
+
+Class symbols are assigned from the ordered representative lengths and remain linked to multiplicity entries. A cyclic canonicalization may be used for comparison, but the application also retains the current origin so a selected visual gap can be located. Phase fixtures compare words up to rotation, while changed alpha fixtures may alter both counts and adjacency. The tool does not infer infinite mechanical-word properties from a finite prefix. Any future classification would need its own hypothesis, algorithm, and validation rather than reusing the current descriptive word panel.
+
+The finite word is useful for locating adjacency changes as alpha crosses a Farey event. It is not used to derive the event set, so an encoding defect cannot change the exact-cell result. Conversely, a changed exact order should alter the word at traceable positions, giving an additional consumer-level consistency check.
+
+Because the encoding preserves order, two scenarios with identical multiplicities may still have different words. This distinction is useful for regression diagnosis and is why the product retains the full cyclic symbol sequence rather than only class counts.
+
+The second relation checked by the production path is
+\begin{equation}
+w\equiv \sigma^j(w)\quad\text{under a cyclic change of origin}.
+\label{eq:method-word-two}
+\end{equation}
+Encoding is linear in the number of classified gaps. Tests compare phase-shifted rotation cases up to cyclic origin and verify that a selected gap identifier points to the same symbol in linked views. The inspector reports only finite adjacency and simple symmetry probes. It refuses to promote a finite word into a complete Sturmian or substitution classification.
+
+A tolerance-induced class change alters the word even when raw geometry changes only slightly. The inspector therefore presents its class map and links every symbol back to the corresponding gap. Cyclic equivalence handles origin shifts, but reflection and substitution equivalence are not silently assumed. The finite word can reveal adjacency differences missed by multiplicity totals, yet it cannot establish an infinite combinatorial language from a prefix. A complete classification would require separate definitions and proofs. The present consumer is intentionally descriptive and cannot modify certificate status, event cuts, or exact candidate counts.
+
+The symbol view consumes stable gap identifiers, the class map, tolerance, and cyclic-origin convention. Selecting a letter highlights its actual arc and inventory row, which makes adjacency evidence traceable beyond a standalone rendered string. Consumers may rotate the display to compare phases, but they must retain the origin transform and may not silently reflect, substitute, or canonically rename letters when reporting a match.
+
+
+\subsection{Finite connectivity filtration}\label{method-topology}
+The mathematical role of Finite connectivity filtration is that nearest-neighbor circle edges enter a threshold graph in gap-length order. Its output is component counts and finite zero-dimensional merge thresholds. It assumes the intrinsic circle metric and finite sample. The method receives the finite circle points, intrinsic circle distance, and the observed gap thresholds. The filtration requires one closed cyclic edge list with valid endpoint identities and nonnegative weights. A malformed edge blocks the view; tied valid weights are processed as one threshold batch so their arbitrary replay order cannot alter the reported component count. The production entry point is \texttt{pipeline.gaptheo.model.certificate}, and sorting the N edge weights costs N log N.
+
+Its first governing relation is
+\begin{equation}
+G_\varepsilon=(X,\{(i,j):d_\mathbb T(x_i,x_j)\le\varepsilon\}).
+\label{eq:method-topology-one}
+\end{equation}
+The edge set is the N observed neighbor gaps with their stable endpoints. Edges enter in nondecreasing weight order, and a disjoint-set update merges components only when their representatives differ. One cycle-closing edge is excluded from finite deaths. Equal weights share a threshold and follow stable identifier order for replay, without changing the component count after the complete batch.
+
+The finite filtration uses nearest-neighbor circle edges and intrinsic circular distance. Components merge when observed gap edges enter; exactly N minus one edges of a minimum spanning tree contribute finite zero-dimensional bars. The largest gap closes the cycle and does not create an additional finite merge. Tests compare component counts with this identity and retain the responsible gap identifiers. This is a finite connectivity lens, not general persistent homology and not an estimate of an unobserved continuum barcode.
+
+A sorted list of observed gap thresholds is sufficient for the circle graph used here. Union operations merge neighboring point components as edges enter, and a stable identifier records the edge responsible. The test suite plants equal thresholds to check deterministic batch behavior and verifies that component count cannot increase. The final zero-dimensional essential component is not reported as a finite death. These conventions make the panel reproducible and mathematically modest: it explains connectivity of this finite cyclic graph and does not claim stability results for general filtrations.
+
+A threshold readout names components before and after each merge and links the responsible arc. Equal weights are processed under one documented convention so a plotted horizontal level has a reproducible meaning. General simplicial complexes, higher homology, and statistical persistence summaries remain outside this implementation.
+
+The finite merge list can be reconstructed from sorted gap weights after excluding the cycle-closing edge. That independent identity is the principal check on the component curve and guards against reporting N finite deaths for N circle points. Equal thresholds retain their gap identifiers so a batch merge remains auditable.
+
+The second relation checked by the production path is
+\begin{equation}
+\beta_0(\varepsilon)=N-\#\{e\in T:w(e)\le\varepsilon\}.
+\label{eq:method-topology-two}
+\end{equation}
+Sorting N edge weights costs O(N log N), after which union operations are effectively linear at product scales. Tests verify monotone component count, N minus one finite merges, responsible gap identities, and the circle minimum-spanning-tree relation. The output is explicitly finite H0; higher homology, stability estimates, and arbitrary complexes require another implementation and contract.
+
+Only the nearest-neighbor circle graph is filtered. At a larger threshold a full Vietoris--Rips complex would include nonneighbor edges and higher-dimensional simplices, producing different objects. The product does not build them. Its component curve and finite bars are exactly those determined by the circle minimum spanning tree under the intrinsic metric. Equal weights can create simultaneous merges whose display ordering is conventional, though the after-threshold component count is invariant. This boundary keeps the view tied to observed gap thresholds and prevents its explanatory H0 output from being cited as a general persistence computation.
+
+The filtration consumes threshold, component representatives, merge weights, and responsible gap identifiers. A merge can be checked against the circle view at the exact observed weight instead of inferred from an unlabeled barcode segment. Consumers may coalesce equal-weight events for display, but they retain every underlying edge and the after-threshold component count; no higher-dimensional simplex or persistence claim is synthesized from this compact record.
+
+
+\subsection{Lattice and interval-exchange lenses}\label{method-lattice}
+The mathematical role of Lattice and interval-exchange lenses is that integer approximation vectors and the two-interval exchange present related geometry beside the direct certificate. Its output is active vectors, exchange intervals, and their labels. It assumes the interpretation remains linked to one selected rotation. The method receives alpha, point count, the finite vector range, and the active Farey bracket. The lens checks the frequency and integer viewport bounds before drawing vectors. A denominator outside the viewport remains in the arithmetic tables with an off-view status; the viewport is not expanded silently and does not redefine the certified scenario. The production entry point is \texttt{frontend/src/core/gapEngine.ts}, and the displayed finite vector range is bounded by N.
+
+Its first governing relation is
+\begin{equation}
+\Lambda_\alpha=\{(q,q\alpha-p):p,q\in\mathbb Z\}.
+\label{eq:method-lattice-one}
+\end{equation}
+For each bounded integer q, the display chooses nearby p values and computes the signed error q alpha minus p. Farey and continued-fraction highlights are joined by denominator identity, not by screen proximity. The interval-exchange translation reduces coordinates modulo one using the same alpha. These floating render quantities explain an exact integer scaffold but do not create serialized interval events.
+
+Vectors of the form (q, q alpha minus p) make approximation error visible at integer denominators. The displayed range is finite and is cross-referenced with the active Farey neighbors and continued-fraction convergents. The interval-exchange panel presents the same rotation as a two-piece translation with explicit wrap. These diagrams are explanatory projections whose labels come from the selected state; they do not generate the canonical partition or add a separate theorem claim.
+
+Only a bounded set of integer vectors is drawn, so absence from the panel is not evidence that a better approximation does not exist. Active Farey denominators and convergents are highlighted because they come from separately computed arithmetic objects. The interval-exchange diagram uses the same alpha and phase conventions as the orbit, with labels distinguishing translated pieces from gap classes. Cross-view tests focus on shared identifiers and numeric values. The display remains explanatory even when a projection is visually persuasive; the direct certificate retains authority over finite gaps.
+
+Because this lens is finite, vector-range controls are part of the view state and not part of the mathematical certificate. Changing the range may add explanatory vectors without changing the orbit. The testable link is that highlighted denominators and errors agree with the separately computed arithmetic records.
+
+The view is accepted when its highlighted vectors, convergents, and Farey denominators agree on the selected finite state. It remains a lens even then: raw orbit order and gap closure continue to come from the direct engine.
+
+The second relation checked by the production path is
+\begin{equation}
+T_\alpha(x)=x+\alpha\pmod 1.
+\label{eq:method-lattice-two}
+\end{equation}
+The bounded display cost grows with the selected vector range and remains outside the canonical gap artifact. Cross-checks compare highlighted denominators and signed errors with Farey and convergent records computed elsewhere. A mismatch is exposed as a linked-view defect. The lens is explanatory even when all checks agree and cannot replace direct sorting or exact event enumeration.
+
+The plotted vector window is a visualization parameter. A convergent outside it may be mathematically important even though it is absent from the screen. For that reason, the separately computed continued-fraction table, not the plot extent, supplies the arithmetic record. Interval-exchange labels likewise explain the selected rotation but do not enumerate all symbolic dynamics. Cross-checks protect shared denominators and errors within the displayed state. They do not promote the lattice or exchange drawings into independent proof artifacts, and no result metric is computed from their pixels or visible density.
+
+The explanatory lens consumes the selected scenario and separately computed denominator, error, Farey, and interval-exchange highlights. Its drawing remains replaceable because the relevant arithmetic values are available as text and structured state. Pixel coordinates and viewport clipping are never returned as evidence. A consumer that changes the vector window therefore changes only the view, not the convergent table, direct partition, or exact interval certificate.
+
+
+\subsection{Two-frequency torus contrast}\label{method-torus}
+The mathematical role of Two-frequency torus contrast is that a Kronecker sequence on the square torus exposes a distinct higher-dimensional distance problem. Its output is periodic Euclidean nearest-neighbor distances. It assumes two declared frequencies and finite N. The method receives two declared frequencies, point count, and periodic Euclidean distance on the square torus. The extension validates both frequencies, finite sample count, and periodic metric before the quadratic scan. Duplicate points and equal nearest neighbors are reported under deterministic ties, while any attempt to request the one-dimensional theorem badge is rejected by the lane's contrast status. The production entry point is \texttt{frontend/src/core/gapEngine.ts}, and the direct all-pairs comparison is quadratic in N.
+
+Its first governing relation is
+\begin{equation}
+z_n=(\{n\alpha\},\{n\beta\})\in\mathbb T^2.
+\label{eq:method-torus-one}
+\end{equation}
+Each coordinate difference is reduced to the shorter of its direct and wrapped magnitude. Squared periodic distances are summed across two axes before a square root is rendered. The all-pairs scan uses stable indices to resolve equal nearest neighbors. Neither coordinate sorting nor one-dimensional wrap gaps are reused, ensuring the contrast cannot accidentally inherit the primary theorem's certificate code.
+
+The two-frequency sequence deliberately leaves the one-dimensional theorem regime. Periodic distance is computed coordinate by coordinate with wrap in each axis, followed by a finite all-pairs nearest-neighbor scan. This quadratic contrast demonstrates that a familiar modular recurrence can lead to a different distance problem in higher dimension. Symmetry and replay tests check the implementation, while the interface explicitly refuses to transfer the one-dimensional three-gap bound to the torus visualization.
+
+Periodic distance uses the shorter wrapped coordinate difference in each dimension. Tests exchange the two points, add an integer translation, and swap coordinates to verify symmetry and torus invariance. A duplicate point gives zero distance and is retained rather than perturbed. Since the implementation uses all-pairs comparison, its cost and output differ fundamentally from the sorted one-dimensional partition. The panel is therefore a controlled scope boundary showing where the three-gap vocabulary stops, not an exploratory basis for claiming an untested higher-dimensional analogue.
+
+The output reports a finite cloud and nearest-neighbor distances under the periodic metric. It does not group those distances under a three-gap acceptance rule. This explicit negative capability prevents a two-frequency pattern from being mistaken for evidence that the one-dimensional theorem or exact interval contract has generalized.
+
+Keeping this contrast inside the same shell tests whether scope labels survive a visually related modular process. The correct result is not a failed theorem but an explicitly different metric problem with its own finite output. Periodic distance, duplicate handling, and quadratic cost are stated beside the visualization rather than inherited from the circle lane.
+
+The second relation checked by the production path is
+\begin{equation}
+d_{\mathbb T^2}(x,y)^2=\sum_{k=1}^2\min(|x_k-y_k|,1-|x_k-y_k|)^2.
+\label{eq:method-torus-two}
+\end{equation}
+The direct all-pairs engine costs O(N squared). Fixtures check symmetry, integer-translation invariance, coordinate exchange, duplicate points, and deterministic nearest-neighbor ties. Results are periodic Euclidean distances in two dimensions. The lane has no three-gap acceptance criterion and cannot support a higher-dimensional theorem statement from these finite checks.
+
+Nearest-neighbor distances in the square torus depend on two frequencies, finite sampling, and the chosen metric. They are not circular gaps and need not obey a three-value bound. The implementation is deliberately direct and limited to interactive N, so it provides neither an efficient high-dimensional data structure nor an asymptotic distribution study. The contrast remains valuable because its modular notation can otherwise invite an invalid transfer of the one-dimensional theorem. Explicit units, quadratic cost, and a separate status make that nontransfer testable in both copy and code.
+
+The extension view consumes two frequencies, sample size, metric identity, and periodic nearest-neighbor results under its own contrast label. It never reuses primary gap class names, avoiding a unit collision between planar distances and circular arcs. Consumers preserve duplicate and tie status and identify the selected neighbor pair. They cannot feed these distances into the one-dimensional three-gap badge or benchmark candidate counter.
+
+
+\subsection{Adaptive Exact Gap Cells}\label{method-exact}
+The mathematical role of Adaptive Exact Gap Cells is that a rational uncertainty interval is cut only at finite-order events found inside the request. Its output is event cuts, open cells, exact orderings, affine gaps, and work counters. It assumes rational endpoints, N at most 512 in the reference lane, and a cell limit. The method receives reduced rational lower and upper bounds, point count, and the maximum returned-cell limit. The engine normalizes rational endpoints, checks their order and point-count cap, and estimates the event-cell limit before construction. Invalid or oversized requests return the typed refusal shape; accepted requests never fall back to floating arithmetic or a sampled stability label. The production entry point is \texttt{pipeline.gaptheo.interval\_cells.interval\_certificate}, and the local scan visits N-1 denominators and candidates proportional to interval width.
+
+Its first governing relation is
+\begin{equation}
+E_N([\ell,u])=\{p/q\in[\ell,u]:1\le q<N,\gcd(p,q)=1\}.
+\label{eq:method-exact-one}
+\end{equation}
+All request rationals are reduced to positive denominators. Multiplication, ceiling, floor, greatest common divisor, comparison, and affine evaluation use integers. Event keys are canonical numerator-denominator pairs. The Python payload retains integers through canonical JSON and SHA-256; the browser retains BigInt through decisions but converts selected results only at the presentation boundary and emits no canonical digest.
+
+For each denominator below N, exact ceiling and floor operations restrict numerators to those capable of entering the request. Reduced fractions are deduplicated and sorted as event cuts. An exact interior witness fixes the ordering on each open component; adjacent residues then yield integer-affine gaps and exact endpoint extrema. Python produces the schema-validated, hashed reference certificate. TypeScript repeats the decision arithmetic with BigInt for interaction, but its display projection is not claimed to be byte-identical to the Python payload.
+
+Boundary fixtures are chosen so an event lies at an endpoint, strictly inside, or just outside the request. Reversed bounds, values outside the unit interval, excessive N, and excessive returned cells have distinct refusal reasons. Full-atlas filtering independently checks the event set on the frozen cases. Quarter, midpoint, and three-quarter probes are regression checks on returned stable cells; the proof obligation is instead discharged by collision completeness and constant order between cuts. Work counts are recorded before reduction, preventing deduplication from disguising how many numerator predicates each arm inspected.
+
+Consumers must branch on status before examining cells. A partitioned result may carry several open components, a positive-width stable result one, and a boundary or refusal none. This shape rule is validated in Python; the browser follows the same user-facing vocabulary while remaining a separate noncanonical projection.
+
+The decisive invariant is completeness of cuts. Reduced candidate work is acceptable only while local events equal the filtered full set; a smaller counter obtained by omitting an event would fail the method regardless of its speed.
+
+The second relation checked by the production path is
+\begin{equation}
+\Delta_i(\alpha)=s_i\alpha+t_i,\qquad \sum_i s_i=0,\quad\sum_i t_i=1.
+\label{eq:method-exact-two}
+\end{equation}
+The Python entry point scans N minus one denominators plus the interval-restricted numerator candidates, constructs cells, and validates closure before hashing. Hand boundaries, full-atlas event equality, exact probes, schema rejection, and selected BigInt paths test different faults. The measured reduction is accepted only on the frozen narrow suite; wide requests, larger bit sizes, formal proof, and full cross-runtime serialization remain outside the result.
+
+The exact reference is finite and resource bounded. It accepts one connected rational interval, uses N at most 512, and may refuse a request whose event partition exceeds the cell cap. Candidate ratio omits integer bit complexity, so very large endpoint denominators can cost more than the counter suggests. The browser cap is lower and its output is a noncanonical projection. These limitations do not weaken the returned Python cells: within an accepted request, completeness follows from the collision-denominator argument and affine formulas. They do limit generalization to disconnected, probabilistic, wide, or extremely large-integer uncertainty sets.
+
+The uncertainty panel consumes exact bounds, events, cells, affine envelopes, candidate and full-atlas work counts, validation status, schema version, and digest. It presents formatted decimals only beside the fractions, so a compact display cannot become the source of a boundary decision. Browser consumers receive a capped, noncanonical projection; only the Python producer may emit the canonical payload and hash used by archival or benchmark evidence.
+
+\begin{algorithm}[ht]
+\caption{Direct finite orbit certificate with wrap closure and retained raw gaps}\label{alg:direct}
+\begin{algorithmic}[1]\State Validate scenario and normalize $\alpha,\phi$\State Generate identified points\State Stable-sort by value and identity\State Form all adjacent gaps and the wrap gap\State Check nonnegativity and unit closure\State Group only after retaining raw gaps\State Emit status, provenance, arrays, and hash\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:direct} is the geometric oracle used throughout the report.
+\begin{algorithm}[ht]
+\caption{Local exact event enumeration and maximal open order-cell construction for rational uncertainty intervals}\label{alg:exact}
+\begin{algorithmic}[1]\For{$q=1$ to $N-1$}\State Enumerate integers $p$ with $\ell q\le p\le uq$\State Reduce $p/q$ and retain events inside the request\EndFor\State Sort unique event cuts with endpoints\For{each nonempty open interval}\State Choose an exact interior witness\State Build orbit order and every affine gap\State Check symbolic unit closure\EndFor\State Emit cells, events, work, status, and hash\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:exact} is the proposed exact uncertainty procedure.
+\begin{algorithm}[ht]
+\caption{Frozen paired benchmark comparing local, full-atlas, and rounded-midpoint arms on identical cases}\label{alg:benchmark}
+\begin{algorithmic}[1]\For{each frozen rational interval}\State Run local exact certificate\State Materialize the full finite-order Farey atlas\State Filter full events to the same request\State Run the floating midpoint classification\State Record candidates, status, exact regression probes, and timing\EndFor\State Aggregate probe contradictions, reduced-work share, and median ratio\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:benchmark} fixes the comparison arms before aggregation.
+
+\section{Experimental protocol}\label{sec:protocol}
+
+The paired design fixes six values of N and five rational center families, then places an interval of half-width one over eight N squared around each center. Local enumeration, full-atlas materialization, and the midpoint diagnostic receive the same case. The first two count numerator candidates before reduction; the midpoint arm can reveal why one representative is insufficient but cannot certify an interval. The pass rule was set on false-stable probes, the share of reduced-work cases, and the median candidate ratio before the final aggregate was read.
+\begin{table}[ht]
+\centering
+\caption{Frozen comparison protocol and acceptance thresholds applied without changing cases after observing the aggregate exact-work results.}\label{tab:protocol}
+\begin{tabular}{lll}\toprule
+Quantity & Value & Role \\ \midrule
+point counts & 16 to 512, powers of two & finite-order range \\
+centers & five rational families & boundary diversity \\
+cases & 30 synthetic intervals & paired sample \\
+probe contradictions maximum & 0 & regression requirement \\
+reduced-work share & at least 0.95 & work requirement \\
+median candidate ratio & at most 0.25 & effect requirement \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:protocol} defines the primary protocol. The full-atlas arm enumerates every numerator candidate at denominators below N before reducing and filtering events. The local arm computes numerator bounds per denominator from the requested interval. The midpoint arm converts the exact midpoint to binary floating point and checks whether the observed gaps group into at most three lengths. The midpoint output is diagnostic only: it cannot certify stability over an interval. Exact stable certificates are probed at the first quarter, midpoint, and third quarter for invariant order and enclosure membership.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison arms executed on identical rational bounds and finite orders, with outputs interpreted only in their declared mathematical domains.}\label{tab:arms}
+\begin{tabular}{lll}\toprule
+Arm & Arithmetic domain & Primary output \\ \midrule
+local cells & exact rational & interval certificate \\
+full atlas & exact rational & filtered event reference \\
+midpoint & binary floating & one-orbit diagnostic \\
+\bottomrule\end{tabular}
+\end{table}
+Table~\ref{tab:arms} emphasizes that only the first two arms answer exact event questions. The midpoint arm cannot be credited with interval soundness.
+
+The primary work metric is candidate ratio, local numerator candidates divided by full-atlas numerator candidates. It is deterministic and independent of CPU scheduling. False stable count is the number of returned stable certificates that fail an exact probe. The reduced-work share is the fraction of narrow cases with ratio below one. Timing is recorded in nanoseconds for reproduction but excluded from the acceptance criterion because the benchmark does not control hardware noise, interpreter warmup, or operating-system scheduling.
+
+The probe name is retained in the artifact for compatibility, but its interpretation is deliberately modest. Three exact interior points can reveal a wrong ordering or enclosure and therefore form a useful regression check. They cannot prove a universal statement about all real values in a cell. Event completeness and the affine derivation provide that mathematical argument. The protocol combines those two evidence types without allowing the empirical probe to borrow the stronger language of the proof.
+
+\section{Results}\label{sec:results}
+
+The benchmark passes all three declared conditions: none of the exact interior probes contradicts a stable label, every paired local count is smaller, and the median local-to-full ratio is 0.000652. The interquartile range and maximum describe only these thirty cases. Timings are recorded for replay diagnostics but excluded from the scientific comparison because runtimes, integer libraries, and allocation behavior differ by machine. The defensible finding is therefore about inspected candidates on frozen narrow rational intervals.
+\begin{table}[ht]
+\centering
+\caption{Primary exact-uncertainty results on thirty frozen synthetic intervals, with deterministic counts and the observed interquartile ratio range.}\label{tab:main-results}
+\begin{tabular}{lll}\toprule
+Measure & Observed & Criterion \\ \midrule
+stable-label probe contradictions & 0 & 0 \\
+cases with fewer candidates & 30 of 30 & at least 29 of 30 \\
+share with fewer candidates & 1.000 & at least 0.950 \\
+median candidate ratio & 0.000652 & at most 0.250 \\
+interquartile ratio range & [0, 0.001898] & descriptive \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main-results} is the title-bearing comparison. All three acceptance conditions pass. The interquartile range describes variation across the fixed cases rather than sampling uncertainty from a population. Zero ratios occur when the local numerator bounds contain no candidate, which is a legitimate stable interval result. The maximum observed ratio is 0.007407, still below the acceptance maximum. These numbers support reduced exact candidate inspection for the declared narrow intervals. They do not imply that local scanning dominates every interval width.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/orbit-circle.pdf}
+\caption{Finite golden-ratio rotation orbit with fifty-five points, generated by the committed certificate engine from one serialized scenario.}\label{fig:orbit}
+\end{figure}
+
+Figure~\ref{fig:orbit} shows the finite geometric object from which all direct gaps are derived. It does not prove irrationality.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/gap-inventory.pdf}
+\caption{Direct cyclic-gap lengths and multiplicities for the same fifty-five-point rotation scenario, before any theorem-level interpretation is assigned.}\label{fig:gaps}
+\end{figure}
+
+Figure~\ref{fig:gaps} shows the retained finite inventory and makes multiplicity visible.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/continued-fraction-errors.pdf}
+\caption{Absolute errors of continued-fraction convergents for the selected rotation value, plotted against denominator on a logarithmic vertical scale.}\label{fig:cf}
+\end{figure}
+
+Figure~\ref{fig:cf} exposes approximation scales but does not substitute for direct sorting.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/return-jumps.pdf}
+\caption{Integer return-jump multiplicities for the selected half-open target interval, measured in orbit indices rather than circular arc length.}\label{fig:returns}
+\end{figure}
+
+Figure~\ref{fig:returns} confirms that the dual lane uses different units from the gap lane.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/candidate-ratio.pdf}
+\caption{Median local-to-full exact candidate ratio by point count, with the frozen acceptance maximum shown as a dashed reference.}\label{fig:ratio}
+\end{figure}
+
+Figure~\ref{fig:ratio} shows that observed ratios remain far below the criterion across all six finite orders.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/paired-candidates.pdf}
+\caption{Paired local and full-atlas numerator candidate counts for all thirty exact interval requests, colored by finite point count.}\label{fig:paired}
+\end{figure}
+
+Figure~\ref{fig:paired} supports the reduced-inspection statement directly: every point lies well below equality.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/event-counts.pdf}
+\caption{Exact rational event counts inside each frozen request, showing which intervals are stable and which require explicit cell partitioning.}\label{fig:events}
+\end{figure}
+
+Figure~\ref{fig:events} shows that work reduction is not achieved by discarding boundary events.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/center-ratios.pdf}
+\caption{Distribution of exact candidate ratios across the five rational center families used in the frozen synthetic benchmark design.}\label{fig:centers}
+\end{figure}
+
+Figure~\ref{fig:centers} separates center-family variation from the aggregate median.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/criterion-outcomes.pdf}
+\caption{Normalized regression-probe, reduced-work-share, and candidate-ratio margins derived from the committed thirty-case exact interval benchmark summary.}\label{fig:criteria}
+\end{figure}
+
+Figure~\ref{fig:criteria} summarizes the three independent acceptance conditions on a common bounded scale for the frozen benchmark.
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{../shared/figures/status-comparison.pdf}
+\caption{Rounded-midpoint stable claims beside exact stable and partitioned outcomes, illustrating why interval status needs exact event enumeration.}\label{fig:status}
+\end{figure}
+
+Figure~\ref{fig:status} shows that a midpoint classification answers a different question from an interval certificate.
+
+\section{Validation}\label{sec:validation}
+
+Validation separates derivation from regression evidence. Collision equations prove where order changes may occur; full-atlas filtering checks that the local enumeration returns the same events; affine closure checks each returned cell symbolically. Hand fixtures exercise small orders and boundary statuses. Selected Python and TypeScript cases compare decisions and rational values after explicit conversion, while schema and hash checks remain Python-only. Fresh-kernel notebooks confirm that the educational record invokes production code rather than a copied derivation.
+\begin{table}[ht]
+\centering
+\caption{Validation layers and failure signals used to distinguish mathematical disagreement, contract rejection, and presentation drift in the product.}\label{tab:validation}
+\begin{tabular}{lll}\toprule
+Layer & Independent check & Failure signal \\ \midrule
+geometry & hand small cases & wrong order or closure \\
+arithmetic & direct finite oracle & residual mismatch \\
+exact cells & full-atlas filtering & omitted event \\
+contracts & invalid fixtures & unexpected acceptance \\
+browser & selected BigInt path fixtures & unequal decisions or rational values \\
+notebooks & fresh kernels & stale output or exception \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:validation} separates checks by the fault they can detect. Exact cells are invalid if any event is omitted, an ordering changes within a returned cell, a probe gap lies outside its enclosure, or affine coefficients fail symbolic unit closure. Contract tests reject absent required fields and incompatible versions. Browser tests exercise successful, boundary, and refusal paths. The notebook runner executes copies outside the repository and compares fresh outputs byte-for-byte with committed notebooks.
+
+\begin{table}[ht]
+\centering
+\caption{Operational limits that bound exact reference and browser requests while preserving the same refusal contract and mathematical status vocabulary.}\label{tab:limits}
+\begin{tabular}{lll}\toprule
+Limit & Python reference & browser lane \\ \midrule
+point count & 512 & 120 \\
+default cells & 4096 & 32 \\
+integer arithmetic & Fraction & BigInt \\
+\bottomrule\end{tabular}
+\end{table}
+Table~\ref{tab:limits} records implementation limits, not theorem hypotheses. Exceeding a limit produces a typed refusal and never a partial certificate.
+
+Cross-language validation is also scoped. Python examples are validated against the 1.1.0 schema and their canonical digest. TypeScript fixtures independently construct BigInt requests and compare selected statuses, events, cells, rational values, and refusal reasons. They do not compare a TypeScript JSON digest because the interactive API has no schema/version/hash envelope and formats some values through Number for presentation. Recording this limitation turns a potential unsupported statement into a precise future task: a canonical browser serializer would need integer-preserving JSON conventions and full fixture coverage.
+
+The frozen benchmark is itself regenerated from the source-case JSON and checked for canonical hash stability. Its sound-stable predicate uses exact Fraction arithmetic. The full-atlas comparator is intentionally less efficient but structurally simple: it materializes all reduced finite-order rationals and filters them to the request. Agreement on event counts ensures that reduced work is not achieved by changing the mathematical event set. The measured candidate count occurs before greatest-common-divisor reduction in both arms, providing a comparable unit of exact predicate work.
+
+\section{Discussion}\label{sec:discussion}
+
+For a precisely selected alpha, the direct orbit and its arithmetic lenses answer the finite question efficiently. For a rational interval, one midpoint is inadequate because it can miss a collision inside the bounds. The exact-cell result tells a user whether the whole request is one order cell, crosses named events, lands on a boundary, or exceeds a declared limit. This is a change in the domain of the certificate, not a strengthening of the three-gap theorem.
+
+The strongest result is not the small median ratio by itself. It is the conjunction of zero stable-label probe contradictions, complete parity with full-atlas events, and reduced numerator-candidate inspection on every frozen narrow interval. Local scanning benefits from width: for each denominator it visits only integers between the scaled bounds. Full materialization pays for all numerators regardless of the request. This explains the measured separation and also identifies the failure regime. As interval width approaches one, local numerator counts approach full counts and the advantage disappears. Universal validity is attributed to the event-completeness and affine-closure argument, not to the three probes.
+
+The exact affine representation adds more than an ordering. Once floors are fixed inside a cell, each gap is linear in alpha and its extrema occur at rational endpoints. The consumer can therefore display an enclosure without sampling. Symbolic closure proves that the cell's gap expressions sum to one for every interior value. These properties make the certificate useful for uncertainty communication: a stable request can state one ordering and bounded gaps, while a partitioned request can expose precisely where the ordering changes.
+
+The practical gain is interpretability at a discontinuity. A decimal slider typically makes a boundary crossing look like a sudden rearrangement with no account of what happened between two pixels. Exact cells name the rational cut, show the neighboring open components, and retain formulas on both sides. This is useful for teaching, regression diagnosis, and downstream uncertainty propagation. The work comparison matters because the explanatory object can be built locally for narrow requests without first materializing an atlas dominated by fractions that cannot fall inside the supplied bounds.
+
+The result also demonstrates an evidence pattern that extends beyond this example: identify the exact combinatorial predicates, retain a transparent global comparator, freeze a scoped workload, and separate deterministic work from uncontrolled timing. Transfer of that pattern does not transfer the measured ratio.
+
+\section{Limitations}\label{sec:limitations}
+
+The evaluation covers authored intervals whose widths scale as N to the minus two and whose centers come from five families. It does not estimate performance on arbitrary widths, adversarial bit sizes, or externally supplied uncertainty models. Interior probes are regression evidence, not a proof by sampling; correctness rests on event completeness and affine derivation. The Python and browser limits are engineering bounds, and only candidate counts, not machine timings, support the reported reduction.
+
+The benchmark is deterministic but small. Its thirty cases span six finite orders and five center families; they are not a probability sample of all rational intervals. The interquartile range therefore describes the authored suite and is not a confidence interval for an external population. Exact probes establish a strong regression check, while the event-parity argument and affine derivation provide the mathematical basis for soundness. The implementation is not formally verified in Coq or Lean.
+
+The local scan still visits every denominator below N, so the method does not change that outer linear dependence. It reduces numerator candidates for narrow intervals. No asymptotic lower bound or universal runtime superiority is claimed. Large or wide requests can exceed the cell limit and are refused. The browser's stricter limits protect responsiveness but mean that some valid reference requests must be inspected offline.
+
+Bit complexity is not summarized by the candidate ratio. Endpoints with very large numerators and denominators can make ceiling, floor, greatest-common-divisor, comparison, and hashing operations more expensive even when candidate count is small. The frozen centers have modest bit sizes and therefore do not test adversarial arithmetic growth. Likewise, the full comparator is a clear reference implementation, not the fastest known Farey order-statistics algorithm. The result compares two implemented enumeration strategies under one shared unit of work; it does not establish lower bounds against specialized navigation methods.
+
+The result may also be sensitive to authored case design. Width proportional to $N^{-2}$ was chosen because it is a natural narrow regime for finite-order rational events, but external users may have fixed-width sensor intervals, asymmetric bounds, or posterior sets with disconnected support. The present contract accepts one connected rational interval. Extending it to unions would require explicit component identity and aggregation rules, while extending it to probabilistic uncertainty would require a different output semantics rather than weights attached after the fact.
+
+\section{Reproducibility}\label{sec:reproducibility}
+
+Reproduction begins from committed case JSON, not from the plotted figures. The benchmark builder writes the canonical artifact and the browser projection, tests require them to agree byte for byte, and the figure script reads that artifact. Separate commands validate schemas, SDD gates, notebooks, TypeScript, and the static build. A reproducer should compare exact events, statuses, candidate counts, ratios, and hashes before inspecting nanosecond fields, which are expected to change across machines.
+
+From the repository root, the interval benchmark is rebuilt with \path{python scripts/build_interval_benchmark.py}. The vector figures are rebuilt with \path{python manuscripts/shared/generate_figures.py}. Python validation runs the exact-cell, benchmark, reference, and contract tests with pytest and the configured external cache directory. The notebook release check uses \path{python scripts/run_notebooks.py --check} with an explicit temporary root. Frontend type checking and Vitest use the locked dependency tree. The static application is built only after contract, SDD, notebook, and manuscript checks pass.
+
+The committed benchmark records its source path, source SHA-256, synthetic flag, cases, runtime metadata, criterion, summary, rows, and canonical result hash. Timings can change after regeneration on another machine without altering the deterministic exact counts. Reproduction should compare the input hash, event counts, statuses, candidate counts, ratios, and summary conditions before examining timing.
+
+\section{Conclusions}\label{sec:conclusions}
+GapTheo now answers two related finite questions with explicit boundaries. For one selected rotation value it produces a reproducible geometric and arithmetic certificate whose raw points, cyclic gaps, closure, multiplicities, and status remain inspectable. For a rational uncertainty interval it enumerates exact finite-order events, returns maximal open order cells, and gives each gap an affine formula and enclosure. On thirty frozen synthetic narrow intervals the exact local method produced zero stable-label probe contradictions, inspected fewer candidates in every case, and achieved median ratio 0.000652 with interquartile range 0 to 0.001898 relative to full-atlas materialization. The event-completeness and affine derivation, rather than the probe count, justify validity throughout each returned open cell.
+
+The finding supports adoption for narrow finite-order uncertainty requests under the documented limits. It does not establish a new three-gap theorem, proof of irrationality, asymptotic improvement, or universal timing advantage. Future work should add independently authored interval families, formalize the event-completeness proof, and evaluate wider intervals where the expected work advantage contracts.
+
+The product-level conclusion is equally bounded. Synchronized geometric, arithmetic, dynamical, symbolic, topological, and exact-uncertainty views are useful when every view retains its unit and provenance. Their agreement makes a finite computation easier to inspect; it does not upgrade a numeric declaration into a theorem hypothesis. The exact interval lane strengthens this architecture by making boundary uncertainty an input instead of a display caveat.
+
+\appendix
+\section{Contract field summary}\label{app:contracts}
+Table~\ref{tab:field-contract} covers every field family of all three JSON contracts. The contract column makes the governing identifier explicit on each row; type and unit share one column so producer and consumer remain separate. ``Required'' means schema absence is invalid. An optional field is never imputed. A typed exact-request refusal is an explicit complete value, not missing data.
+
+\begin{landscape}
+\small
+\begin{longtable}{@{}p{0.17\linewidth}p{0.10\linewidth}p{0.20\linewidth}p{0.15\linewidth}p{0.17\linewidth}p{0.16\linewidth}@{}}
+\caption{Field-level types, units, ranges, producers, consumers, contract identifiers, and missing behavior for the three product contracts.}\label{tab:field-contract}\\
+\toprule Field & Contract & Type, range, unit & Producer & Consumer & Missing behavior \\ \midrule\endfirsthead
+\toprule Field & Contract & Type, range, unit & Producer & Consumer & Missing behavior \\ \midrule\endhead
+\multicolumn{6}{l}{\textbf{Scenario input}}\\ \midrule
+id & scenario/1.0.0 & string, lowercase slug & catalog author & pipeline, UI & required; reject \\
+name, nameEs & scenario/1.0.0 & strings, at least 2 characters & catalog author & bilingual selector & required; reject \\
+category & scenario/1.0.0 & string, at least 2 characters & catalog author & grouping and status & required; reject \\
+expression & scenario/1.0.0 & nonempty string & catalog author & formula label & required; reject \\
+anchor & scenario/1.0.0 & string, at least 5 characters & catalog author & citation/provenance view & required; reject \\
+alpha & scenario/1.0.0 & number, open interval (0,1), turns & catalog or live control & point generator & required; reject \\
+alphaMode & scenario/1.0.0 & irrational, rational, or numeric enum & catalog or live control & eligibility logic & required; reject \\
+rationalP & scenario/1.0.0 & optional integer numerator & rational control & modular generator & optional; required by rational mode \\
+rationalQ & scenario/1.0.0 & optional positive integer denominator & rational control & modular generator & optional; required by rational mode \\
+pointCount & scenario/1.0.0 & integer 3--900, points & catalog or N control & all finite methods & required; reject \\
+phase & scenario/1.0.0 & optional number [0,1), turns & catalog or phase control & point generator & optional; defaults are consumer-owned, not imputed by schema \\
+beta & scenario/1.0.0 & number (0,1), turns & catalog or target control & return-gap method & required; reject \\
+allocator & scenario/1.0.0 & rotation, random, farthest, anchors enum & catalog or process control & generator, eligibility & required; reject \\
+seed & scenario/1.0.0 & integer & catalog or seed control & random generator & required; retained even when inactive \\
+strictBeta & scenario/1.0.0 & optional Boolean & endpoint control & return selector & optional; consumer uses documented default \\
+\midrule
+\multicolumn{6}{l}{\textbf{Direct deterministic certificate}}\\ \midrule
+scenarioId & certificate/1.0.0 & string identifier & reference pipeline & artifact lookup, UI & required; bake fails \\
+category & certificate/1.0.0 & string & scenario normalizer & benchmark grouping & required; bake fails \\
+method & certificate/1.0.0 & string identifier & method registry & provenance view & required; bake fails \\
+methodVersion & certificate/1.0.0 & optional string version & method registry & drift audit & optional in schema; producer emits when applicable \\
+theoremStatus & certificate/1.0.0 & certified, boundary, contrast, warning enum & eligibility evaluator & badges and benchmark & required; bake fails \\
+pointCount & certificate/1.0.0 & integer at least 3, points & normalized scenario & coverage and views & required; bake fails \\
+distinctCount & certificate/1.0.0 & positive integer, length classes & grouping stage & benchmark and UI & required; bake fails \\
+groups[] & certificate/1.0.0 & objects: type string, length nonnegative turns, count positive integer & grouping stage & inventory and benchmark & required; empty invalid \\
+sumCheck.holds & certificate/1.0.0 & Boolean & closure evaluator & validation view & required; bake fails \\
+sumCheck.residual & certificate/1.0.0 & nonnegative number, turns & closure evaluator & tests and UI & required; bake fails \\
+partitionResidual & certificate/1.0.0 & nonnegative number, turns & direct gap oracle & validation and benchmark & required; bake fails \\
+starDiscrepancy & certificate/1.0.0 & nonnegative number, dimensionless & discrepancy method & benchmark and UI & required; bake fails \\
+hash & certificate/1.0.0 & 64 lowercase hexadecimal digest & canonical serializer & replay validator & required; bake fails \\
+additional method fields & certificate/1.0.0 & schema-permitted derived arrays and provenance & registered methods & linked research views & optional; consumers test presence before use \\
+\midrule
+\multicolumn{6}{l}{\textbf{Exact interval certificate}}\\ \midrule
+schemaVersion & interval-certificate/1.1.0 & literal 1.1.0 & Python engine & schema validator & required; reject \\
+method & interval-certificate/1.1.0 & literal adaptive-exact-gap-cells & Python engine & validator, provenance view & required; reject \\
+methodVersion & interval-certificate/1.1.0 & nonempty string version & method registry & drift audit & required; reject \\
+request.lower, upper & interval-certificate/1.1.0 & reduced rationals in [0,1], turns & request parser & event scan & required; reject \\
+request.pointCount & interval-certificate/1.1.0 & integer 2--512, points & caller & event and cell builders & required; invalid value yields refusal \\
+status & interval-certificate/1.1.0 & stable, partitioned, boundary, refused enum & engine & all consumers & required; reject \\
+reason & interval-certificate/1.1.0 & string or null reason code & validator & refusal view & optional; null outside refusal \\
+events[] & interval-certificate/1.1.0 & unique reduced rationals, turns & event scan & cell builder, benchmark & required; empty allowed \\
+cells[].lower, upper & interval-certificate/1.1.0 & reduced rationals, turns & cell builder & notebook, benchmark & required per cell \\
+cells[].witness & interval-certificate/1.1.0 & reduced rational, turns & cell builder & exact sorter & required per cell \\
+cells[].ordering[] & interval-certificate/1.1.0 & unique integers 0--N-1, orbit indices & exact sorter & gap builder, tests & required per cell \\
+gaps[].startIndex, endIndex & interval-certificate/1.1.0 & nonnegative orbit indices & gap builder & linked views & required per gap \\
+gaps[].slope, intercept & interval-certificate/1.1.0 & integer affine coefficients & gap builder & enclosure, closure checks & required per gap \\
+gaps[].minimum, maximum & interval-certificate/1.1.0 & reduced rationals, turns & endpoint evaluator & views and tests & required per gap \\
+closure.slope, intercept & interval-certificate/1.1.0 & literals 0 and 1, identity & gap builder & schema validator & required per cell \\
+work.denominatorsVisited & interval-certificate/1.1.0 & nonnegative integer, denominators & event scan & benchmark & required; zero on refusal \\
+work.numeratorCandidates & interval-certificate/1.1.0 & nonnegative integer, candidates & event scan & benchmark & required; zero on refusal \\
+work.uniqueEvents & interval-certificate/1.1.0 & nonnegative integer, events & event scan & benchmark & required; zero on refusal \\
+work.cellsReturned & interval-certificate/1.1.0 & nonnegative integer, cells & cell builder & benchmark & required; zero on refusal \\
+hash & interval-certificate/1.1.0 & 64 lowercase hexadecimal digest & canonical Python serializer & replay validator & required; reject \\
+rational.numerator & interval-certificate/1.1.0 & integer, scaled unit & rational normalizer & exact consumers & required in each rational \\
+rational.denominator & interval-certificate/1.1.0 & positive integer divisor & rational normalizer & exact consumers & required in each rational \\
+\bottomrule
+\end{longtable}
+\end{landscape}
+
+Consumers branch on status before reading interval cells. A stable positive-width request contains one cell; a partitioned request can contain several; a boundary point and a stable point request contain no positive-width cell; a refusal contains a reason and zero work. Python reduces rational objects before hashing. The TypeScript interaction layer preserves BigInt values for decisions but converts selected values for display and does not claim canonical serialization or hash identity.
+
+The table is normative for the stated contract identifiers. A future field addition requires an identifier decision and matching producer, consumer, example, and adversarial-test changes. Silently accepting an undocumented required field would weaken the closed exact payload.
+
+\section{References}
+The bibliography spans the result's distinct foundations. Early circle-rotation papers establish the finite gap phenomenon and later expositions connect it to continued fractions and words. Farey-permutation work establishes the order-cell structure treated here as prior knowledge. Formal developments show how theorem verification differs from numerical certificates. Lattice, interval-exchange, topology, and higher-dimensional sources motivate linked views while retaining different hypotheses.
+
+Numerical references cover interval analysis, arbitrary-precision arithmetic, floating-point limitations, and adaptive exact predicates. They justify the fail-closed arithmetic design but do not contain the proposed certificate composition. Algorithmic and discrepancy references supply the complexity and finite-distribution vocabulary. Every cited work is used to delimit a method, explain an implemented comparison, or identify a limitation. The bibliography is not evidence for the measured candidate ratios; those values come from the committed paired computation described in the Results section.
+
+Together these sources also explain why the product keeps direct geometry, arithmetic prediction, and interval certification as separate lanes. Their intersection is informative, but their conclusions are not interchangeable.
+\begin{thebibliography}{99}
+\bibitem{sos1958} V. T. S\'os, On the distribution mod 1 of the sequence $n\alpha$, Annales Universitatis Scientiarum Budapestinensis 1 (1958), 127--134. Bibliographic record: \url{https://zbmath.org/0099.28103}.
+\bibitem{suranyi1958} J. Sur\'anyi, \"Uber die Anordnung der Vielfachen einer reellen Zahl mod 1, Annales Universitatis Scientiarum Budapestinensis 1 (1958), 107--111. Bibliographic record: \url{https://zbmath.org/0099.28002}.
+\bibitem{swierczkowski1958} S. \`Swierczkowski, On successive settings of an arc on the circumference of a circle, Fundamenta Mathematicae 46 (1958), 187--189. \url{https://eudml.org/doc/213377}.
+\bibitem{slater1967} N. B. Slater, Gaps and steps for the sequence $n\theta$ mod 1, Mathematical Proceedings of the Cambridge Philosophical Society 63 (1967), 1115--1123. \url{https://doi.org/10.1017/S0305004100042195}.
+\bibitem{ravenstein1988} Tony van Ravenstein, The Three Gap Theorem (Steinhaus Conjecture), Journal of the Australian Mathematical Society Series A 45 (1988), 360--370. \url{https://doi.org/10.1017/S1446788700031062}.
+\bibitem{alessandri1998} V. Alessandri and V. Berth\'e, Three distance theorems and combinatorics on words, L'Enseignement Math\'ematique 44 (1998), 103--132. \url{https://www.e-periodica.ch/digbib/view?pid=ens-001:1998:44::117}.
+\bibitem{hamada2023} T. Hamada, A concise geometric proof of the three distance theorem, arXiv:2308.11999 (2023). \url{https://arxiv.org/abs/2308.11999}.
+\bibitem{shutov2014} A. V. Shutov, Farey permutations and the three distance theorem, Chebyshevskii Sbornik 15 (2014), 161--174. \url{https://www.mathnet.ru/eng/cheb336}.
+\bibitem{liechty2022} K. Liechty and T. K. Petersen, On the distribution of S\'os permutations, Journal of Combinatorial Theory Series A 189 (2022), 105606. \url{https://escholarship.org/uc/item/18b556r3}.
+\bibitem{mayero2000} M. Mayero, The three gap theorem in Coq, formal development and documentation (2000). \url{https://www-sop.inria.fr/marelle/Laurent.Thery/three_gap/}.
+\bibitem{vandoorn2024} F. van Doorn, Three Gap Theorem, Lean formalization repository (2024). \url{https://github.com/FlorisbVanDoorn/ThreeGapTheorem}.
+\bibitem{marklof2017} J. Marklof and A. Str\"ombergsson, The three gap theorem and the space of lattices, American Mathematical Monthly 124 (2017), 741--745. \url{https://doi.org/10.4169/amer.math.monthly.124.8.741}.
+\bibitem{taha2018} A. Taha, The three gap theorem, interval exchange transformations, and zippered rectangles, arXiv:1708.04380 (2018). \url{https://arxiv.org/abs/1708.04380}.
+\bibitem{haynes2020} A. Haynes and J. Marklof, A five distance theorem for Kronecker sequences, International Mathematics Research Notices 2022 (2022), 1971--1991. \url{https://doi.org/10.1093/imrn/rnaa160}.
+\bibitem{berthe2015} V. Berth\'e and D. H. Kim, Some constructions for the higher-dimensional three-distance theorem, Acta Arithmetica 168 (2015), 83--99. \url{https://doi.org/10.4064/aa168-1-6}.
+\bibitem{dasgupta2023} A. Dasgupta and D. Roeder, Symmetries of the three-gap theorem, American Mathematical Monthly 130 (2023), 246--253. \url{https://doi.org/10.1080/00029890.2023.2163040}.
+\bibitem{suarez2026} L. Su\'arez Salas and J. A. Perea, Estimation of persistence diagrams via the three gap theorem, arXiv:2603.04570 (2026). \url{https://arxiv.org/abs/2603.04570}.
+\bibitem{shewchuk1997} J. R. Shewchuk, Adaptive precision floating-point arithmetic and fast robust geometric predicates, Discrete and Computational Geometry 18 (1997), 305--363. \url{https://doi.org/10.1007/PL00009321}.
+\bibitem{flint2026} FLINT developers, Continued fractions of rational numbers and Farey neighbours, FLINT documentation (2026). \url{https://flintlib.org/doc/algorithms/number-theory/continued-fractions.html}.
+\bibitem{khinchin1964} A. Ya. Khinchin, Continued Fractions, University of Chicago Press (1964). \url{https://press.uchicago.edu/ucp/books/book/chicago/C/bo3632214.html}.
+\bibitem{hardy2008} G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers, sixth edition, Oxford University Press (2008). \url{https://global.oup.com/academic/product/an-introduction-to-the-theory-of-numbers-9780199219865}.
+\bibitem{graham1994} R. Graham, D. Knuth, and O. Patashnik, Concrete Mathematics, second edition, Addison-Wesley (1994). \url{https://www-cs-faculty.stanford.edu/~knuth/gkp.html}.
+\bibitem{brent2010} R. Brent and P. Zimmermann, Modern Computer Arithmetic, Cambridge University Press (2010). \url{https://doi.org/10.1017/CBO9780511921698}.
+\bibitem{moore1966} R. E. Moore, Interval Analysis, Prentice-Hall (1966). \url{https://epubs.siam.org/doi/book/10.1137/1.9781611970906}.
+\bibitem{tucker2011} W. Tucker, Validated Numerics, Princeton University Press (2011). \url{https://press.princeton.edu/books/hardcover/9780691147819/validated-numerics}.
+\bibitem{priest1991} D. Priest, Algorithms for arbitrary precision floating point arithmetic, Proceedings of the 10th IEEE Symposium on Computer Arithmetic (1991), 132--143. \url{https://doi.org/10.1109/ARITH.1991.145565}.
+\bibitem{goldberg1991} D. Goldberg, What every computer scientist should know about floating-point arithmetic, ACM Computing Surveys 23 (1991), 5--48. \url{https://doi.org/10.1145/103162.103163}.
+\bibitem{ieee2019} IEEE, IEEE Standard for Floating-Point Arithmetic 754-2019 (2019). \url{https://doi.org/10.1109/IEEESTD.2019.8766229}.
+\bibitem{pawlewicz2009} J. Pawlewicz and M. P\u{a}tra\c{s}cu, Order statistics in the Farey sequences in sublinear time and counting primitive lattice points in polygons, Algorithmica 55 (2009), 271--282. \url{https://people.csail.mit.edu/mip/papers/farey/farey.pdf}.
+\bibitem{knuth1998} D. E. Knuth, The Art of Computer Programming, Volume 3: Sorting and Searching, second edition, Addison-Wesley (1998). \url{https://www-cs-faculty.stanford.edu/~knuth/taocp.html}.
+\bibitem{edelsbrunner2010} H. Edelsbrunner and J. Harer, Computational Topology: An Introduction, American Mathematical Society (2010). \url{https://doi.org/10.1090/mbk/069}.
+\bibitem{ghrist2008} R. Ghrist, Barcodes: the persistent topology of data, Bulletin of the American Mathematical Society 45 (2008), 61--75. \url{https://doi.org/10.1090/S0273-0979-07-01191-3}.
+\bibitem{niederreiter1992} H. Niederreiter, Random Number Generation and Quasi-Monte Carlo Methods, SIAM (1992). \url{https://doi.org/10.1137/1.9781611970081}.
+\bibitem{kuipers1974} L. Kuipers and H. Niederreiter, Uniform Distribution of Sequences, Wiley (1974). \url{https://doi.org/10.1002/9780470172688}.
+\bibitem{cormen2022} T. Cormen, C. Leiserson, R. Rivest, and C. Stein, Introduction to Algorithms, fourth edition, MIT Press (2022). \url{https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/}.
+\end{thebibliography}
+
+\end{document}
