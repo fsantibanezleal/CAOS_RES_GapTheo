@@ -539,7 +539,7 @@ def test_ci_budget_a_deploy_cannot_reinstall_or_rebuild_the_validated_bundle(
 
 def test_ci_budget_pages_must_download_the_exact_ci_artifact(budget_repo: Path) -> None:
     deploy = budget_repo / ".github/workflows/deploy-pages.yml"
-    text = deploy.read_text(encoding="utf-8").replace("actions/download-artifact@v4", "actions/checkout@v4")
+    text = deploy.read_text(encoding="utf-8").replace("actions/download-artifact@v8", "actions/checkout@v7")
     deploy.write_text(text, encoding="utf-8")
     r = guard(budget_repo, "check_ci_budget.py")
     assert r.returncode == 1 and "does not consume the exact artifact" in r.stdout, r.stdout

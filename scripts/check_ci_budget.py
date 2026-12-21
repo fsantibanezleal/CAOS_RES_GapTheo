@@ -182,7 +182,7 @@ def check_workflow(path: Path, product: bool) -> list[str]:
             add(f"{name}:{i}: runs the test suite in CI; tests run locally (ADR-0074 rule 3)")
         if path.name.startswith("deploy-") and DEPLOY_REBUILD.search(cmd):
             add(f"{name}:{i}: reinstalls or rebuilds in deploy; consume the exact CI artifact (ADR-0074 rule 1)")
-    if path.name == "deploy-pages.yml" and "actions/download-artifact@v4" not in text:
+    if path.name == "deploy-pages.yml" and not re.search(r"actions/download-artifact@v(?:[7-9]|[1-9][0-9]+)\b", text):
         add(f"{name}: Pages deploy does not consume the exact artifact retained by CI (ADR-0074 rule 1)")
     return errs
 
