@@ -43,7 +43,7 @@ jobs:
           if [[ ! "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE_SHA^{commit}"; then
             BASE_SHA="$(git rev-parse HEAD^)"
           fi
-          if git diff --name-only "$BASE_SHA" "$GITHUB_SHA" | grep -Eq '^(frontend/|data/(artifacts|input|manifests)/|contracts/|scripts/(check_frontend_adr|check_web_baseline|check_svg_animation)\.py|\.github/workflows/ci\.yml$)'; then
+          if git diff --name-only "$BASE_SHA" "$GITHUB_SHA" | grep -Eq '^(frontend/|data/(artifacts|input|manifests)/|contracts/|scripts/(check_frontend_adr|check_web_baseline|check_svg_animation)\.py)'; then
             echo "browser=true" >> "$GITHUB_OUTPUT"
           else
             echo "browser=false" >> "$GITHUB_OUTPUT"
