@@ -13,8 +13,9 @@ it does not judge content.
 
 ## The deploy
 
-`.github/workflows/deploy-pages.yml` runs after CI succeeds on `main`, on that same commit. It checks the committed
-artifacts, builds the site with the right base path (`/` with a custom domain, `/<repository>/` without), deploys,
+`.github/workflows/deploy-pages.yml` runs after CI succeeds on `main`, on that same commit. CI validates the committed
+artifacts and builds the site with the right base path (`/` with a custom domain, `/<repository>/` without). The deploy
+downloads that exact retained bundle instead of reinstalling or rebuilding, verifies its `build.json` SHA, deploys,
 and then runs `scripts/check_live.py` against the live site: `build.json` names the pushed commit, every route
 answers with the app with and without its trailing slash, a missing file answers 404, and the artifact index
 answers JSON. It never trains, rebakes or recomputes (ADR-0069, ADR-0074).
@@ -26,4 +27,7 @@ After the deploy, run the gate against the deployed origin: `npm run gate -- --u
 `.github/workflows/ci.yml`, on `develop` and `main`: lint, the workflow files parse, contract 2, the version, the
 SDD, the deploy place; a web job (install, build, unit tests, the web baseline); and the guards (tracked secrets,
 venvs, binaries, raw data, machine paths, template residue, document paths, content standards, the CI budget).
-Every step runs under `bash -eo pipefail`.
+The exhaustive measured browser matrix runs on `develop` only when a changed path can affect rendered evidence.
+The `main` lane repeats the fast release checks and build, then retains that exact bundle for Pages. Pip and npm
+dependencies use the Actions caches, same-ref superseded runs are cancelled, and every command runs under
+`bash -eo pipefail`.
