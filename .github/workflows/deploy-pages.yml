@@ -1,8 +1,8 @@
 name: Deploy Pages
 
-# T9: the deploy runs only after CI succeeded on the same commit of main, builds exactly that commit, publishes the
-# committed artifacts (never retrains or rebakes, ADR-0069 and ADR-0074), and then checks the live site: every route
-# answers with the app, a missing file answers 404, and build.json names the commit that was pushed.
+# T9: the deploy runs only after CI succeeded on main, downloads the exact bundle built by that run, publishes it,
+# and then checks the live site: every route answers with the app, a missing file answers 404, and build.json names
+# the commit that was pushed. No deploy step retrains, rebakes, reinstalls, or rebuilds (ADR-0069 and ADR-0074).
 on:
   workflow_run:
     workflows: [CI]
@@ -10,6 +10,7 @@ on:
     branches: [main]
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -26,34 +27,22 @@ jobs:
   build:
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     env:
       GITHUB_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Download the exact bundle retained by the successful CI run
+        uses: actions/download-artifact@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install pinned artifact-validation dependencies
-        run: pip install -r requirements-dev.txt
-      - name: The committed artifacts are consistent, and Pages is this product's one deploy place
+          name: pages-${{ github.event.workflow_run.head_sha }}
+          path: frontend/dist
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: The retained bundle belongs to the triggering main commit
         run: |
-          python scripts/check_artifacts.py
-          python scripts/check_deploy_place.py
-          test "$(tr -d '[:space:]' < deploy/TARGET)" = pages
-      - name: Base path (a custom domain serves from /, a project page from /<repository>/)
-        run: |
-          if [ -f frontend/public/CNAME ]; then echo "VITE_BASE=/" >> "$GITHUB_ENV"
-          else echo "VITE_BASE=/${{ github.event.repository.name }}/" >> "$GITHUB_ENV"; fi
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - name: Build the site from the committed artifacts
-        run: cd frontend && npm ci && npm run build
+          test -f frontend/dist/build.json
+          test "$(jq -r '.sha' frontend/dist/build.json)" = "$GITHUB_SHA"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist

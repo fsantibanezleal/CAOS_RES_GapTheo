@@ -7,6 +7,8 @@ Fails when a workflow:
   - has a job without timeout-minutes;
   - installs the training stack (precompute lane, pipeline requirements, torch & co.);
   - runs a training, pipeline, bake or benchmark entry point;
+  - reinstalls dependencies or rebuilds the already validated frontend in a deploy workflow instead of consuming the
+    exact artifact retained by CI;
   - runs a test suite in a product repo (data-pipeline/ or requirements-precompute.txt):
     tests run locally; the only exception is one command, matched whole (`re.fullmatch`) after the backslash
     line continuations of a `run:` block are joined: `[pip install pytest==X.Y.Z && ]python -m pytest tests/adversarial[ -q]`
@@ -39,6 +41,10 @@ STACK_INSTALL = re.compile(
 PIPELINE_RUN = re.compile(
     r"data-pipeline/\S+\.py|\brun_all\b|\bprecompute\b|\bbenchmark\b|stages\.train|--epochs\b|"
     r"\bcompare_bakes\b|\bbake\b|lab\.pipeline\b|-m\s+\S+\.pipeline\b"
+)
+DEPLOY_REBUILD = re.compile(
+    r"\b(?:pip3?|uv\s+pip)\s+install\b|"
+    r"\b(?:npm|pnpm|yarn)\b[^\n;&|]*(?:\bci\b|\binstall\b|\bbuild\b)"
 )
 PYTEST_ENV = re.compile(r"(?<![A-Za-z0-9_])PYTEST_[A-Z0-9_]+")
 RUN_KEY = re.compile(r"^(?P<indent>\s*)(?P<dash>-\s+)?run\s*:(?:\s+(?P<value>.*?))?\s*$")
@@ -174,6 +180,10 @@ def check_workflow(path: Path, product: bool) -> list[str]:
             add(f"{name}:{i}: trains, bakes or runs the pipeline (ADR-0074 rule 1)")
         elif product and runs_a_suite(cmd) and not ADVERSARIAL.fullmatch(cmd):
             add(f"{name}:{i}: runs the test suite in CI; tests run locally (ADR-0074 rule 3)")
+        if path.name.startswith("deploy-") and DEPLOY_REBUILD.search(cmd):
+            add(f"{name}:{i}: reinstalls or rebuilds in deploy; consume the exact CI artifact (ADR-0074 rule 1)")
+    if path.name == "deploy-pages.yml" and "actions/download-artifact@v4" not in text:
+        add(f"{name}: Pages deploy does not consume the exact artifact retained by CI (ADR-0074 rule 1)")
     return errs
 
 

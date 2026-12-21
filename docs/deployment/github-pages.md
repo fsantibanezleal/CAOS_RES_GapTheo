@@ -1,9 +1,11 @@
 # GitHub Pages deployment
 
-The site is deployed from main by .github/workflows/deploy-pages.yml. The
-workflow generates and validates analytic artifacts, installs the frontend
-with the lockfile, builds frontend/dist, and publishes it through the Pages
-artifact and deployment actions.
+The site is deployed from main by .github/workflows/deploy-pages.yml. CI
+validates the committed analytic artifacts, installs the frontend with the
+lockfile, builds frontend/dist, and retains that exact directory. The deploy
+workflow downloads the bundle from the triggering CI run, verifies its
+embedded commit SHA, and publishes it through the Pages artifact and
+deployment actions without a second install or build.
 
 The custom domain is stored in frontend/public/CNAME:
 
