@@ -484,7 +484,12 @@ ALLOWED = "pip install pytest==9.1.1 && python -m pytest tests/adversarial -q"
 
 
 def _step(repo: Path, command: str) -> None:
-    edit(repo, ".github/workflows/ci.yml", f"run: {ALLOWED}", command)
+    path = repo / ".github/workflows/ci.yml"
+    text = path.read_text(encoding="utf-8")
+    marker = "      - name: CI budget guard\n        run: python scripts/check_ci_budget.py"
+    assert marker in text, "ci.yml has no stable CI budget step for the adversarial plant"
+    planted = "      - name: Adversarial budget fixture\n        " + command + "\n" + marker
+    path.write_text(text.replace(marker, planted, 1), encoding="utf-8")
 
 
 def test_ci_budget_the_allowance_itself_passes(budget_repo: Path) -> None:
@@ -514,6 +519,30 @@ def test_ci_budget_a_pytest_install_on_its_own_line_is_not_a_test_run(budget_rep
     _step(budget_repo, "run: |\n          pip install pytest==9.1.1\n          python -m pytest tests/adversarial -q")
     r = guard(budget_repo, "check_ci_budget.py", ok_marker="ci budget: OK")
     assert r.returncode == 0, r.stdout
+
+
+@pytest.mark.parametrize("command", [
+    "pip install -r requirements-dev.txt",
+    "npm ci && npm run build",
+    "pnpm install --frozen-lockfile && pnpm build",
+])
+def test_ci_budget_a_deploy_cannot_reinstall_or_rebuild_the_validated_bundle(
+    budget_repo: Path, command: str
+) -> None:
+    deploy = budget_repo / ".github/workflows/deploy-pages.yml"
+    text = deploy.read_text(encoding="utf-8")
+    text = text.replace("run: |\n          test -f frontend/dist/build.json", f"run: |\n          {command}\n          test -f frontend/dist/build.json")
+    deploy.write_text(text, encoding="utf-8")
+    r = guard(budget_repo, "check_ci_budget.py")
+    assert r.returncode == 1 and "reinstalls or rebuilds in deploy" in r.stdout, r.stdout
+
+
+def test_ci_budget_pages_must_download_the_exact_ci_artifact(budget_repo: Path) -> None:
+    deploy = budget_repo / ".github/workflows/deploy-pages.yml"
+    text = deploy.read_text(encoding="utf-8").replace("actions/download-artifact@v8", "actions/checkout@v7")
+    deploy.write_text(text, encoding="utf-8")
+    r = guard(budget_repo, "check_ci_budget.py")
+    assert r.returncode == 1 and "does not consume the exact artifact" in r.stdout, r.stdout
 
 
 # ---------------------------------------------------------------- the CRLF test must prove the copy was hashed (F-A1)
